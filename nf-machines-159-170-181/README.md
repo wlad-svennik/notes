@@ -11,8 +11,8 @@ Each binary Turing machine uses a two-way infinite tape and starts with its head
 | NF | Blank | [159](fast-starts/NF_159.tm) | 0 | 9,154 |
 | NF + full Rosser Axiom of Counting | Blank | [170](fast-starts/NF_AxCount_170.tm) | 0 | 7,955 |
 | NF + full Cantorian Sets | Blank | [181](fast-starts/NF_CS_181.tm) | 0 | 10,981 |
-| NF | One at +6 | [158](prepared/NF_158_One_Mark_6.tm) | 0 | 10,220 |
-| NF + full Rosser Axiom of Counting | Ones at +1 and +2 | [169](prepared/NF_AxCount_169_Two_Marks.tm) | 55 | 8,492 |
+| NF | One at +6 | [158](prepared/NF_158_One_Mark_6.tm) | 0 | 10,128 |
+| NF + full Rosser Axiom of Counting | Ones at +1 and +2 | [169](prepared/NF_AxCount_169_Two_Marks.tm) | 55 | 6,618 |
 | NF + full Cantorian Sets | One at −1 | [180](fast-starts/NF_CS_180.tm) | 0 | 10,980 |
 
 Each table lists current state, symbol read, symbol written, head direction and next state. State $n$ halts in a table with $n$ working states.
