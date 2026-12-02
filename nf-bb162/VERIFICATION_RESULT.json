@@ -1,0 +1,82 @@
+{
+  "credit": "R. Gutin",
+  "status": "PASS_PORTABLE_COMPLETE162_VERIFICATION",
+  "working_states": 162,
+  "halt_excluded": true,
+  "initializer_included": true,
+  "table_sha256": "f0fba7dcb6dddfb28c1d7094b82625ad240178c0afbbdc417651a6fe4469f678",
+  "source_sha256": "03c21443f5f8f3be0cd33ff82f00c5aacc20e9d2e2925a2b9a65ebcb2b364ae9",
+  "controller": {
+    "source_sites": 2279,
+    "arithmetic_vertices": 2050,
+    "arithmetic_outcomes": 2978,
+    "finite_phases": 2979,
+    "alternate_words": 56,
+    "maximum_phase_steps": 583,
+    "total_phase_steps": 441943,
+    "warm_covered_rows": 323,
+    "warm_unused_rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "engine_hypothesis_rows": 56,
+    "pure_jump_rank": 2,
+    "trace_sha256": "7fa9cf48e62656617c63bd99b38da1594aa3e9578b087167e5b9ad3fab4ea992"
+  },
+  "standard_seed_bridge": {
+    "steps": 383,
+    "final_pc": 0,
+    "initial_registers": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "final_registers": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "halt_seen": false
+  },
+  "blank_endpoint": {
+    "steps": 436253,
+    "state": 151,
+    "head": -7,
+    "source_pc": 0,
+    "registers": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "gap": 493,
+    "ones": 515,
+    "whole_tape_checked": true
+  },
+  "inherited_verification": {
+    "status": "PASS_PORTABLE_COMPLETE163_VERIFICATION",
+    "source_sha256": "03c21443f5f8f3be0cd33ff82f00c5aacc20e9d2e2925a2b9a65ebcb2b364ae9",
+    "archive_sha256": "1eb44799f94a4d03ad0264d43886420fed6e8f9c243ef2a51f2e80d99b623db0",
+    "checks_replayed": 8
+  },
+  "proof_boundary": "Complete binary blank-tape simulation of the unchanged inherited full-NF inconsistency search, including extensionality. Finite certificates plus the pinned universal unary-engine induction and inherited logical calibration; no fresh end-to-end Lean/PRA build or global state-minimality claim."
+}
