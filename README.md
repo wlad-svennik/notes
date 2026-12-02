@@ -4,11 +4,11 @@ Research notes and computational projects in geometry, linear algebra, automatic
 
 ## Latest NF-family machines
 
-**R. Gutin and E. Glazer — 2 December 2026**
+**R. Gutin — 2 December 2026**
 
 | Target theory | Working states | Literal table | Verification and scope |
 | --- | ---: | --- | --- |
-| NF | **163** | [NF_163.tm](nf-bb163/NF_163.tm) | [Executable certificates and unbounded simulation](nf-bb163/) |
+| NF | **162** | [NF_162.tm](nf-bb162/NF_162.tm) | [Executable certificates and unbounded simulation](nf-bb162/) |
 | NF + full Rosser Axiom of Counting | **173** | [NF_AxCount_173.tm](nf-axcount-bb173/NF_AxCount_173.tm) | [Portable and Lean component certificates](nf-axcount-bb173/) |
 | NF + full Cantorian Sets | **187** | [NF_CS_187.tm](nf-cs-bb187/NF_CS_187.tm) | [Executable certificates and full-CS source transfer](nf-cs-bb187/) |
 
@@ -19,6 +19,9 @@ release includes exact tables, portable verification sources, hashes and
 publication replay evidence. Its README distinguishes implementation
 verification, inherited written theory calibrations and theory-internal
 independence claims.
+
+Machine and reduction credits are R. Gutin. The NF paper is by R. Gutin and
+E. Glazer; historical archives retain their original bytes.
 
 [Proposed edits to the Busy Beaver wiki page Logical independence](wiki/).
 
