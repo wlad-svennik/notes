@@ -9,10 +9,10 @@ Each binary Turing machine uses a two-way infinite tape and starts with its head
 | Theory | Tape | Working states and table | Start state | Initialization |
 | --- | --- | ---: | ---: | ---: |
 | NF | Blank | [159](fast-starts/NF_159.tm) | 0 | 9,154 |
-| NF + full Rosser Axiom of Counting | Blank | [170](fast-starts/NF_AxCount_170.tm) | 0 | 6,620 |
+| NF + full Rosser Axiom of Counting | Blank | [170](fast-starts/NF_AxCount_170.tm) | 0 | 6,554 |
 | NF + full Cantorian Sets | Blank | [181](fast-starts/NF_CS_181.tm) | 0 | 10,981 |
 | NF | One at +6 | [158](prepared/NF_158_One_Mark_6.tm) | 0 | 10,128 |
-| NF + full Rosser Axiom of Counting | Ones at +1 and +2 | [169](prepared/NF_AxCount_169_Two_Marks.tm) | 55 | 6,618 |
+| NF + full Rosser Axiom of Counting | Ones at +1 and +2 | [169](prepared/NF_AxCount_169_Two_Marks.tm) | 55 | 6,552 |
 | NF + full Cantorian Sets | One at −1 | [180](fast-starts/NF_CS_180.tm) | 0 | 10,980 |
 
 Each table lists current state, symbol read, symbol written, head direction and next state. State $n$ halts in a table with $n$ working states.
@@ -25,9 +25,11 @@ Extract each ZIP and run `python3 verify.py` in the machine's directory. The NF+
 | --- | --- |
 | NF 159, blank | [9,154-step startup](NF_159_Faster_Start_2026-12-02.zip) |
 | NF 158, one mark | [Mark at +6](NF_158_Mark_Plus_6_2026-12-02.zip) |
-| NF+AxCount 170, blank | [6,620-step blank startup](NF_AxCount_170_Blank_6620.zip) |
-| NF+AxCount 169, two marks | [Marks at +1 and +2](NF_AxCount_169_Two_Marks_2026-12-02.zip) |
+| NF+AxCount 170, blank, and 169, two marks | [6,554-step and 6,552-step startups](NF_AxCount_170_169_Starts_6554.zip) |
+| NF+AxCount, 2,576-instruction source | [Source, equivalence proof and direct 172-state table](NF_AxCount_2576_Source_2026-12-02.zip) |
 | NF+CS 181 and 180 | [3,318-instruction source and both tables](NF_CS_181_Shorter_Program_2026-12-02.zip) |
+
+The NF+AxCount source replaces a 35-instruction block with two increments of TOP. The verifier proves that both versions have the same effect on every register at that point. Expanding the two increments reconstructs the source for the [6,620-step, 170-state blank machine](NF_AxCount_170_Blank_6620.zip). Compiling the shorter program directly gives the 172-state table in the source packet.
 
 Earlier constructions include the [original blank-tape tables](NF_Machines_159_170_181_2026-12-02.zip), the [original prepared-tape tables](NF_Prepared_Tape_Checkpoints_2026-12-02.zip), and [NF 158 with a mark at +7](NF_158_One_Mark_2026-12-02.zip). The [NF+AxCount faster-start packet](NF_AxCount_Faster_Starts_2026-12-02.zip) also preserves the 7,816-step three-mark alternative.
 
