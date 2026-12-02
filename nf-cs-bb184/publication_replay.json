@@ -1,0 +1,12 @@
+{
+  "status": "PASS_COMPLETE_NFCS184_PORTABLE_VERIFICATION",
+  "table_sha256": "0b3294fa1b90738eb37954cf5d0b458c24d3ce289691452aa5e9c5d2b900773f",
+  "source_sha256": "d2e5d24a717180aac6ea990457311c9b192a8eb454463fbf4fab162caa1f0228",
+  "working_states": 184,
+  "blank_steps": 9189,
+  "finite_interfaces": 7650,
+  "engine_rows": 56,
+  "exact_source_preimage_steps": 3,
+  "manifest_files": 103,
+  "proof_boundary": "Written full-CS model/census, read-J and positive-MODE observation proofs, and unbounded comparator replacement, with inherited formal components. Literal source reconstruction, exact graph comparison, independent all-edge arithmetic induction, marker cases and exact finite prefixes are freshly replayed here. No fresh complete Lean theorem is claimed; the inherited v15 comparison remains the set-theoretic endpoint."
+}

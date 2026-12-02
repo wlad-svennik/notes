@@ -45,8 +45,20 @@ The reduction transfers the recent NF163 comparator: its 18-leaf predecessor is 
 
 On the inherited logical calibration and the included written source transfers, blank halting has the same full NF+CS inconsistency-search interpretation. **CS remains unrestricted: every Cantorian set is strongly Cantorian.** The packet combines executable finite certificates and written unbounded/source proofs with inherited formal components. It does **not** claim a new complete end-to-end Lean proof, or minimality of 184. The inherited v15 comparison remains the set-theoretic endpoint.
 
+## Reproduce the complete verification
+
+Extract `NF_CS_184_Complete_Verification.zip`, enter `NFCS184_Verification`, and run:
+
+```sh
+python3 verify.py
+```
+
+Python 3.10 or later and its standard library are sufficient. The package needs no network, stochastic search, Lean installation or external project. The archive was re-extracted into a fresh directory and all stages passed there; `publication_replay.json` records that run.
+
 ## Files
 
+- `NF_CS_184_Complete_Verification.zip`: one-command standalone verification, exact construction witness, all source and physical checks, and the complete simulation proof.
+- `publication_replay.json`: successful fresh-extraction verification summary.
 - `NF_CS_184.tm`: the exact complete table, with rows `state read write direction next`.
 - `NF_CS_184_Physical_Verification.zip`: final source, table, state map, exact receipts and independent physical checkers. The inherited 187-state simulation text is included specifically for its unchanged unary-engine induction; its old count/startup sections describe the predecessor.
 - `NF_CS_184_185_Source_Proof.zip`: portable logical source proof and executable binding for this 184-state machine and the independently verified intermediate 185-state machine.
