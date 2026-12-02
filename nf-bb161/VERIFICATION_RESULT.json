@@ -1,0 +1,99 @@
+{
+  "credit": "R. Gutin",
+  "status": "PASS_PORTABLE_COMPLETE161_VERIFICATION",
+  "working_states": 161,
+  "halt_excluded": true,
+  "initializer_included": true,
+  "table_sha256": "daff75c16a3aef6badcfe85c4c4b6aca7c65787181af9d046385c875c13bacbc",
+  "source_sha256": "03c21443f5f8f3be0cd33ff82f00c5aacc20e9d2e2925a2b9a65ebcb2b364ae9",
+  "controller": {
+    "source_sites": 2279,
+    "arithmetic_vertices": 2050,
+    "arithmetic_outcomes": 2978,
+    "finite_phases": 2979,
+    "alternate_words": 2,
+    "maximum_controller_and_macro_events": 431,
+    "total_controller_and_macro_events": 435761,
+    "literal_controller_segments": 2980,
+    "literal_controller_steps": 435760,
+    "maximum_literal_segment_steps": 431,
+    "extra_zero_engine_calls": 1,
+    "zero_calls": [
+      {
+        "provenance": [
+          "return",
+          2234,
+          0
+        ],
+        "at_event": 117,
+        "selector": 26,
+        "register": 6,
+        "word": "111111111111111111111111111111101001000100101111100"
+      }
+    ],
+    "warm_covered_rows": 321,
+    "warm_unused_rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "engine_hypothesis_rows": 56,
+    "pure_jump_rank": 2,
+    "trace_sha256": "75dc111824036302a8090a27903a439985f24219026189b36ef67d87ec6e5253"
+  },
+  "standard_seed_bridge": {
+    "steps": 383,
+    "final_pc": 0,
+    "initial_registers": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "final_registers": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "halt_seen": false
+  },
+  "blank_endpoint": {
+    "steps": 434905,
+    "state": 151,
+    "head": -7,
+    "source_pc": 0,
+    "registers": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "gap": 493,
+    "ones": 515,
+    "whole_tape_checked": true
+  },
+  "inherited_verification": {
+    "status": "PASS_PORTABLE_COMPLETE163_VERIFICATION",
+    "source_sha256": "03c21443f5f8f3be0cd33ff82f00c5aacc20e9d2e2925a2b9a65ebcb2b364ae9",
+    "archive_sha256": "1eb44799f94a4d03ad0264d43886420fed6e8f9c243ef2a51f2e80d99b623db0",
+    "checks_replayed": 8
+  },
+  "proof_boundary": "Complete binary blank-tape simulation of the unchanged inherited full-NF inconsistency search, including extensionality. All-natural sourcePC0 simulation with a two-edge zero invariant, exact finite controller certificates and the pinned universal unary-engine induction; no fresh end-to-end Lean/PRA build or global minimality claim."
+}
