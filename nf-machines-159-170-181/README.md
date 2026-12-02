@@ -12,6 +12,7 @@ Each binary Turing machine uses a two-way infinite tape and starts with its head
 | NF + full Rosser Axiom of Counting | Blank | [170](fast-starts/NF_AxCount_170.tm) | 0 | 6,554 |
 | NF + full Cantorian Sets | Blank | [181](fast-starts/NF_CS_181.tm) | 0 | 10,981 |
 | NF | One at +6 | [158](prepared/NF_158_One_Mark_6.tm) | 0 | 10,128 |
+| NF + full Rosser Axiom of Counting | One at +1 | [169](prepared/NF_AxCount_169_One_Mark.tm) | 78 | 8,493 |
 | NF + full Rosser Axiom of Counting | Ones at +1 and +2 | [169](prepared/NF_AxCount_169_Two_Marks.tm) | 55 | 6,552 |
 | NF + full Cantorian Sets | One at −1 | [180](fast-starts/NF_CS_180.tm) | 0 | 10,980 |
 
@@ -25,6 +26,7 @@ Extract each ZIP and run `python3 verify.py` in the machine's directory. The NF+
 | --- | --- |
 | NF 159, blank | [9,154-step startup](NF_159_Faster_Start_2026-12-02.zip) |
 | NF 158, one mark | [Mark at +6](NF_158_Mark_Plus_6_2026-12-02.zip) |
+| NF+AxCount 169, one mark | [Mark at +1, 8,493-step startup](NF_AxCount_169_One_Mark_2026-12-02.zip) |
 | NF+AxCount 170, blank, and 169, two marks | [6,554-step and 6,552-step startups](NF_AxCount_170_169_Starts_6554.zip) |
 | NF+AxCount, 2,576-instruction source | [Source, equivalence proof and direct 172-state table](NF_AxCount_2576_Source_2026-12-02.zip) |
 | NF+CS 181 and 180 | [3,318-instruction source and both tables](NF_CS_181_Shorter_Program_2026-12-02.zip) |

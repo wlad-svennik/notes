@@ -9,7 +9,7 @@ Research notes and computational projects in geometry, linear algebra, automatic
 | Theory | Blank-tape states | Prepared-tape states | Cells initially set to 1 on the prepared tape |
 | --- | ---: | ---: | --- |
 | NF | [159](nf-machines-159-170-181/fast-starts/NF_159.tm) | [158](nf-machines-159-170-181/prepared/NF_158_One_Mark_6.tm) | +6 |
-| NF + full Rosser Axiom of Counting | [170](nf-machines-159-170-181/fast-starts/NF_AxCount_170.tm) | [169](nf-machines-159-170-181/prepared/NF_AxCount_169_Two_Marks.tm) | +1, +2 |
+| NF + full Rosser Axiom of Counting | [170](nf-machines-159-170-181/fast-starts/NF_AxCount_170.tm) | [169](nf-machines-159-170-181/prepared/NF_AxCount_169_One_Mark.tm) | +1 |
 | NF + full Cantorian Sets | [181](nf-machines-159-170-181/fast-starts/NF_CS_181.tm) | [180](nf-machines-159-170-181/fast-starts/NF_CS_180.tm) | −1 |
 
 The head starts at cell 0. The blank-tape counts include initialization. The
