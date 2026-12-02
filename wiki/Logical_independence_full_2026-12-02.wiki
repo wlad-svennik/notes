@@ -1,0 +1,622 @@
+For any recursively enumerable and arithmetically sound axiomatic theory T, there exists an integer <math>N_T</math> such that T cannot prove the values of BB(n) for any <math>n \ge N_T</math>. Let <math>N_T</math> denote the least such integer. For [[wikipedia:Zermelo–Fraenkel_set_theory|Zermelo–Fraenkel set theory]] (ZF), this value is known to be in the range:
+
+<math display="block">6 \le N_{ZF} \le 187</math>
+
+This lower bound comes from the fact that [[BB(5)]] has been proven in Rocq.<ref group="footnote">The fact that this theorem has been proven in Rocq technically does not imply that the theorem must be provable in ZF, because the consistency strength of Rocq is actually higher than that of ZF. However, the BB(5) proof does not use any techniques that could not be formalized within ZF.</ref> The upper bound comes from a 187-state binary machine derived from James Chang’s 192-state construction. If ZF is consistent, the machine runs forever on the blank tape and ZF cannot prove that it runs forever. If ZF is arithmetically <math>\Sigma^0_1</math>-sound, it also cannot prove that the machine halts.<ref>FireflySentinel, [https://github.com/FireflySentinel/busy-beaver-llm-experiment/tree/13e4190f8a56988f248bc95ecd2fc4a3958e7996/ZF187 ZF187], transition table and Lean proof, 1 December 2026.</ref>
+
+An analogous threshold <math>N^{\mathrm{BBB}}_T</math> exists for the [[Beeping Busy Beaver]] function <math>\mathrm{BBB}(n)</math>, defined as the maximum step of the final visit to a designated "beep" state or transition among all <math>n</math>-state machines that visit it only finitely many times (''quasihalt''). Let <math>N^{\mathrm{BBB}}_T</math> denote the least integer such that <math>T</math> cannot prove the value of <math>\mathrm{BBB}(n)</math> for any <math>n \ge N^{\mathrm{BBB}}_T</math>. Because quasihalting is a <math>\Sigma^0_2</math> property rather than <math>\Sigma^0_1</math>, beeping machines can encode termination problems (such as hydra games) directly rather than searching for inconsistency proofs, yielding much smaller independence bounds than <math>N_T</math>.
+
+For terminology and examples, see [[User:GregoryMorse/Computability and provability guide|Computability and provability guide]].
+
+== Results by Theory ==
+Many familiar theories are comparable by consistency strength.<ref>James Walsh, [https://www.cambridge.org/core/journals/bulletin-of-symbolic-logic/article/on-the-hierarchy-of-natural-theories/FEF058E948E6E8B8A4F5F174E02AFCC9 "On the hierarchy of natural theories"],  Bulletin of Symbolic Logic, 04 December 2025, especially §9.3.1.</ref> The table follows the comparisons described below. An upper bound passes from Y to X when every relevant <math>\Delta^0_2</math> theorem of X is also provable in Y; consistency strength alone does not establish this. Empty rows have no separately listed construction.
+
+The table gives upper bounds on <math>N_T</math> provable in <math>T+\mathrm{Con}(T)</math>. For every theory <math>T</math> listed, elementary function arithmetic (EFA) together with <math>\mathrm{Con}(T)</math> suffices to prove the displayed numerical bound. With the arithmetic interpretation and numeral conventions of the corresponding row, this metatheory proves that no ordinary <math>T</math>-proof gives an exact numeral value for the step-count <math>BB(k)</math> at the listed state count <math>k</math>.<ref>[https://github.com/elliotglazer/busy-beaver/blob/c9bd5730fdb9aa8c0872f2d2ef98e494b5f30221/research-notes/efa-row-bounds-20261129/README.md Numerical Busy Beaver bounds over EFA], 29 November 2026. See the proof and arithmetic interpretation for each theory.</ref>
+
+{| class="wikitable"}
+! Theory
+! Upper bound on <math>N_T</math> provable in T+Con(T)
+! Upper bound on <math>N^{\mathrm{BBB}}_T</math>
+|-
+| ZF + Berkeley cardinal
+| 451 [https://github.com/elliotglazer/busy-beaver/blob/e39d2605e55a30b053bee42a36f14bd53b56c410/research-notes/efa-row-bounds-20261129/Berkeley.md Source]
+|
+|-
+| ZF + Reinhardt cardinal
+| 325 [https://github.com/elliotglazer/busy-beaver/tree/93d89476806cdb23b1b9b740f76a607f3b06eace/machines/reinhardt325 Source]
+|
+|-
+| ZFC+I0
+| 491 [https://github.com/elliotglazer/busy-beaver/blob/c9bd5730fdb9aa8c0872f2d2ef98e494b5f30221/research-notes/efa-row-bounds-20261129/I0-491.md Source]
+|
+|-
+| ZFC+I3
+| 334 [https://github.com/jamesyc/BusyBeaver/tree/main/I3-334 Source and Lean proof]
+|
+|-
+| New Foundations (NF) + Cantorian Sets (CS)
+| 187 [https://github.com/wlad-svennik/notes/tree/main/nf-cs-bb187 Source]
+|
+|-
+| Zermelo-Fraenkel set theory (ZF) / ZFC / NBG
+| 187 [https://github.com/FireflySentinel/busy-beaver-llm-experiment/tree/13e4190f8a56988f248bc95ecd2fc4a3958e7996/ZF187 Source and Lean proof for ZF]
+|
+|-
+| New Foundations (NF) + Axiom of Counting (AxCount)
+| 173 [https://github.com/wlad-svennik/notes/tree/main/nf-axcount-bb173 Source]
+|
+|-
+| Zermelo set theory (Z)
+| 219 [https://github.com/elliotglazer/busy-beaver/blob/main/research-notes/sat-z-update-20261128/README.md Source]
+|
+|-
+| New Foundations (NF) / Mac Lane
+| 164 [https://github.com/wlad-svennik/notes/tree/main/nf-bb164 Source]
+|
+|-
+| <math>\mathrm{Z}_2</math>
+| 245 [https://github.com/elliotglazer/busy-beaver/blob/main/research-notes/sat-z2-update-20261128/README.md Source]
+|
+|-
+|<math>\Pi^1_1\text{-CA} + \mathrm{BI}</math>
+|
+|59 [https://github.com/Mira-Cult/math/tree/32fa0c731a15dc5f482fc2e024f6c8901f72264e/turing-machines/buchholz-hydra-beeper Source]
+|-
+| KP
+| 987 [https://github.com/elliotglazer/busy-beaver/tree/49200a11c71f954baf34ef70de07f4ac19126965/research-notes/kp-optimization-20261129 Source]
+|
+|-
+| Peano Arithmetic (PA)
+| 184  [https://github.com/elliotglazer/busy-beaver/blob/main/machines/pa184/README.md Source]
+| 26 [https://github.com/Mira-Cult/math/tree/32fa0c731a15dc5f482fc2e024f6c8901f72264e/turing-machines/pa-independent-beepers Source]
+|-
+| PRA / <math>I\Sigma_1</math> / <math>\mathrm{RCA}_0</math> / <math>\mathrm{WKL}_0</math>
+| 235 [https://github.com/elliotglazer/busy-beaver/blob/e39d2605e55a30b053bee42a36f14bd53b56c410/research-notes/efa-row-bounds-20261129/PRA235.md Source]
+|-
+| SEFA
+| 308 [https://github.com/elliotglazer/busy-beaver/blob/main/research-notes/sat-sefa-update-20261128/README.md Source]
+|-
+| EFA
+| 187 [https://github.com/elliotglazer/busy-beaver/tree/5c0580cedb05c86f6d94f2f27ff2290e09f9f31b/research-notes/weak-bb-bounds-20261129 Source]
+|-
+| <math>\mathrm{Q}+\mathrm{I}\Delta_0+\Omega_1</math>
+| 217 [https://github.com/elliotglazer/busy-beaver/tree/5c0580cedb05c86f6d94f2f27ff2290e09f9f31b/research-notes/weak-bb-bounds-20261129 Source]
+|}
+
+== Axiom of Choice ==
+Due to [[wikipedia:Absoluteness_(logic)#Shoenfield's_absoluteness_theorem|Shoenfield's absoluteness theorem]], it is known that any TM proven non-halting in ZFC can also be proven non-halting in ZF (and the converse is trivially true), therefore
+
+<math display="block">N_{ZFC} = N_{ZF}</math>
+
+Therefore we refer to ZF and <math>N_{ZF}</math> throughout this article since adding the Axiom of Choice does not have any effect on Turing machine decidability.
+
+== History ==
+In a broad sense, the concept of a mechanical or computable procedure that was equivalent to the consistency of a formal theory was discovered by Kurt Gödel's incompleteness theorem, which is notable for introducing a meta-mathematical encoding of the statement that "T can prove statement S" (the provability predicate) which is used in all these machines. This was further clarified by Alan Turing and Alonzo Church's work on a formal definition of computability.
+
+Although not a traditional turing machine, in 2012 Merlin Carl and Boris Z. Moroz constructed a [[Diophantine Equation]] which had solutions if and only if NBG (Von Neumann–Bernays–Gödel set theory) is inconsistent. NBG is a conservative extension of ZFC, so solving this equation is independent of ZFC.<ref>Carl, M., & Moroz, B. Z. (2012). ''On a Diophantine representation of the predicate of provability.'' Zapiski Nauchnykh Seminarov POMI, 407, 77-104. (Republished in 2014 in the Journal of Mathematical Sciences) [https://webdoc.sub.gwdg.de/ebook/serien/e/mpi_mathematik/2006/129.pdf (preprint)]</ref>
+
+Harvey Friedman spoke of embedding consistency statements within turing machines in a [https://fomarchive.ugent.be/2004-March/008003.html 2004 posting] on the "Foundations of Mathematics" mailing list. Scott Aaronson conjectured in his [[Busy Beaver Frontier]] survey that <math>N_{ZF} \le 20</math> and <math>N_{PA} \le 10</math>, where <math>PA</math> refers to the theory of [[wikipedia:Peano axioms|Peano Arithmetic]]. Scott also mentioned (crediting Oscar Cunningham for the observation) that if there is an n-state machine that halts if and only if T is inconsistent, then <math>PA</math> + “BB(n) = b” can prove the consistency of T, where b is the true value of BB(n).<ref name=":0">Scott Aaronson. 2020. [https://www.scottaaronson.com/papers/bb.pdf The Busy Beaver Frontier]. SIGACT News 51, 3 (August 2020), 32–54. https://doi.org/10.1145/3427361.3427369</ref>
+
+
+== Zermelo–Fraenkel set theory (ZF) ==
+There is no one authoritative source on the history of TMs independent of ZF, this is our best understanding of the history of TMs found. The results before 2026 are taken from Scott Aaronson's blog announcements and Busy Beaver Frontier or self-reported by the individuals who discovered them. The Aaronson-Yedida machine used a compiler called ''Laconic'', which was then updated with NQL or "Not Quite Laconic", while the 432-state machine and its descendants use a compiler built by Andrew J. Wade. Many machines after 2026 have been generated by AI, without using a compiler.
+
+Note that only the results with a linked formal verification are known to have such a verification, with the 7910 machine in particular relying on a result from Harvey Friedman that has no published proof.
+{| class="wikitable"
+|+History of ZF independent TMs
+!States
+!Date
+!Discoverer
+!Source
+!Verification
+|-
+|7910
+|May 2016
+|Adam Yedidia and Scott Aaronson
+|Yedidia and Aaronson 2016<ref>A. Yedidia and S. Aaronson. A relatively small Turing machine whose behavior is independent of set theory. Complex Systems, (25):4, 2016. https://arxiv.org/abs/1605.04343</ref>
+|
+|-
+|1919
+|15 May 2016
+|Stefan O'Rear
+|[https://github.com/sorear/metamath-turing-machines/blob/master/machines/2016-zf-sorear-1919/zf.nql Github NQL file], [https://groups.google.com/g/metamath/c/OumBq83Ksqs/m/FogyOlLIBwAJ Metamath Group Announcement]
+|
+|-
+|748
+|May 2016
+|Stefan O’Rear
+|[https://github.com/sorear/metamath-turing-machines/blob/master/machines/2017-zf-sorear-748/zf2.nql Github NQL], Busy Beaver Frontier<ref name=":0" />
+|
+|-
+|745
+|July 2023
+|Johannes Riebel
+|Riebel 2023 Bachelor Thesis<ref>Riebel, Johannes (March 2023). ''[https://www.ingo-blechschmidt.eu/assets/bachelor-thesis-undecidability-bb748.pdf The Undecidability of BB(748): Understanding Gödel's Incompleteness Theorems]'' (PDF) (Bachelor's thesis). University of Augsburg.</ref>
+|
+|-
+|643
+|July 2024
+|Rohan Ridenour
+|[https://github.com/CatsAreFluffy/metamath-turing-machines Github NQL], [https://scottaaronson.blog/?p=8131 Aaronson Announcement]
+|
+|-
+|636
+|31 August 2024
+|Rohan Ridenour
+|[https://github.com/CatsAreFluffy/metamath-turing-machines Github NQL] ([https://github.com/CatsAreFluffy/metamath-turing-machines/commit/6fc33bef6ba8885d26aed94c83e88bdabbedb0f1 commit])
+|
+|-
+|588
+|12 July 2025
+|Andrew J. Wade
+|[https://github.com/andrew-j-wade/metamath-turing-machines Github NQL] ([https://github.com/andrew-j-wade/metamath-turing-machines/commit/30d2e3194866615f68dd2f5101cb300fb039adca commit])
+|
+|-
+|549
+|16 July 2025
+|Andrew J. Wade
+|[https://github.com/andrew-j-wade/metamath-turing-machines Github NQL] ([https://github.com/andrew-j-wade/metamath-turing-machines/commit/5d676aec074a94f598959cb3b7733a8f7781762f commit])
+|
+|-
+|432
+|19 Aug 2025
+|Andrew J. Wade
+|[https://codeberg.org/ajwade/turing_machine_explorer/commit/33b30300054242201a95679aacf7e74312bd8803b0df9a85d2314095efd6804e git commit]
+|
+|-
+|335
+|11 Oct 2026
+|Jeff Ketchersid 
+|[https://github.com/jeff87654/busy-beaver/tree/main/ZF Github]([https://discord.com/channels/960643023006490684/1331570843829932063/1559077555158392844 discord message])
+|
+|-
+|254
+|30 Sep 2026
+|[https://x.com/_mira___mira_ Mira] with use of ChatGPT, formalized by [https://github.com/jeff87654 Jeff Ketchersid] with Claude
+|[https://github.com/jeff87654/busy-beaver/tree/zf-254/ZF/m254 Github]
+|[https://github.com/jeff87654/busy-beaver/tree/zf-254/ZF/m254 Rocq file]
+|-
+|230
+|19 Oct 2026
+|[https://x.com/ElliotGlazer Elliot Glazer] with use of ChatGPT, formalized with GPT and Claude
+|[https://github.com/elliotglazer/k230-rocq Github]
+|[https://github.com/elliotglazer/k230-rocq Rocq file]
+|-
+|215
+|21 Oct 2026
+|[[wikipedia:Cleo_(mathematician)|Vladimir Reshetnikov]] formalized with Claude
+|[https://github.com/VladimirReshetnikov/ProveIt/tree/c9dc79323429112c698100f3226a6e4d56c8b782/Computability/BusyBeaver/Research/ZFC/k225-formal Github]
+|[https://github.com/VladimirReshetnikov/ProveIt/tree/c9dc79323429112c698100f3226a6e4d56c8b782/Computability/BusyBeaver/Research/ZFC/k225-formal/verification/k215 Rocq file]
+|-
+|209
+|12 Nov 2026
+|James Chang formalized with ChatGPT
+|[https://github.com/jamesyc/BusyBeaver/commit/286324f9ad106bbeab32b70404e7a82be2cd660d Github]([https://discord.com/channels/960643023006490684/960643023530762341/1570618968060858439 discord message])
+|[https://github.com/jamesyc/BusyBeaver/tree/main/ZF209/ProofSources Lean]
+|-
+|211
+|17 Nov 2026
+|Shivam Patel
+|[[Media:K211-paper.pdf|Paper]]
+|[[Media:K211-review-by-email.zip|Lean proof and replay]]
+|-
+|207
+|18 Nov 2026 (verification record)
+|James Chang; formalized with ChatGPT and Claude Code
+|[https://github.com/jamesyc/BusyBeaver/tree/main/ZF207 Github] ([https://github.com/jamesyc/BusyBeaver/blob/main/ZF207/docs/provenance.md#verification-record verification record])
+|[https://github.com/jamesyc/BusyBeaver/tree/main/ZF207/ProofSources Lean]
+|-
+|192
+|21 Nov 2026
+|James Chang formalized with ChatGPT
+|[https://github.com/jamesyc/BusyBeaver/tree/main/ZF192/paper Github]
+|[https://github.com/jamesyc/BusyBeaver/tree/main/ZF192 Lean proof and replay] <small class="plainlinks">([https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000016&version=1 Palomar])</small>
+|-
+|191
+|30 Nov 2026
+|FireflySentinel, with Gemini 4 Neon
+|[https://github.com/FireflySentinel/busy-beaver-llm-experiment/blob/375beaa2ebff6ff9b7fcb45723c13831a4f6e38e/ZF191/data/zf191.tm Transition table]
+|[https://github.com/FireflySentinel/busy-beaver-llm-experiment/blob/375beaa2ebff6ff9b7fcb45723c13831a4f6e38e/ZF191/ProofSources/ZF191/Solution.lean Lean proof]
+|-
+|187
+|1 Dec 2026
+|FireflySentinel, with Gemini 4 Neon
+|[https://github.com/FireflySentinel/busy-beaver-llm-experiment/blob/13e4190f8a56988f248bc95ecd2fc4a3958e7996/ZF187/data/zf187.tm Transition table]
+|[https://github.com/FireflySentinel/busy-beaver-llm-experiment/blob/13e4190f8a56988f248bc95ecd2fc4a3958e7996/ZF187/ProofSources/ZF187/Solution.lean Lean proof]
+|}
+[[File:ZFC Machine 254.png|thumb|The transition table of the ZF machine with 254 states. The initial state is 1.]]
+Wade's 432-state champion also omits the [[wikipedia:Axiom_of_regularity|axiom of regularity]], as ZF-regularity is also equiconsistent with ZF.
+
+== New Foundations (NF) ==
+''New Foundations'' is a formal theory created by W.V.O. Quine in 1937, based around the principle of stratified comprehension of sets. It is known to be stronger than Peano Arithmetic and second-order arithmetic, but weaker than ZF. The Github page contains a proof in Lean that it is equiconsistent with Mathias's set theory <math>\mathsf{M}</math>,<ref>wlad-svennik, "[https://github.com/wlad-svennik/notes/blob/main/nf-bb192/interpretations/MacNFU.lean#L85 notes]". GitHub repository, 18 November 2026. Accessed 22 November 2026.</ref> also known as Mac Lane set theory without choice, which is a novel result as of the time of writing (November 2026). Mac Lane set theory is far more mainstream than NF, so the following machine could be seen as an efficient way of determining which Busy Beaver value <math>\mathsf{M}</math> cannot verify.
+
+{| class="wikitable"
+|+History of New Foundations (NF) independent TMs
+!States
+!Date
+!Discoverer
+!Source
+!Verification
+|-
+|210
+|8 November 2026
+|@wlad-svennik
+|
+|[https://github.com/wlad-svennik/notes/tree/main/nf-bb210]
+|-
+|198
+|12 November 2026
+|@wlad-svennik
+|
+|[https://github.com/wlad-svennik/notes/commit/0a0c8fa5992dfdee35f18fcb718ec278378b2740]
+|-
+|192
+|16 November 2026
+|@wlad-svennik
+|
+|[https://github.com/wlad-svennik/notes/releases/tag/nf192-countdown]
+|-
+|185
+|19 November 2026
+|@wlad-svennik
+|[https://github.com/wlad-svennik/notes/tree/bfc960b0725ecab9be07518cc35954662f2592e7/nf-bb185/pa Github]
+|[https://github.com/wlad-svennik/notes/tree/bfc960b0725ecab9be07518cc35954662f2592e7/nf-bb185/pa Lean verification on Github] (currently a 20MB tarball)
+|-
+|178
+|21 November 2026
+|@wlad-svennik
+|[https://github.com/wlad-svennik/notes/tree/208dd14/nf-bb178 Github]
+|
+|-
+|177
+|21 November 2026
+|@wlad-svennik
+|
+|[https://github.com/wlad-svennik/notes/tree/main/nf-bb177 Lean verification on Github]
+|-
+|173
+|25 November 2026
+|R. Gutin and E. Glazer
+|[https://github.com/wlad-svennik/notes/blob/main/nf-bb173/NF_173.tm Transition table]
+|[https://github.com/wlad-svennik/notes/tree/main/nf-bb173 Portable implementation certificates]; inherited NF calibration includes written arguments.<ref name="nf173-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-bb173 ''Pure NF: a 173-state binary machine''], 25 November 2026.</ref>
+|-
+|164
+|1 December 2026
+|R. Gutin and E. Glazer
+|[https://github.com/wlad-svennik/notes/blob/main/nf-bb164/NF_164.tm Transition table]
+|[https://github.com/wlad-svennik/notes/tree/main/nf-bb164 Executable implementation checks and written unbounded simulation proof]; inherits the earlier logical calibration.<ref name="nf164-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-bb164 ''Pure NF: a 164-state binary machine''], machine dated 1 December 2026, publication package 2 December 2026. The package distinguishes executable checks, the written unbounded simulation argument and inherited logical calibration; it is not a new end-to-end Lean formalization.</ref>
+|}
+
+The 164-state machine implements the same calibrated arithmetic source as the earlier 173-state construction. Its NF and Mac Lane interpretation is inherited from that source; the new certificate establishes the implementation transfer and exact blank-tape startup.<ref name="nf164-release" />
+
+=== User-friendly theory ===
+
+The TM searches for an inconsistency in the theory "'''FunctionNF'''". It is defined to equal stratified λ-calculus minus pairing, minus case-expressions, plus full functional extensionality, plus an equality checker.<pre>Terms     t ::= x | t u | λx.t | (s ≐ t) | ⊤ | ⊥
+
+Depth     Each subterm occurrence has a depth relative to the term it sits in:
+            the term itself        0
+            in  t u   at depth n:  t at n+1,  u at n
+            in  λx.t  at depth n:  t at n−1
+            in  s ≐ t at depth n:  s and t at n
+
+Formation λx.t is a term iff every free occurrence of x in t has depth 0 in t.
+          Nothing else is constrained: other variables may occur at any depths.
+
+Axioms    (β)    (λx.t) u = t[u/x]
+          (ext)  (∀x. f x = g x) → f = g
+          (≐)    s = t → (s ≐ t) = ⊤        s ≠ t → (s ≐ t) = ⊥
+          (nt)   ⊤ ≠ ⊥</pre>
+
+The logic is ordinary first-order logic with equality, so unstratified ''formulas'' are allowed. Only λ is restricted.
+
+It's not obvious, but the above suffices to prove the ''Axiom of Infinity'', i.e. that the set of natural numbers exists and has all of its expected properties. It's then possible to define the set of real numbers in any of the usual ways, and do nearly all of extant mathematics.
+
+=== NF vs Mac Lane vs other set theories ===
+The Github link contains proofs in Lean that:
+
+* NF interprets FunctionNF (which is very short),
+* FunctionNF in turn interprets NFU+Infinity (which is similar to Specker's proof of the "Axiom of Infinity" within NF),
+* NFU+Infinity interprets NF, which is a novel and hard result that is not yet found in the literature,
+* NFU+Infinity interprets Mac Lane set theory,
+* Mac Lane set theory interprets TSTI (Theory of Simple Types plus (Axiom of) Infinity),
+* TSTI is equiconsistent with NFU+Infinity.
+
+So overall, the machine halts iff there exists an inconsistency in ''any'' of the above theories. Regardless, Mac Lane set theory is actually ''weaker'' than NF in terms of ''intepretability strength'', as opposed to just consistency strength.
+
+==== With Rosser's Axiom of Counting ====
+
+
+If we add the ''Axiom of Counting'' (AxCount) to NF, which is the rather tautological-looking axiom<blockquote><nowiki>For any finite set S, |S| = |{{x}</nowiki> : x ∈ S}|      (i.e. the number of elements of S doesn't change when you replace each element x with the singleton {x})</blockquote>then it's sufficient to prove Con(Z). The earlier construction had 187 states.
+
+ZFC can prove Con(NF + AxCount).
+
+On 25 November 2026, R. Gutin and E. Glazer published a '''182-state''' implementation of the NF + AxCount inconsistency search. It preserves the 3,397-instruction source and full Rosser Counting over internal natural numbers. The release includes portable verification, a full physical-phase and blank-start kernel replay, and a separate statement of the inherited calibration's written components.<ref name="axcount182-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-axcount-bb182 ''NF + full AxCount: 182-state binary machine''], 25 November 2026.</ref>
+
+The latest construction, dated 2 December 2026, has '''173 working states'''. It continues to implement full Rosser Counting over the internal natural numbers. The release includes the literal transition table, executable certificates and Lean component certificates covering 6,014 physical windows, 38 blank-start segments and 80 engine lemmas. The global simulation and the inherited logical calibration retain the written arguments stated in the package.<ref name="axcount173-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-axcount-bb173 ''NF + full AxCount: a 173-state binary machine''], 2 December 2026.</ref>
+
+==== With the Axiom of Cantorian Sets ====
+If we add the ''Axiom of Cantorian Sets'' (CS) to NF, which is the seemingly tautological-looking axiom:<blockquote>Every ''Cantorian'' set is ''strongly Cantorian''.</blockquote>where:<blockquote>S is called ''Cantorian''<nowiki> if |S| = |{{x}</nowiki> : x ∈ S}|,
+
+
+S is called ''strongly Cantorian'' if {(x, {x}) : x ∈ S} is a set.</blockquote>Oddly enough, the class {(x, {x}) : x ∈ S} is not always a set in NF(U). For example, the universal set V cannot be Cantorian: If V were Cantorian, it would result in Cantor's paradox
+
+<math>\begin{matrix}
+|V| &=& \left|\{\{x\} \,:\, x\in V\}\right| &\text{(Assumed V is Cantorian)}\\
+&<& |P(V)| &\text{(Provable in NF)}\\
+&=& |V|\\
+\end{matrix}</math>
+
+NF + Cantorian Sets is stronger than ZFC since it proves Con(ZFC). (See also Enayat's 2026 preprint "[https://arxiv.org/abs/2610.19283 What David Teaches Goliath: An Inevitable Extension of ZFC]" about the related theory NFUA, and its theorem 7.2 putting its consistency strength at the level of <math>n</math>-Mahlo cardinals.) A predecessor has '''197 working states''', with a certificate dated 24 November 2026. Its full-CS proof-search source is preserved; the release supplies a portable certificate for universal symbolic phases, the source invariant and the complete blank-tape startup, together with the inherited calibration notes.<ref name="nfcs197-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-cs-bb197 ''NF + CS: a 197-state binary Turing machine''], certificate dated 24 November 2026.</ref>
+
+The latest complete construction, dated 2 December 2026, has '''187 working states''' and starts on the blank tape. It implements the full CS axiom for every Cantorian set, with no restriction to well-orderable sets. The package supplies executable certificates, a written unbounded physical simulation and written source-translation arguments, together with the inherited logical calibration. The related 186-state arithmetic core is not a complete blank-tape machine.<ref name="nfcs187-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-cs-bb187 ''NF + CS: a 187-state binary Turing machine''], 2 December 2026.</ref>
+
+=== Implementation theory: The combinatory calculus ===
+FunctionNF is not implemented directly. Instead, a massively leaner form is implemented, in the form of a [https://en.wikipedia.org/wiki/combinatory_logic combinatory logic] which consists of just three nonlogical primitives:
+
+* Binary application <math>xy</math>, associated to the left.
+* A constant <math>q</math>. This is a fixed-point tester.
+* A binary function <math>H(x,y)</math>. This is a merger between the ''K'' combinator and a [https://en.wikipedia.org/wiki/skolem_function Skolem function] for function extensionality.
+
+Define the convenient shorthands
+
+:<math>\begin{aligned}
+K(x)&:=H(x,x),\\
+r&:=(qq)q,\\
+b&:=(q(qq))r.
+\end{aligned}</math>
+
+The six axioms, with all free variables universally quantified, are:
+
+{| class="wikitable"
+! No.
+! Axiom
+! Role
+|-
+| 1
+| <math>H(x,x)y=x</math>
+| Constant functions
+|-
+| 2
+| <math>bxyz=(xH(z,z))(yz)</math>
+| Combinatory composition
+|-
+| 3
+| <math>xy=y\implies(qx)y=b</math>
+| Positive equality test
+|-
+| 4
+| <math>xy\ne y\implies(qx)y=r</math>
+| Negative equality test
+|-
+| 5
+| <math>xH(x,y)=yH(x,y)\implies x=y</math>
+| Extensionality witness
+|-
+| 6
+| <math>q(qq)\ne qq</math>
+| Nondegeneracy
+|}
+
+In particular, <math>K(x)y=x</math> follows immediately from axiom 1. It is not a separate axiom.
+
+==== With Rosser's Axiom of Counting ====
+The earlier 187-state Counting presentation uses the same three primitives. In the six-axiom calculus above, <math>b</math> serves both as ⊤ and is meant to satisfy axiom 2. By contrast, the Counting variant uses <math>qq</math> for ⊤, and makes ''<math>b</math>'' honour axiom 2 by defining <math>b:=(rq)q</math>. The definitions <math>K(x):=H(x,x)</math> and <math>r:=(qq)q</math> carry over.<ref>[https://github.com/wlad-svennik/notes/releases/tag/counting201-zermelo ''A 201-state Busy Beaver bound for Zermelo set theory''], proof and verification files.</ref>
+
+With this definition of <math>b</math>, axioms 1, 2, 4 and 5 carry over as written. Replacing axioms 3 and 6 and adding axiom 7 gives the following changes. All free variables are universally quantified.
+{| class="wikitable"
+!No.
+!Axiom
+!Role
+|-
+|3
+|<math>xy=y \implies (qx)y=qq</math>
+|Positive fixed-point test
+|-
+|6
+|<math>qq\ne q</math>
+|Nondegeneracy. The machine halts if it derives <math>qq=q</math>.
+|-
+|7
+|<math>(r(rx))q=rx</math>
+|Counting
+|}
+Thus <math>r</math> has two roles. It serves as ⊥, and it is the operator in the Counting axiom. To read axiom 7, put <math>a=rx</math>. The axiom then says that for every <math>a</math> in the range of <math>r</math>, applying <math>ra</math> to the fixed argument <math>q</math> recovers <math>a</math>.
+
+=== Fragment of First-Order Logic ===
+Notably, we '''do not''' implement the whole of First-Order Logic: The quantifier ∀ can be defined ''internally'' to CombNF / FunctionNF:<blockquote>∀ := λP.(P ≐ λx.⊤)
+
+¬ := λp.(p ≐ ⊥)
+
+∃ := λP. ¬ (∀ λx. ¬ (P x))</blockquote>Moreover, we've avoided implementing variables thanks to our use of combinatory logic. The only fragment of First-Order Logic we ''do'' implement consists of "=", the above function symbols, and propositional logic. This is similar to [[wikipedia:primitive_recursive_arithmetic|Primitive Recursive Arithmetic]] and [[wikipedia:system_T|System T]].
+
+=== What the symbols do ===
+<math>q</math> is an equality tester:
+
+:<math>(qx)y=
+\begin{cases}
+b,&xy=y,\\
+r,&xy\ne y.
+\end{cases}</math>
+
+<math>H</math> has two jobs. On the diagonal it constructs constant functions:
+
+:<math>H(x,x)y=x.</math>
+
+Off the diagonal it supplies a witness to distinguish two functions whenever they are different:
+
+:<math>x\ne y\implies xH(x,y)\ne yH(x,y).</math>
+
+<math>b</math> supplies the composition law
+
+:<math>bxyz=x(K(z))(yz).</math>
+
+Here <math>b</math> and <math>r</math> are terms, not primitive constants.
+
+Once again, we do '''not''' implement the whole of First-Order Logic.
+
+The reductions distinguish the literal-machine implementation proofs from their logical calibrations. The current '''164-state NF''', '''173-state AxCount''' and '''187-state CS''' packages include exact transition tables and executable implementation checks. The AxCount package also includes new Lean component certificates; the NF and CS reductions use written unbounded simulation arguments. Each package states which parts of its logical calibration are inherited and which remain written arguments, so these releases are not presented as new end-to-end Lean formalizations. A new PA or Zermelo bound for an exact reduced table requires the corresponding internal arithmetic transfer; the smaller state count alone does not establish that transfer.<ref name="nf164-release" /><ref name="axcount173-release" /><ref name="nfcs187-release" />
+
+== Peano Arithmetic (PA) ==
+The ZF bound applies to PA because ZF proves the arithmetical theorems of PA. In turn, a proof of an exact Busy Beaver value in any theory listed below PA would give a PA proof of that same value. For <math>n \ge 196</math>, a proof of <math>BB(n)=b</math> would let PA decide whether the 196-state machine halts by padding it to <math>n</math> states and checking its first <math>b</math> steps.
+
+{| class="wikitable"
+|+History of Peano Arithmetic (PA) independent TMs
+!States
+!Date
+!Discoverer
+!Source
+!Verification
+|-
+|372
+|11 February 2026
+|@LegionMammal978 (Matthew House)
+|[https://github.com/LegionMammal978/turing_machine_explorer/blob/main/pa.py Github]
+|
+|-
+|238
+|14 October 2026
+|Mira
+|[https://github.com/jeff87654/busy-beaver/tree/830ef24141c48b7e779e4d8a024440ea6e36c26f/PA/m238 Github]
+|-
+|196
+|12 Nov 2026
+|James Chang formalized with ChatGPT
+|[https://github.com/jamesyc/BusyBeaver/commit/64ff1b3047b951b25129d4ab897ccf1728b66dbf Github]
+|[https://github.com/jamesyc/BusyBeaver/tree/main/PA196/ProofSources Lean] <small class="plainlinks">([https://palomar-registry.org/entry?id=PALOMAR-2026-11-13-000007&version=1 Palomar])</small>
+|-
+|}
+The 372-state machine takes Wade's ZF champion and replaces the set theory axioms with one axiom schema of "adjunction + separation", which has been shown to interpret PA.<ref>https://mathoverflow.net/questions/508137/interpreting-pa-with-only-adjunction-separation/508161</ref>
+
+The 177-state machine halts exactly when NF proves a contradiction.<ref>https://github.com/wlad-svennik/notes/tree/main/nf-bb177</ref> The Holmes–Wilshaw consistency proof for NF therefore establishes in ZFC that the machine runs forever.<ref>M. Randall Holmes and Sky Wilshaw, [https://arxiv.org/abs/1503.01406 ''NF is Consistent''].</ref> For this same machine, PA proves that if it runs forever, then PA is consistent.<ref>https://github.com/wlad-svennik/notes/tree/main/nf-bb177</ref> By Gödel's second incompleteness theorem, PA cannot prove that it runs forever. If PA proved a numerical upper bound on <math>BB(177)</math>, it could verify that the machine runs that many steps and hence prove that it runs forever. Thus <math>N_{\mathrm{PA}}\leq 177</math>.
+
+=== Weaker arithmetical theories ===
+Even <math>R_0</math>, a proper subtheory of Tarski–Mostowski–Robinson <math>R</math>, proves every true individual halting assertion because it proves all true <math>\Sigma_1</math> sentences in the usual language of arithmetic.<ref>Taishi Kurahashi and Albert Visser, [https://doi.org/10.1017/jsl.2024.84 Certified Σ₁-Sentences], §2, Theorem 2.3.</ref> Between Robinson arithmetic <math>Q</math> and bounded induction <math>I\Delta_0</math> lie <math>\mathrm{PA}^{-}</math>, the theory of discretely ordered semirings, and <math>\mathrm{IOpen}</math>, which adds induction for quantifier-free formulas.<ref>Kazuyuki Tanaka, [https://hep.tsinghua.edu.cn/~liwj/AU2024-lec03-08.pdf Logic and Computation I, Part 3a. Formal Arithmetic], Corollary 3.43.</ref> Further up, <math>\mathrm{EA}^{+}</math> adds total superexponentiation to EFA. It proves the consistency of <math>I\Delta_0</math>, which EFA cannot prove.<ref>Samuel R. Buss, [https://mathweb.ucsd.edu/~sbuss/ResearchWeb/handbookII/ChapterII.pdf First-Order Proof Theory of Arithmetic], §4.3.</ref>
+
+Theories grouped in one arithmetic row have the same Busy Beaver threshold. For fixed standard <math>n</math> and <math>b</math>, a counterexample to <math>BB(n)\le b</math> is a halting computation of an <math>n</math>-state machine lasting more than <math>b</math> steps. A proposed computation can be checked in polynomial time in the length of its complete history. When <math>BB(n)=b</math> is true, a particular halting run witnesses the matching lower bound.
+
+With this explicit history coding, <math>\mathrm{PV}_1</math> and <math>S^1_2</math> agree on the universal equations expressing the upper bounds. Full bounded arithmetic <math>S_2</math> and <math>I\Delta_0+\Omega_1</math> are two theories in the same language which prove the same sentences.<ref>Jan Krajíček, [https://www.karlin.mff.cuni.cz/~krajicek/kniha.pdf Bounded Arithmetic, Propositional Logic, and Complexity Theory], Lemma 5.2.15 and Theorem 5.3.4.</ref> Buss's conservation theorem similarly gives <math>T^1_2</math> and <math>S^2_2</math> the same provable upper bounds.<ref>Samuel R. Buss, [https://mathweb.ucsd.edu/~sbuss/ResearchWeb/BAaxioms/camera.pdf Axiomatizations and Conservation Results for Fragments of Bounded Arithmetic].</ref>
+
+Finally, <math>I\Sigma_1</math>,<ref name="Avigad02">Jeremy Avigad, "[https://www.andrew.cmu.edu/user/avigad/Papers/omegasubmodels.pdf Notes on Π¹₁-conservativity, ω-submodels, and the collection schema]" (2002). Accessed November 2026.</ref><sup>p. 4</sup> <math>\mathrm{RCA}_0</math>,<ref name="Avigad02" /><sup>p. 4</sup> and <math>\mathrm{WKL}_0</math><ref name="Avigad02" /><sup>p. 3</sup> agree with PRA on <math>\Pi^0_2</math> arithmetic sentences, which suffices for all four to share a threshold.
+
+== Large cardinals ==
+These tables are for theories stronger than ZFC.
+
+{| class="wikitable"
+|+History of ZFC + I3 independent TMs
+!States
+!Date
+!Discoverer
+!Source
+!Verification
+|-
+|380
+|21 Nov 2026
+|James Chang; formalized with ChatGPT
+|[https://github.com/jamesyc/BusyBeaver/blob/main/I3-380/paper/i3-380.pdf Paper]
+|[https://github.com/jamesyc/BusyBeaver/tree/main/I3-380/ProofSources Lean]
+|-
+|334
+|24 Nov 2026 (registered)
+|James Chang; formalized with Codex
+|[https://github.com/jamesyc/BusyBeaver/blob/main/I3-334/paper/i3-334.pdf Paper]
+|[https://github.com/jamesyc/BusyBeaver/tree/main/I3-334/ProofSources Lean] <small class="plainlinks">([https://palomar-registry.org/entry?id=PALOMAR-2026-11-24-000002&version=1 Palomar])</small>
+|}
+
+{| class="wikitable"
+|+History of ZFC + I0 constructions
+!States
+!Date
+!Discoverer
+!Source
+!Verification
+|-
+|451 (conditional)<ref group="footnote">Let <math>T=\mathrm{ZFC}+I_0</math>, let <math>B</math> be ZF with a Berkeley cardinal, and let <math>A</math> be Chang's Craig presentation of the arithmetic consequences of <math>T</math>. If <math>T</math> is consistent and <math>B</math> proves <math>\mathrm{Con}(A)</math> in its natural numbers, then <math>T</math> cannot prove that the 451-state machine runs forever. If <math>B</math> is consistent, the machine runs forever, and arithmetic <math>\Sigma_1</math>-soundness of <math>T</math> then rules out a <math>T</math>-proof that it halts. [https://github.com/jamesyc/BusyBeaver/blob/88c1fdbbddb1f9759d9a12a6345acfecfbcdcbfc/I0-451/paper/i0-451.tex Chang's theorem and hypotheses].</ref>
+|21 Nov 2026
+|James Chang; formalized with ChatGPT
+|[https://github.com/jamesyc/BusyBeaver/blob/main/I0-451/paper/i0-451.pdf Paper]
+|[https://github.com/jamesyc/BusyBeaver/tree/main/I0-451/ProofSources Lean]
+|-
+|491
+|29 November 2026
+|Based on James Chang's register interpreter
+|[https://github.com/elliotglazer/busy-beaver/blob/c9bd5730fdb9aa8c0872f2d2ef98e494b5f30221/research-notes/efa-row-bounds-20261129/I0-491.md Construction and transition table]
+|[https://github.com/elliotglazer/busy-beaver/blob/c9bd5730fdb9aa8c0872f2d2ef98e494b5f30221/research-notes/efa-row-bounds-20261129/I0-independent-491.md Independently audited paper proof] for the proper-ultrapower formulation of <math>I_0</math>, using ordinary consistency
+|}
+
+{| class="wikitable"
+|+History of ZFC + "There exist arbitrarily large subtle cardinals" independent TMs
+!States
+!Date
+!Discoverer
+!Source
+!Verification
+|-
+|493
+|25 February 2026
+|@LegionMammal978
+|[https://github.com/Saoi2/turing_machine_explorer/blob/main/subtle.tm Github]
+|
+|}
+This machine takes Wade's ZF champion and adds the [[wikipedia:Axiom_of_choice|axiom of Choice]] and a statement from Harvey Friedman (Proposition 4.3 of [https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/PrimitiveIndResults071302-189vmn0.pdf "Primitive Independence Results"])<ref>H. Friedman, "[https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/PrimitiveIndResults071302-189vmn0.pdf Primitive Independence Results]" (2002). Accessed February 2026.</ref> which Friedman showed to be equivalent to "There exist arbitrarily large subtle cardinals" over ZFC.
+
+For reference, this theory is between the strength of "strongly unfoldable" and "<math>0^\sharp</math> exists" on the [[wikipedia:Large_cardinal|large cardinal hierarchy]] on Wikipedia.<ref>C7X, "[https://mathoverflow.net/questions/508364/what-is-the-consistency-strength-of-srp-stationary-ramsey-property#comment1324587_508372 What is the consistency strength of SRP (Stationary Ramsey Property)?]". MathOverflow comment, 22 February 2026. Accessed 22 November 2026.</ref>
+
+Note: The initial machine produced in 2016 by Yedidia and Aaronson is designed to halt iff a certain statement created by Harvey Friedman is true.<ref name=":0" /> According to Friedman (without a published proof), this statement is independent of the theory "Stationary Ramsey Property" or ''SRP'', which is equiconsistent with the theory <math>ZFC + \{\text{``There is a }k\text{-subtle cardinal``}\mid k\in\N\}</math> which is also between the strength of "strongly unfoldable" and "<math>0^\sharp</math> exists" on the large cardinal hierarchy.<ref>tlonuqbar, "[https://mathoverflow.net/questions/508364/what-is-the-consistency-strength-of-srp-stationary-ramsey-property What is the consistency strength of SRP (Stationary Ramsey Property)?]" (2026). MathOverflow post, accessed February 2026.</ref> However, the theory used by the BB(493) machine is also independent of this theory.
+
+{| class="wikitable"
+|+History of ZF + "There exists a Berkeley cardinal" independent TMs
+!States
+!Date
+!Discoverer
+!Source
+!Verification
+|-
+|1399
+|8 November 2026
+|@Meganeuridae
+|[https://github.com/Meganeuridae/large-cardinal-tms/blob/main/berkeley-rocq/machine/machine.tm Github]
+|[https://github.com/Meganeuridae/large-cardinal-tms/tree/main/berkeley-rocq/coq/Berkeley Rocq file]
+|-
+|451
+|21 November 2026 (machine)
+|James Chang (machine)
+|[https://github.com/jamesyc/BusyBeaver/blob/88c1fdbbddb1f9759d9a12a6345acfecfbcdcbfc/I0-451/data/zf-berkeley-451.tm Transition table]
+|[https://github.com/elliotglazer/busy-beaver/blob/e39d2605e55a30b053bee42a36f14bd53b56c410/research-notes/efa-row-bounds-20261129/Berkeley.md Paper proof of the Berkeley numerical bound], 29 November 2026
+|}
+
+Berkeley cardinals are perhaps the strongest family of large cardinals considered, initially proposed by Hugh Woodin at a lecture at UC Berkeley as an axiom that was "obviously inconsistent".{{Citation needed}} However, no inconsistency has been found and many people now believe it may be consistent. Berkeley cardinals are known to be inconsistent with the axiom of choice.
+
+== Beeping TMs ==
+The machines below are Turing Machines with designated "beeping" transitions or states. The machine is said to "beep" when it visits them. The machines beep infinitely many times, yet the named theory is unable to prove this. So the related [[Beeping Busy Beaver]] number is unprovable in that theory.
+{| class="wikitable"
+|+History of Independence Beeping TMs
+!Date
+!Theory
+!Discoverer
+!States
+!Source
+|-
+|2026-11-29
+|PA
+|Mira
+|26
+|[https://github.com/Mira-Cult/math/tree/32fa0c731a15dc5f482fc2e024f6c8901f72264e/turing-machines/pa-independent-beepers/machines/M26 Source]
+|-
+|2026-11-30
+|Π¹₁-CA + BI
+|Mira
+|59
+|[https://github.com/Mira-Cult/math/tree/32fa0c731a15dc5f482fc2e024f6c8901f72264e/turing-machines/buchholz-hydra-beeper Source]
+|}
+
+== See also ==
+* [[User:GregoryMorse/Computability and provability guide|Computability and provability guide]]
+* [[Palomar formalizations]]
+
+== Footnotes ==
+<references group="footnote"/>
+
+== References ==
+<references />
+
+[[Category:Zoology]]

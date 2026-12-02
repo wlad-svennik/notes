@@ -1,0 +1,28 @@
+{
+  "verification_date": "2026-12-02",
+  "command": "python3 verify.py",
+  "exit_code": 0,
+  "stages": {
+    "engine": "PASS_ARBITRARY_TAIL_LOCAL_ENGINE_IDENTITIES",
+    "independent": "PASS_INDEPENDENT_PREFIX_SOURCE_AND_BIT_WINDOW_AUDIT",
+    "integer_blank": "PASS_INDEPENDENT_INTEGER_TAPE_BLANK_REPLAY",
+    "interfaces": "PASS_INDEPENDENT_SOURCE_AND_UNIVERSAL_INTERFACE_HYPOTHESES",
+    "reconstruction": "PASS_EXACT_FROZEN_MACHINE_RECONSTRUCTION",
+    "set_early": "PASS_INDEPENDENT_SET_TAPE_BLANK_REPLAY",
+    "source_binding": "PASS_PORTABLE_NFCS187_SOURCE_BINDING",
+    "source_join": "PASS_INDEPENDENT_SET_TAPE_BLANK_AND_EVERY_SOURCE_PHASE_TO_STANDARD"
+  },
+  "transition_table": {
+    "working_states": 187,
+    "symbols": 2,
+    "transition_rows": 374,
+    "initial_state": 0,
+    "halt_state": 187,
+    "sha256": "682ffbda65739912d1e3c004e8badf4175d68c4f29f17fe815eefc77fe598d5e"
+  },
+  "source_archive": {
+    "name": "NFCS_187_Verification_2026-12-02.zip",
+    "sha256": "4b0f7691d02c664b5e708e01bb5195b429f91fb3a0baf51bdbafe29a0b3f2132"
+  },
+  "scope": "Fresh replay of the existing complete portable certificate. Written unbounded and logical arguments and inherited calibration retain their stated proof boundary. No new Lean compilation."
+}

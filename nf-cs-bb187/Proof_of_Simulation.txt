@@ -1,0 +1,295 @@
+NF+CS187: source transfer, universal simulation, and blank initialization
+R. Gutin / E. Glazer project
+2 December 2026
+
+1. Exact claim and its logical boundary
+
+The final table machine/candidate.tm has187 working states, initial state0,
+two tape symbols, a two-way infinite initially zero tape, and separate halt
+label187. Its exact SHA-256 is:
+
+682ffbda65739912d1e3c004e8badf4175d68c4f29f17fe815eefc77fe598d5e
+
+It reaches the standard seed of the explicitly supplied source after459665
+literal Turing steps. From every canonical source frame it simulates that
+source on arbitrary natural register values. Thus its blank halting is
+equivalent to source halting from the standard seed. The source's full
+NF+CS inconsistency-search interpretation follows from the inherited
+calibration, the natural-column source transfer, and the positive-MODE
+observation transfer described below. CS is unrestricted: every Cantorian
+set is strongly Cantorian.
+
+This argument combines exact executable finite certificates with induction
+on unary lengths and finite lists of register blocks, plus the written
+logical-source transfers. It is not a newly compiled complete Lean proof.
+The inherited endpoint includes previously kernel-checked components and
+the written R. Gutin--E. Glazer v15 consistency comparison. The supplied
+source notes preserve those distinctions. The physical checkers do not
+reprove the set-theoretic comparison or convert it into a kernel theorem.
+
+2. The source changes and their separate justifications
+
+There are two semantic source changes relative to the earlier lineage,
+followed by an exact arithmetic-graph implementation change. Their roles
+must not be conflated.
+
+2.1. The natural witness column for full CS
+
+The recovered parent host has4380 primitive instructions. The natural-column
+source has4335. Its CS witness prefix changes from ZZAI1I11 to AZI11,
+representing the switch from H(J,Js) to H(s,J). Exactly three parent formula
+atoms are deleted, and the first CS atom changes from Z to A. The complete
+closed emitter has235 atoms rather than238. Independent source decoding
+checks the exact canonical atom bodies against the accepted197 source,
+the reconstruction of the edited token tree, all2976 exterior leaves and
+their3905 unchanged edges, the emitter's complete exits, and its fixed
+selector/guard/backedge interface.
+
+The written natural-column argument reserves positive raw slots H(a,0)
+for the ordinary full-CS witnesses. The exceptional raw corner H(0,0)
+retains its forced diagonal value. The variable tester and RPR argument
+make the CS premise false at that exceptional corner. Positive-coordinate
+representatives preserve the required extensionality statements. The
+retained CS row therefore covers full CS, without restricting it to
+wellorderable sets or assuming a represented uniform witness selector.
+The marker numeral, ordinary row count, stack interface, and census
+synchronization are unchanged. The archived natural-column and host
+transfer notes supply the detailed upper and lower interpretations.
+
+2.2. Observe the goal only on positive MODE
+
+The next change alters one primitive control edge. The zero outcome of
+the parameter decrement CD4 at primitive PC4288 formerly entered the
+cache=3 observer at PC4315; it now enters the cache-clear loop at PC4319.
+Its positive successor remains PC4289. All other primitive operations,
+register operands, successors, and235 formula atoms are unchanged.
+The preferred tail association is (((D,(P,G)),C),S), where D tests the
+parameter, P copies/pushes, G observes the goal, C clears the cache, and
+S pops the stack. Exact primitive source SHA-256:
+
+edad743e70a21415c3a8e5f968bf586009368307b899f2bb1cb590f56c1590de
+
+The unchecked command transformations are unchanged. For effective MODE
+immediate zero, clearing the cache before popping it has the same payload
+effect with or without the optional preceding observation. Positive MODE
+still observes the old cache and has its original transformation.
+
+Soundness follows from the same theoremhood invariant: every remaining
+halt observes numerical goal3 in a sound cache state. Suppressing some
+observations creates no new possible halt.
+
+For completeness, the existing proof-word construction first puts goal3
+in TOP. Append MODE1;MODE1. The first MODE is positive for every natural
+parameter; it either halts on an earlier cache goal or moves TOP3 into
+CACHE. The second MODE is again positive and observes CACHE3. This
+replaces the former detecting suffix MODE1;MODE0. The unchecked command
+semantics, marker trajectories, and moving-census synchronization are
+unchanged, so the new finite detecting word is covered by the same census
+argument. This is a written semantic transfer, not an assertion that the
+new primitive graph is identical to the former observer graph.
+
+2.3. Exact contextual implementation of the changed source
+
+The final contextual source has3332 sites and SHA-256:
+
+2a9d864ee1d1e789836bb2576bd83beb835cf51a454ff8e03a0db5228ebd9477
+
+It is obtained by exact contextual fusion and source-tree reassociation,
+including a reassociation that makes the five-one right guard valid. The
+changed4335-site primitive source and this3332-site source have the same
+ordered graph of2996 increment/decrement vertices and4343 branches after
+finite pure jumps are contracted. Their initial arithmetic vertex agrees.
+All instruction kinds, register operands, and successors agree, including
+both outcomes of every decrement. Pure-jump chains have rank at most two.
+
+A fused clear leaf means one decrement, a positive self-edge, and a zero
+exit. It does not treat an unbounded clearing loop as a single physical
+step. Fused increment/continue leaves also retain one arithmetic operation
+and its exact successor. The graph comparison therefore preserves the
+whole arithmetic computation on every natural register vector, up to
+finite pure-jump stuttering, and introduces no infinite jump-only run.
+
+3. Canonical physical frames
+
+Write the logical register vector as(R0,...,R8). From the program toward
+the left exterior, the physical block order is:
+
+  [3,1,6,5,4,7,0,8,2].
+
+A value v occupies v+1 consecutive ones followed, outward, by a separator
+zero. There are exactly nine blocks. The left exterior beyond them is
+blank. The logical register names retain their source meanings; only
+their physical placement changes.
+
+At physical source-root state186, the head is at relative coordinate0.
+Complemented source-address bits occupy coordinates0,-1,-2,... . Unused
+address cells through-43 are ones. To their left are p additional padding
+ones for any natural p, then a two-zero gate, then the nine register blocks.
+Coordinates1 through8 contain guard01111100. The finite controller window
+is therefore the52-cell interval[-43,8]. The right exterior may be arbitrary
+for the finite-window proof; it is blank in the actual startup certificate.
+
+Every source path fits with the required leading interface one. The window
+size does not depend on register values or padding. This separates the
+finite address computation from the unbounded register calculation.
+
+4. Arithmetic for every natural register vector
+
+The engine is taken from the ZF191/ZF187 lineage, pinned at commit
+13e4190f8a56988f248bc95ecd2fc4a3958e7996 in:
+https://github.com/FireflySentinel/busy-beaver-llm-experiment
+
+The argument uses56 exact transition identities: both rows of seven
+arithmetic states and twenty selector states, plus the read-one rows of
+the two return scanners. The final187-state table satisfies those literal
+identities after its checked state renaming. The checkers spell out the
+identities independently of the optimizer. Return-scanner read-zero
+behavior belongs to the finite controller proof.
+
+For an outward-facing register block write B(v)=1^(v+1)0. A selector
+preserves ones while moving left, and consumes one selector-chain step at
+each zero. Two chain steps cross the gate; subsequent steps cross the
+preceding register blocks. Slot j, numbered from zero, uses chain index
+j+2, at most ten. Induction on each unary length and then on the finite
+list of preceding blocks proves selection for every natural register
+vector.
+
+A successful arithmetic operation returns with a moving zero marker.
+Elementary identities move the marker past a body one in five steps,
+past a separator followed by a compulsory block one in four, and past
+the gate zeros in two. Unary-length induction iterates the first identity;
+finite block-list induction composes the separator and gate identities.
+
+For increment, copy0 scans the selected block and replaces its outward
+separator with a one. A copy1/copy0 detour propagates the separator through
+the remaining blocks to the blank exterior, then returns with the marker.
+The empty suffix has a two-step cap identity. For a nonempty suffix, the
+body detour, unary scan, and induction hypothesis pass its first block;
+the marker identities reconstruct that block on return. The selected value
+increases by one, and the other values and blank left exterior persist.
+
+For zero decrement, the compulsory one is immediately followed by the
+separator. The three-step zero-begin identity starts the zero return.
+Earlier blocks are traversed by the separator identities and unary scans;
+the gate finishes at readZero. Values and padding are unchanged. For a
+positive decrement of v+1, the seven-step planting identity removes one
+body one and starts the marker return. The marker induction gives value v
+and preserves the other registers.
+
+Increment and positive decrement move the gate left by one, increasing
+padding by one. Zero decrement preserves padding. Read-one scanner loops
+cross arbitrary padding lengths and re-enter the finite controller window.
+Every such macro terminates in finite positive time on every natural frame.
+
+check_local_engine_lemmas.py verifies ten elementary word identities on
+the exact final table with all unstated exterior cells marked UNKNOWN.
+Reading an unstated cell rejects the trace. It separately checks25 unary
+scan rows and20 selector-zero rows used in the inductions. These are
+arbitrary-tail identities supporting the written induction; a sample of
+small register values is not substituted for an unbounded proof.
+
+5. Exhaustive finite controller and composition
+
+For every one of3332 source sites, independent checkers derive its exact
+address window from the complete source tree and execute the final binary
+table literally. A pure jump must return at root186 with the exact source
+successor address and whole window. A halt must reach halt187. An arithmetic
+instruction must exit the left boundary in the selector for its correct
+physical register, with the required leading interface one intact.
+
+For all4343 arithmetic outcomes, including both decrement branches, the
+appropriate return scanner resumes at the finite window's left edge.
+The exact successor address, complete guard, root state and head position
+must result. The longest single finite-window phase takes148 transitions.
+Every trace stays within its specified window, so each literal read sees
+a known bit. Induction on the trace length lifts it to every allowed
+exterior, independently of what those unvisited cells contain.
+
+Compose an issue trace, the all-natural arithmetic macro, and its return
+trace. This yields one correct source phase for every natural register
+vector and padding length. Successful arithmetic increases padding; zero
+decrement and jumps preserve it. Direct jump and halt traces give the
+other source cases. Every nonhalting phase terminates, and there is no
+premature halt. Consequently source and physical halting agree from every
+canonical frame, and an infinite source computation gives an infinite
+physical computation.
+
+All7675 ordinary source-entry and arithmetic-return obligations pass for
+the final table. Its admission does not depend on omitting unreachable
+cases or on a finite bound for register values.
+
+6. State count and exact initialization
+
+The frozen raw contextual compiler table has207 working labels. Explicit
+controller rewrites and graph compaction produce a187-label table with186
+computation states and one unused initializer label. Physical register
+transport changes only the certified selector-entry destinations and is
+followed by the complete independent window and engine audit.
+
+The final initializer occupies that unused state0. On reading zero it
+writes one, moves left and enters state102. Its read-one row writes one,
+moves right and halts; that row is not used by the actual startup. No
+computation row targets state0. Every one of the187 labels is graph
+reachable from initial state0, while exactly186 are reachable from the
+source root. The halt label is excluded from the working-state count.
+
+reconstruct.py applies61 explicit row edits in the original207-state
+numbering and removes20 unused labels. It then obtains the literal final
+bytes and the exact SHA-256 above. This finite construction witness is
+separate from, and does not replace, the semantic audits.
+
+The first convenient canonical frame occurs after455079 literal steps:
+
+  root/head          186 / -7
+  source PC/path     3319 / 011101
+  logical registers  [3,0,0,0,0,0,0,0,0]
+  padding/gap        499 / 543
+  guard/one cells    01111100 / 556
+
+The exact source join to the standard seed is:
+
+  3319 --CL5 zero-->3320 --CD2 zero-->3327
+       --CD7 zero-->3329 --CD6 zero-->3331 --CC1-->0.
+
+All registers remain unchanged. Independent physical replay checks every
+whole tape boundary of these five phases. They take1128,1170,1144,1130,
+and14 Turing steps respectively, for4586 additional steps. Thus the
+standard seed is reached after459665 steps from the initially blank tape:
+
+  physical state/head  186 / -7
+  source PC/path       0 / 00000
+  logical registers    [3,0,0,0,0,0,0,0,0]
+  physical order       [3,1,6,5,4,7,0,8,2]
+  padding/gap          499 / 543
+  right guard          01111100
+  total one cells      560
+
+A set of absolute one-cell positions and an independent two-integer tape
+implementation agree on the complete finite support and both blank
+exteriors. The full run visits head positions from-572 to0. This is the
+exact established standard seed; no generalized source-start theorem,
+eventual-convergence assumption, or unbounded startup search is needed.
+
+7. What the result establishes
+
+The finite blank run, universal physical simulation, exact implementation
+of the changed primitive source, and written semantic source transfers
+give a187-state implementation of the same full-NF+CS inconsistency
+problem on the explicitly stated inherited calibration. It improves the
+192-state checkpoint by five working states and the accepted197-state
+published lineage by ten. It does not establish minimality.
+
+PA184 supplied a useful model of source-tree changes certified through
+their arithmetic graph. The ZF191/ZF187 work supplied the unary engine,
+physical register permutation and contextual controller synthesis. The
+recent NF164 work supplied the shorter guard and useful synthesis methods.
+The new work also transfers the natural-column source, justifies a smaller
+goal observer, and searches blank startup with enough tape and time to
+reach the actual canonical frame. The previous proposal detector's small
+resource bounds were a discovery limitation, not a mathematical barrier.
+
+NF+CS project credit remains R. Gutin and E. Glazer. The upstream engine
+and synthesis framework retain James Chang / FireflySentinel attribution
+and their MIT license. This packet provides a construction and its stated
+proof basis; it does not assert publication or a new arithmetic-independence
+transfer for a different theory.

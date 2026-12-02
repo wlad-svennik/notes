@@ -4,18 +4,18 @@ Research notes and computational projects in geometry, linear algebra, automatic
 
 ## Latest NF-family machines
 
-**R. Gutin and E. Glazer — 25 November 2026**
+**R. Gutin and E. Glazer — 2 December 2026**
 
 | Target theory | Working states | Literal table | Verification and scope |
 | --- | ---: | --- | --- |
-| NF | **173** | [NF_173.tm](nf-bb173/NF_173.tm) | [Portable certificates and proof scope](nf-bb173/) |
-| NF + full Rosser Axiom of Counting | **182** | [machine.tm](nf-axcount-bb182/machine.tm) | [Portable certificates and calibration audit](nf-axcount-bb182/) |
-| NF + full Cantorian Sets | **197** | [NF_CS_197.tm](nf-cs-bb197/NF_CS_197.tm) | [Phase certificate and inherited calibration](nf-cs-bb197/) |
+| NF | **164** | [NF_164.tm](nf-bb164/NF_164.tm) | [Executable certificates and unbounded simulation](nf-bb164/) |
+| NF + full Rosser Axiom of Counting | **173** | [NF_AxCount_173.tm](nf-axcount-bb173/NF_AxCount_173.tm) | [Portable and Lean component certificates](nf-axcount-bb173/) |
+| NF + full Cantorian Sets | **187** | [NF_CS_187.tm](nf-cs-bb187/NF_CS_187.tm) | [Executable certificates and full-CS source transfer](nf-cs-bb187/) |
 
 These are the smallest verified implementations in this repository's
 reduction series. The counts include blank-tape initialization and all
 implementation machinery; the terminal halt state is separate. Each
-release includes its original portable archive, exact hashes and
+release includes exact tables, portable verification sources, hashes and
 publication replay evidence. Its README distinguishes implementation
 verification, inherited written theory calibrations and theory-internal
 independence claims.

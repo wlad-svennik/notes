@@ -1,0 +1,75 @@
+--- Logical_independence revision 12043
++++ Logical_independence proposed 2026-12-02
+@@ -35,7 +35,7 @@
+ |
+ |-
+ | New Foundations (NF) + Cantorian Sets (CS)
+-| 197 [https://github.com/wlad-svennik/notes/tree/main/nf-cs-bb197 Source]
++| 187 [https://github.com/wlad-svennik/notes/tree/main/nf-cs-bb187 Source]
+ |
+ |-
+ | Zermelo-Fraenkel set theory (ZF) / ZFC / NBG
+@@ -43,7 +43,7 @@
+ |
+ |-
+ | New Foundations (NF) + Axiom of Counting (AxCount)
+-| 182 [https://github.com/wlad-svennik/notes/tree/main/nf-axcount-bb182 Source]
++| 173 [https://github.com/wlad-svennik/notes/tree/main/nf-axcount-bb173 Source]
+ |
+ |-
+ | Zermelo set theory (Z)
+@@ -51,7 +51,7 @@
+ |
+ |-
+ | New Foundations (NF) / Mac Lane
+-| 173 [https://github.com/wlad-svennik/notes/tree/main/nf-bb173 Source]
++| 164 [https://github.com/wlad-svennik/notes/tree/main/nf-bb164 Source]
+ |
+ |-
+ | <math>\mathrm{Z}_2</math>
+@@ -279,7 +279,15 @@
+ |R. Gutin and E. Glazer
+ |[https://github.com/wlad-svennik/notes/blob/main/nf-bb173/NF_173.tm Transition table]
+ |[https://github.com/wlad-svennik/notes/tree/main/nf-bb173 Portable implementation certificates]; inherited NF calibration includes written arguments.<ref name="nf173-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-bb173 ''Pure NF: a 173-state binary machine''], 25 November 2026.</ref>
+-|}
++|-
++|164
++|1 December 2026
++|R. Gutin and E. Glazer
++|[https://github.com/wlad-svennik/notes/blob/main/nf-bb164/NF_164.tm Transition table]
++|[https://github.com/wlad-svennik/notes/tree/main/nf-bb164 Executable implementation checks and written unbounded simulation proof]; inherits the earlier logical calibration.<ref name="nf164-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-bb164 ''Pure NF: a 164-state binary machine''], machine dated 1 December 2026, publication package 2 December 2026. The package distinguishes executable checks, the written unbounded simulation argument and inherited logical calibration; it is not a new end-to-end Lean formalization.</ref>
++|}
++
++The 164-state machine implements the same calibrated arithmetic source as the earlier 173-state construction. Its NF and Mac Lane interpretation is inherited from that source; the new certificate establishes the implementation transfer and exact blank-tape startup.<ref name="nf164-release" />
+ 
+ === User-friendly theory ===
+ 
+@@ -324,6 +332,8 @@
+ 
+ On 25 November 2026, R. Gutin and E. Glazer published a '''182-state''' implementation of the NF + AxCount inconsistency search. It preserves the 3,397-instruction source and full Rosser Counting over internal natural numbers. The release includes portable verification, a full physical-phase and blank-start kernel replay, and a separate statement of the inherited calibration's written components.<ref name="axcount182-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-axcount-bb182 ''NF + full AxCount: 182-state binary machine''], 25 November 2026.</ref>
+ 
++The latest construction, dated 2 December 2026, has '''173 working states'''. It continues to implement full Rosser Counting over the internal natural numbers. The release includes the literal transition table, executable certificates and Lean component certificates covering 6,014 physical windows, 38 blank-start segments and 80 engine lemmas. The global simulation and the inherited logical calibration retain the written arguments stated in the package.<ref name="axcount173-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-axcount-bb173 ''NF + full AxCount: a 173-state binary machine''], 2 December 2026.</ref>
++
+ ==== With the Axiom of Cantorian Sets ====
+ If we add the ''Axiom of Cantorian Sets'' (CS) to NF, which is the seemingly tautological-looking axiom:<blockquote>Every ''Cantorian'' set is ''strongly Cantorian''.</blockquote>where:<blockquote>S is called ''Cantorian''<nowiki> if |S| = |{{x}</nowiki> : x ∈ S}|,
+ 
+@@ -336,7 +346,9 @@
+ &=& |V|\\
+ \end{matrix}</math>
+ 
+-NF + Cantorian Sets is stronger than ZFC since it proves Con(ZFC). (See also Enayat's 2026 preprint "[https://arxiv.org/abs/2610.19283 What David Teaches Goliath: An Inevitable Extension of ZFC]" about the related theory NFUA, and its theorem 7.2 putting its consistency strength at the level of <math>n</math>-Mahlo cardinals.) The latest construction has '''197 working states''', with a certificate dated 24 November 2026. Its full-CS proof-search source is preserved; the release supplies a portable certificate for universal symbolic phases, the source invariant and the complete blank-tape startup, together with the inherited calibration notes.<ref name="nfcs197-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-cs-bb197 ''NF + CS: a 197-state binary Turing machine''], certificate dated 24 November 2026.</ref>
++NF + Cantorian Sets is stronger than ZFC since it proves Con(ZFC). (See also Enayat's 2026 preprint "[https://arxiv.org/abs/2610.19283 What David Teaches Goliath: An Inevitable Extension of ZFC]" about the related theory NFUA, and its theorem 7.2 putting its consistency strength at the level of <math>n</math>-Mahlo cardinals.) A predecessor has '''197 working states''', with a certificate dated 24 November 2026. Its full-CS proof-search source is preserved; the release supplies a portable certificate for universal symbolic phases, the source invariant and the complete blank-tape startup, together with the inherited calibration notes.<ref name="nfcs197-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-cs-bb197 ''NF + CS: a 197-state binary Turing machine''], certificate dated 24 November 2026.</ref>
++
++The latest complete construction, dated 2 December 2026, has '''187 working states''' and starts on the blank tape. It implements the full CS axiom for every Cantorian set, with no restriction to well-orderable sets. The package supplies executable certificates, a written unbounded physical simulation and written source-translation arguments, together with the inherited logical calibration. The related 186-state arithmetic core is not a complete blank-tape machine.<ref name="nfcs187-release">R. Gutin and E. Glazer, [https://github.com/wlad-svennik/notes/tree/main/nf-cs-bb187 ''NF + CS: a 187-state binary Turing machine''], 2 December 2026.</ref>
+ 
+ === Implementation theory: The combinatory calculus ===
+ FunctionNF is not implemented directly. Instead, a massively leaner form is implemented, in the form of a [https://en.wikipedia.org/wiki/combinatory_logic combinatory logic] which consists of just three nonlogical primitives:
+@@ -442,7 +454,7 @@
+ 
+ Once again, we do '''not''' implement the whole of First-Order Logic.
+ 
+-The November 2026 reductions distinguish the literal-machine implementation proofs from their logical calibrations. The 173-state NF and 182-state AxCount packages include standalone Lean-kernel component certificates; the 197-state CS package includes universal symbolic phase checks and written loop-composition arguments. The inherited theory comparisons retain the written steps identified in the release notes, so these packages are not presented as one newly completed end-to-end Lean formalization. In particular, a new PA or Zermelo bound for the exact reduced tables requires the corresponding internal arithmetic transfer; the smaller state counts alone do not supply that result.<ref name="nf173-release" /><ref name="axcount182-release" /><ref name="nfcs197-release" />
++The reductions distinguish the literal-machine implementation proofs from their logical calibrations. The current '''164-state NF''', '''173-state AxCount''' and '''187-state CS''' packages include exact transition tables and executable implementation checks. The AxCount package also includes new Lean component certificates; the NF and CS reductions use written unbounded simulation arguments. Each package states which parts of its logical calibration are inherited and which remain written arguments, so these releases are not presented as new end-to-end Lean formalizations. A new PA or Zermelo bound for an exact reduced table requires the corresponding internal arithmetic transfer; the smaller state count alone does not establish that transfer.<ref name="nf164-release" /><ref name="axcount173-release" /><ref name="nfcs187-release" />
+ 
+ == Peano Arithmetic (PA) ==
+ The ZF bound applies to PA because ZF proves the arithmetical theorems of PA. In turn, a proof of an exact Busy Beaver value in any theory listed below PA would give a PA proof of that same value. For <math>n \ge 196</math>, a proof of <math>BB(n)=b</math> would let PA decide whether the 196-state machine halts by padding it to <math>n</math> states and checking its first <math>b</math> steps.

@@ -1,0 +1,22 @@
+{
+  "original_article_sha256": "731b2ad7b219e22d47d777d44d71808d85e5f3cf715b17cd96691bbbc8f4c0db",
+  "updated_article_sha256": "7459afd87414a4b4a6a9c239a0450fe4e8c71588cb689f11a4ac9269474249d0",
+  "updated_size_bytes": 41398,
+  "table_count_preserved": true,
+  "math_blocks_balanced": true,
+  "pre_blocks_balanced": true,
+  "blockquote_blocks_balanced": true,
+  "== Zermelo\u2013Fraenkel set theory (ZF) == unchanged": true,
+  "== Peano Arithmetic (PA) == unchanged": true,
+  "== Large cardinals == unchanged": true,
+  "== Beeping TMs == unchanged": true,
+  "new_reference_definitions_exactly_once": true,
+  "latest_counts": {
+    "NF": 164,
+    "NF+AxCount": 173,
+    "NF+CS": 187
+  },
+  "retained_NF_Mac_Lane_group": true,
+  "retained_PA184_overview": true,
+  "retained_ZF187_overview": true
+}
