@@ -1,0 +1,266 @@
+NF164: simulation and initialization argument
+R. Gutin and E. Glazer
+Research checkpoint, 1 December 2026
+
+1. Exact claim and proof status
+
+The table in boot_lane/complete164_half_bridge_first/candidate.tm has 164 working
+states, two symbols, a two-way infinite tape, blank symbol 0, initial
+state 0, and halt label 164. The halt label is not a working state.
+Its SHA-256 is
+ece8fb36a118bfde12cb1bbad6747f2ad89aa2dafd6c53a5800d2926100682ed.
+
+From blank, this machine has the same halting outcome as the previously
+calibrated full-NF register program from its standard seed. This is a
+reduction to the unchanged full-NF source, including extensionality; it
+does not replace NF by a weaker theory. The logical calibration of that
+source is inherited from the existing NF project. This document supplies
+the new physical simulation, source-layout comparison, and exact standard-seed startup.
+
+The argument below combines exact executable finite certificates with
+ordinary mathematical induction for the unbounded unary registers. The
+new NF instantiation has NOT been compiled in Lean. In particular, the
+fact that related ZF proofs are written in Lean is not a claim that this
+new machine has received a fresh Lean kernel check. The complete proof
+boundary is explicit below.
+
+2. The source graph is unchanged
+
+The original source SHA-256 is
+ce0fb9873e0546d3c691c50ed7f1ec1f04729e5fc961bc6e24f825a35e1cb702.
+The contextual source used here has SHA-256
+458ba621fa27ef6d804f0bf24f06c17327c87ee18013f290b5e7f56fa1ed1a8a.
+
+The new layout first reassociates one binary source subtree. It then
+fuses some increment/continue pairs, fuses three decrement/continue
+self-loops, expands the terminal decrement into an explicit conditional
+halt, and makes the outer source cycle explicit. A fused clear leaf is
+ONE decrement with a positive self-edge. It is not an assumed atomic
+operation that clears an unbounded register in one step.
+
+The independent checker audit_zf_nf.py reconstructs source transitions
+from the intervals of a complete binary leaf tree. It does not import
+the optimizing compiler and does not trust its expected-window file.
+After contracting pure jumps, it obtains an exact order-preserving
+bijection between all 2,055 arithmetic vertices. At each corresponding
+vertex, the instruction kind, register operand, and every successor
+agree. There are 2,984 arithmetic branches, including both outcomes of
+every decrement. Both initial source entries lead to arithmetic vertex
+0. Pure-jump chains have a decreasing finite distance to the next
+arithmetic or halt vertex; the largest distance in either source is 2.
+
+Consequently, the two programs have identical arithmetic computations
+on identical register vectors, up to finite jump stuttering. A halt in
+one corresponds to a halt in the other, and no infinite pure-jump
+execution has been introduced. This comparison quantifies over register
+values: it compares both decrement edges without a numerical cutoff.
+
+3. Canonical physical frames
+
+Logical register order is
+  CARRY, ENUM, STACK, LEFT, CACHE, TOP, PARAM, OUT, STREAM.
+Physical block order, from the program toward the left exterior, is
+  [2, 8, 5, 4, 3, 7, 0, 1, 6].
+Each natural value v occupies v+1 consecutive ones and a separator zero.
+The exterior beyond the last of the nine register blocks is all zero.
+
+Take the source-root head position as coordinate 0. Cells 0,-1,-2,...
+hold the complement of the source-address bits. Unused address cells
+down to coordinate -42 are ones. To their left are n additional ones,
+then the two zero gate cells, then the nine unary blocks. Here n is ANY
+natural number. On the right, cell 1 is zero, cells 2 through 6 are one,
+and cells 7 and 8 are zero. The eight-cell guard word is 01111100. The tape beyond cell 8 may be arbitrary. Source
+frames enter in physical state 163. All source paths fit in the stated
+finite program window of 51 cells, coordinates -42 through 8.
+
+The fixed program window is independent of the magnitudes of the nine
+register values and of n. It is therefore legitimate to check all its
+possible source addresses exhaustively while proving the register
+operations separately by induction.
+
+4. Unbounded arithmetic engine
+
+The engine is the ZF191 unary engine at upstream commit
+13e4190f8a56988f248bc95ecd2fc4a3958e7996 of
+https://github.com/FireflySentinel/busy-beaver-llm-experiment.
+The relevant proof sources are RegisterProtocol.lean;
+Simulation/RegisterFile/Operations.lean, Marker.lean, Macros.lean;
+Simulation/Window.lean; and Simulation/Frames/Contracts.lean.
+Their individual hashes are recorded in the transport audit.
+
+Our checker verifies 56 concrete transition identities: both rows of
+arithmetic/selector states 1 through 27, and the read-one rows of the
+two return scanners 28 and 29. These are the precise rows used by the
+unbounded part of the argument. Return-scanner read-zero behavior is
+checked in the finite window, where it belongs. Numeric state names in
+ZF187 differ; this proof deliberately uses the ZF191 naming and rows.
+
+For completeness, the mechanism of the induction is as follows. Write
+B(v)=1^(v+1)0 for one outward-facing block. Each selector state preserves
+ones while moving left and counts one step of its selector chain when
+crossing a zero. Two selector-chain steps cross the gate, and one further
+step crosses each complete preceding block. Thus selecting physical
+slot j uses chain index j+2. Since there are nine blocks, j+2 is at most
+10, exactly the available chain length. Induction on the length v+1 of
+each block, then on the finite list of preceding blocks, proves selection
+for all nine natural register values.
+
+The arithmetic core carries a moving zero marker on a successful return.
+Its local word identities move this marker across a body one, across a
+separator followed by the compulsory first one of a block, or across
+the two adjacent gate zeros. A body-one move takes five literal steps;
+a separator move takes four; the gate finish takes two. Repeating the
+body identity proves the scan across any unary length by induction.
+Induction over the preceding blocks proves the complete return.
+
+On increment, copy0 scans the selected block and replaces its outward
+separator by a one. The copy1/copy0 detour propagates the separator
+through the remaining blocks to the blank exterior and then returns
+with the pending marker. The empty suffix is a two-step cap identity.
+For a nonempty suffix, the one-body detour, unary scan, and induction
+hypothesis move past its first block; the marker identities reconstruct
+that block on return. This is induction on a finite list of blocks, with
+a separate unary-length induction inside each block. It adds exactly
+one to the selected value and preserves every other value and the blank
+left exterior.
+
+On decrement of zero, the selected block has its compulsory one and an
+immediate zero separator. The three-step zero-begin identity starts the
+zero return. Crossing each earlier separator takes three steps, followed
+by its unary scan. Two adjacent zeros finish at readZero. No register or
+gate is changed. On decrement of v+1, the seven-step planting identity
+starts the moving-marker return after removing one body one. The marker
+induction gives value v and preserves all other registers.
+
+Both successful operations move the gate left by one cell and increase
+the padding by one. The zero outcome preserves the padding. The read-one
+loops of the return scanners cross any padding length, by induction,
+and re-enter the finite window at its left edge. These are exactly the
+three inc_macro, dec_pos_macro, and dec_zero_macro conclusions in the
+pinned ZF191 proof. No bound on a register or padding length is used.
+
+check_local_engine_lemmas.py separately checks ten elementary identities
+directly on the new table. It treats cells outside each stated finite
+word as UNKNOWN. A trace fails if it reads such a cell. Successful local
+identities therefore hold for arbitrary tails, rather than merely for
+blank tails or selected finite examples. It also verifies the 25 unary
+scan rows and 20 selector-zero rows used in the inductions. This check
+supports the induction argument; it does not pretend that finitely many
+sample register values prove an unbounded theorem.
+
+5. Finite controller and composition
+
+For each of the 2,285 source sites, the independent audit writes its
+exact address window and literally executes the candidate table. A jump
+must return to the root with exactly its successor's window. A halt site
+must reach the halt label. An arithmetic site must leave the left edge
+in precisely the increment or decrement selector for its physical slot,
+with the required leading one at the window interface.
+
+For all 2,984 arithmetic outcomes, the checker resumes the corresponding
+return scanner at the left edge of that resulting window. It requires
+the exact successor address, unchanged guard, and correct root/head.
+Every trace stays inside the finite window until its prescribed exit.
+Thus an arbitrary exterior tape cannot change a trace: induction on
+its literal steps shows that every read sees the same checked bit.
+There is no hidden assumption that a convenient blank exterior was read.
+
+Compose a checked arithmetic issue with the unbounded register macro
+and the checked return window. For arbitrary natural registers and
+padding, it reaches the exact next source frame with the prescribed
+single arithmetic update. Successful arithmetic adds one padding cell;
+zero decrement and pure jumps preserve padding. Jump and halt cases
+follow directly from their finite traces.
+
+Every source step takes a positive finite number of physical steps.
+The engine and nonhalt window cases cannot halt prematurely. Determinism
+therefore gives equivalence of halting between a canonical physical
+frame and its source computation. Infinite source execution yields an
+infinite physical execution; source halting yields physical halting.
+
+6. Exact blank initialization and a shared transition arm
+
+The short-guard controller permits the former g_chk0 and g_chk3 states
+to share one state: their read-one rows agree, and the former g_chk0
+read-zero arm is absent from the valid finite warm traces. With the
+winning physical register order, this gives a 163-state computation
+core. Its table retained one additional, initially unreachable label 0
+reserved for initialization. The complete164 construction uses that
+label both for initialization and for normal computation.
+
+Only three rows differ from the frozen 163-state computation core:
+
+  state 0  read 0 -> write 1, right, state 134
+  state 0  read 1 -> write 1, right, state 84
+  state 39 read 1 -> write 1, left,  state 0
+
+The former state39/read-one row wrote zero, moved left and entered
+state24. Every affected computation context has three cells, from left
+to right, equal to [1,1,0], with the head on the middle cell. Under this
+hypothesis the replacement follows states39,0,84,26,25,24 in five steps.
+Its endpoint is exactly the old one-step result: state24, head one cell
+left, the middle cell erased, and all other cells unchanged. No outside
+cell is read. check_half_state_bridge.py verifies this arbitrary-exterior
+identity directly and checks every required context. The new route adds
+four finite stuttering steps and no source operation. The exhaustive
+source-window proof in Section 5 also verifies the whole final table.
+
+Across the 5,269 valid source-entry and return traces, the new helper's
+read-one row is visited 171 times. Its read-zero row is never visited.
+The unbounded engine and padding scans do not use state0 either. Thus
+read one can serve the normal computation while read zero serves the
+blank initializer. All 164 working states are graph reachable from
+both initial state0 and source root163; there are no startup-only states
+outside the computation graph.
+
+The initializer is checked directly on the complete two-way infinite
+blank tape. At 32,167 literal steps, the machine is at source PC2245,
+path011011111, head -7, with all nine registers zero. Its canonical
+frame has padding67, gate distance110, guard01111100, and117 ones.
+The complete support, including both blank exteriors, is recorded.
+
+From this exact frame, 26 contextual source phases reach PC0/path00000
+with the standard register vector [0,1,0,0,0,0,0,0,0]. Their literal
+physical execution takes 6,626 more steps. Every intermediate source
+boundary is independently compared with its entire canonical tape.
+Two independently constructed source interpreters agree on this bridge.
+
+For the final admission theorem, the bridge need not be taken on trust:
+an independent two-integer infinite-tape simulator replays all 38,793
+steps directly from blank and verifies the exact standard frame. Its
+endpoint is state163, head -7, PC0/path00000, standard registers,
+padding68, gate distance111, guard01111100, and126 tape ones. A separate
+set-tape simulation reproduces the same startup and continuation.
+
+Consequently the table reaches the established standard seed by a
+single exact finite blank execution. No generalized seed theorem or
+assumption about eventual source-orbit convergence is required.
+
+Combining this finite initialization, the source graph bijection, and
+the all-natural physical simulation proves that the binary table halts
+from blank if and only if the original calibrated full-NF source halts
+from its standard register vector. The inherited full-NF logical
+reduction, including extensionality, transfers on the same logical basis.
+
+Two supplementary results are supplied. Exact_Unary_Engine_Costs.txt
+derives the uniform bound 38,793+4k^2+368k for the physical steps needed
+to simulate k contextual source phases after the standard seed has
+been reached. The per-PC resource proof gives a sufficient initial
+gate-distance floor23 for arbitrary natural registers; exact finite
+bridges admit the standard seed at every gap6 through22. These results
+are useful for further initializer searches and are not needed for
+the larger canonical frame reached by the accepted blank run.
+
+7. Reproducibility and attribution
+
+The packet contains the literal table, source files and mapping, the
+independent Python audits, literal blank-run certificates, and their receipts.
+The old logical calibration and its source hash remain separate evidence.
+The code and mathematical argument here do not assert a new Lean build.
+
+The PA184 record suggested changing source-tree layout while preserving
+the contracted arithmetic graph. The ZF191/ZF187 project supplied the
+unary engine, finite-window proof organization, and local synthesis ideas.
+Its MIT license credits James Chang and FireflySentinel. The NF project
+credits remain R. Gutin and E. Glazer. No wiki or repository publication
+was performed as part of this research checkpoint.

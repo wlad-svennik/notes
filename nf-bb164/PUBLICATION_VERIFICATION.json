@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "table_sha256": "ece8fb36a118bfde12cb1bbad6747f2ad89aa2dafd6c53a5800d2926100682ed",
+  "working_states": 164,
+  "transition_rows": 328,
+  "start_state": 0,
+  "halt_state": 164,
+  "blank_steps": 38793,
+  "original_packet_sha256": "07d432c03f6633c592cd56439ee5e2ef8e9c3915bb410d0a40b237b724c249d6",
+  "manifest_inputs_verified": 50,
+  "portable_checks_passed": 11,
+  "receipts": {
+    "interfaces": {
+      "status": "PASS_INDEPENDENT_SOURCE_AND_UNIVERSAL_INTERFACE_HYPOTHESES",
+      "receipt_sha256": "d319eb550e96f83117a3972760e3e0a05923679e4edcf28be912482de717785c"
+    },
+    "blank": {
+      "status": "PASS_INDEPENDENT_INTEGER_TAPE_BLANK_REPLAY",
+      "receipt_sha256": "e77aa3dfe8c59edc3a875eabdd76d415e22106df162228c5b5ee791b3b7c4adf"
+    },
+    "engine": {
+      "status": "PASS_ARBITRARY_TAIL_LOCAL_ENGINE_IDENTITIES",
+      "receipt_sha256": "df94c49fc0c54ccac6e0a5b5cea604884dea4ddc812d58c4fcfb870cc88f4da8"
+    },
+    "costs": {
+      "status": "PASS_EXACT_UNBOUNDED_ENGINE_COST_RECURRENCES",
+      "receipt_sha256": "3a5e4b97b5d93d3b9484bd91a709a6a21e9ec4199d53f87ecc336231d9dbab4f"
+    },
+    "phase_bounds": {
+      "status": "PASS_EXHAUSTIVE_PHASE_COST_AND_PREFIX_BOUNDS",
+      "receipt_sha256": "17a3c92c7f106f4b22c6f91bf0c723cf5b151f95cd9bbfbca303e964e8e84177"
+    },
+    "half_state": {
+      "status": "PASS_ARBITRARY_EXTERIOR_HALF_STATE_IDENTITY_AND_ALL_WARM_CONTEXTS",
+      "receipt_sha256": "9115c9a18ff3e5486375325f4dcd6e7b470dcbc4023a4ae15c31bc8a77403237"
+    },
+    "gap_floors": {
+      "status": "PASS_INDEPENDENT_ABSOLUTE_COORDINATE_GAP_FLOOR_CERTIFICATE",
+      "receipt_sha256": "8e429e3939b73fbb8dddbcc88e4ccfa548cb523861746e5c6ca21cf459702490"
+    },
+    "short_bridges": {
+      "status": "PASS_INDEPENDENT_SET_TAPE_AND_SCALAR_SHORT_SEED_BRIDGES",
+      "receipt_sha256": "3ce6b0402f1ab6686468c941f941a77356b7b72621f5fe3da43b68bb400d9244"
+    },
+    "early_blank": {
+      "status": "PASS_INDEPENDENT_INTEGER_TAPE_BLANK_REPLAY",
+      "receipt_sha256": "68284aaed586f8acd2bec9bfbc954407507dd29e5593f9a8dc82e918ce8d28b5"
+    },
+    "source_join": {
+      "status": "PASS_LITERAL_BLANK_AND_EVERY_PHASE_TO_STANDARD_SOURCE_ORBIT",
+      "receipt_sha256": "7b2cde1aaaee8423de5990e1821181a70127dc9bd806fb91900ecf878d3e1c94"
+    }
+  },
+  "secondary_bridge": "PASS independent source interpreters and set-tape startup replay",
+  "proof_scope": "Executable finite certificates and written unbounded simulation; inherited full-NF calibration; no fresh end-to-end Lean build."
+}
