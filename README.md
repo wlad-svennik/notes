@@ -4,24 +4,21 @@ Research notes and computational projects in geometry, linear algebra, automatic
 
 ## Latest NF-family machines
 
-**R. Gutin — 2 December 2026**
+**R. Gutin · 2 December 2026**
 
-| Target theory | Working states | Literal table | Verification and scope |
-| --- | ---: | --- | --- |
-| NF | **161** | [NF_161.tm](nf-bb161/NF_161.tm) | [Executable certificates and unbounded simulation](nf-bb161/) |
-| NF + full Rosser Axiom of Counting | **173** | [NF_AxCount_173.tm](nf-axcount-bb173/NF_AxCount_173.tm) | [Portable and Lean component certificates](nf-axcount-bb173/) |
-| NF + full Cantorian Sets | **187** | [NF_CS_187.tm](nf-cs-bb187/NF_CS_187.tm) | [Executable certificates and full-CS source transfer](nf-cs-bb187/) |
+| Theory | Blank-tape states | Prepared-tape states | Cells initially set to 1 on the prepared tape |
+| --- | ---: | ---: | --- |
+| NF | [159](nf-machines-159-170-181/blank/NF_159.tm) | [158](nf-machines-159-170-181/prepared/NF_158.tm) | −6, +6 |
+| NF + full Rosser Axiom of Counting | [170](nf-machines-159-170-181/blank/NF_AxCount_170.tm) | [169](nf-machines-159-170-181/prepared/NF_AxCount_169.tm) | 0, 1, 2 |
+| NF + full Cantorian Sets | [181](nf-machines-159-170-181/blank/NF_CS_181.tm) | [180](nf-machines-159-170-181/prepared/NF_CS_180.tm) | −1 |
 
-These are the smallest verified implementations in this repository's
-reduction series. The counts include blank-tape initialization and all
-implementation machinery; the terminal halt state is separate. Each
-release includes exact tables, portable verification sources, hashes and
-publication replay evidence. Its README distinguishes implementation
-verification, inherited written theory calibrations and theory-internal
-independence claims.
+The head starts at cell 0. The blank-tape counts include initialization. The
+prepared-tape counts assume the marks shown. All six counts exclude the halt
+state. The [release notes and executable verification packets](nf-machines-159-170-181/)
+give the starting states, proof scope and replay instructions.
 
-Machine and reduction credits are R. Gutin. The NF paper is by R. Gutin and
-E. Glazer; historical archives retain their original bytes.
+R. Gutin is the author of these machines and reductions. The results PDF,
+*Choice and Consistency Strength in NF and NFU*, is by R. Gutin and E. Glazer.
 
 [Proposed edits to the Busy Beaver wiki page Logical independence](wiki/).
 
