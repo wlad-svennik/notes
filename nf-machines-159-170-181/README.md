@@ -2,49 +2,36 @@
 
 R. Gutin · 2 December 2026
 
-## Blank tape
+## Verified machines
 
-Each binary Turing machine starts in state 0 at cell 0 of a two-way infinite
-tape filled with zeros. The last column counts transitions until the machine
-reaches the register configuration used in its proof of simulation.
+Each binary Turing machine uses a two-way infinite tape and starts with its head at cell 0. A blank tape contains only zeros. For a prepared tape, place ones at the listed cells and zeros everywhere else. The initialization column counts transitions to the verified source configuration.
 
-| Theory | Working states and table | Initialization steps |
-| --- | ---: | ---: |
-| NF | [159](blank/NF_159.tm) | 9,298 |
-| NF + full Rosser Axiom of Counting | [170](fast-starts/NF_AxCount_170.tm) | 7,955 |
-| NF + full Cantorian Sets | [181](blank/NF_CS_181.tm) | 11,137 |
+| Theory | Tape | Working states and table | Start state | Initialization |
+| --- | --- | ---: | ---: | ---: |
+| NF | Blank | [159](fast-starts/NF_159.tm) | 0 | 9,154 |
+| NF + full Rosser Axiom of Counting | Blank | [170](fast-starts/NF_AxCount_170.tm) | 0 | 7,955 |
+| NF + full Cantorian Sets | Blank | [181](fast-starts/NF_CS_181.tm) | 0 | 10,981 |
+| NF | One at +6 | [158](prepared/NF_158_One_Mark_6.tm) | 0 | 10,220 |
+| NF + full Rosser Axiom of Counting | Ones at +1 and +2 | [169](prepared/NF_AxCount_169_Two_Marks.tm) | 55 | 8,492 |
+| NF + full Cantorian Sets | One at −1 | [180](fast-starts/NF_CS_180.tm) | 0 | 10,980 |
 
-## Prepared tape
+Each table lists current state, symbol read, symbol written, head direction and next state. State $n$ halts in a table with $n$ working states.
 
-The head starts at cell 0. Place a 1 at each listed position and a 0 everywhere
-else. The NF+AxCount table retains its designated start state 72.
+## Verification packets
 
-| Theory | Working states and table | Start state | Cells containing 1 |
-| --- | ---: | ---: | --- |
-| NF | [158](prepared/NF_158.tm) | 0 | +7 |
-| NF + full Rosser Axiom of Counting | [169](fast-starts/NF_AxCount_169.tm) | 72 | 0, 1, 2 |
-| NF + full Cantorian Sets | [180](prepared/NF_CS_180.tm) | 0 | −1 |
+Extract each ZIP and run `python3 verify.py` in the machine's directory. The NF+CS packet also includes `python3 verify_prepared.py` for the 180-state table.
 
-Each table lists five fields per transition in the order current state,
-symbol read, symbol written, head direction and next state. In a table with
-$n$ working states, state $n$ halts.
+| Machine | Packet |
+| --- | --- |
+| NF 159, blank | [9,154-step startup](NF_159_Faster_Start_2026-12-02.zip) |
+| NF 158, one mark | [Mark at +6](NF_158_Mark_Plus_6_2026-12-02.zip) |
+| NF+AxCount 170, blank | [7,955-step startup](NF_AxCount_Faster_Starts_2026-12-02.zip) |
+| NF+AxCount 169, two marks | [Marks at +1 and +2](NF_AxCount_169_Two_Marks_2026-12-02.zip) |
+| NF+CS 181 and 180 | [3,318-instruction source and both tables](NF_CS_181_Shorter_Program_2026-12-02.zip) |
 
-## Reproduce the verification
+Earlier constructions include the [original blank-tape tables](NF_Machines_159_170_181_2026-12-02.zip), the [original prepared-tape tables](NF_Prepared_Tape_Checkpoints_2026-12-02.zip), and [NF 158 with a mark at +7](NF_158_One_Mark_2026-12-02.zip). The [NF+AxCount faster-start packet](NF_AxCount_Faster_Starts_2026-12-02.zip) also preserves the 7,816-step three-mark alternative.
 
-- [Blank-tape verification packet](NF_Machines_159_170_181_2026-12-02.zip). Unzip it and run
-  `python3 verify.py` in the extracted directory.
-- [NF 158 one-mark verification packet](NF_158_One_Mark_2026-12-02.zip). Run
-  `python3 verify.py` in the extracted directory to replay 15,136 steps from the mark at +7.
-- [Earlier prepared-tape verification packet](NF_Prepared_Tape_Checkpoints_2026-12-02.zip). Unzip it, extract the
-  ZIP for the theory of interest, and run `python3 verify.py` in that
-  machine's directory. This packet also checks the earlier NF initialization with marks at −6 and +6.
-- [NF+AxCount faster-start verification packet](NF_AxCount_Faster_Starts_2026-12-02.zip). Run
-  `python3 verify.py` in the extracted directory to check both current NF+AxCount tables.
-  The blank machine takes 7,955 steps and the three-mark machine takes 7,816 steps to reach
-  the same verified logical configuration. The earlier packets retain the 64,169-step and
-  63,702-step versions, respectively.
-- [SHA-256 checksums](SHA256SUMS) cover all eight literal tables and all four packets.
-  Run `sha256sum -c SHA256SUMS` in this release directory.
+Run `sha256sum -c SHA256SUMS` in this directory to verify all published tables and packets against the [checksums](SHA256SUMS).
 
 The verifiers check initialization and the connection to each inherited
 proof-search program. Under the logical calibration supplied for each theory,
