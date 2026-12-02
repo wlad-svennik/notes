@@ -28,9 +28,13 @@ Extract each ZIP and run `python3 verify.py` in the machine's directory. The NF+
 | NF 158, one mark | [Mark at +6](NF_158_Mark_Plus_6_2026-12-02.zip) |
 | NF+AxCount 169, one mark | [Mark at +1, 6,553-step startup](NF_AxCount_169_One_Mark_6553.zip) |
 | NF+AxCount 170, blank, and 169, two marks | [6,554-step and 6,552-step startups](NF_AxCount_170_169_Starts_6554.zip) |
+| NF+AxCount, 1,396-instruction source | [Compact program, proof and checker](NF_AxCount_1396_Source_2026-12-02.zip) |
+| NF+AxCount, direct binary compilations | [2,567 instructions in 172 states and 1,841 instructions in 206 states](NF_AxCount_Direct_Compilations_2026-12-02.zip) |
 | NF+AxCount, 1,841-instruction source | [Short program, proof and compiler expansion](NF_AxCount_1841_Source_2026-12-02.zip) |
 | NF+AxCount, 2,576-instruction source | [Source, equivalence proof and direct 172-state table](NF_AxCount_2576_Source_2026-12-02.zip) |
 | NF+CS 181 and 180 | [3,318-instruction source and both tables](NF_CS_181_Shorter_Program_2026-12-02.zip) |
+
+The 1,396-instruction NF+AxCount program saves 1,213 of the original 2,609 instructions. After the arithmetic simplifications below, it removes three transfers whose source is already zero, 219 transfers into empty registers and one jump. For the 219 transfers, the program leaves the value in place and exchanges the register names used by later instructions. The verifier checks these choices across every branch. A second checker compares the expanded source byte for byte with the source used by all three fast-start tables and replays their machine certificates. Both checkers are in the [1,396-instruction packet](NF_AxCount_1396_Source_2026-12-02.zip).
 
 The 1,841-instruction NF+AxCount program removes 768 instructions. It eliminates 35 unnecessary stack pushes followed by pops, and replaces one 35-instruction construction of the numeral three with two increments of TOP. The verifier checks the nine register values and control flow at all 36 replacements. Expanding these blocks reconstructs the source of the [6,620-step, 170-state blank machine](NF_AxCount_170_Blank_6620.zip). The 2,576-instruction intermediate program also has a separately verified direct 172-state compilation.
 
