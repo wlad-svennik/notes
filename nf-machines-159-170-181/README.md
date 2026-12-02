@@ -21,7 +21,7 @@ else. The NF+AxCount table retains its designated start state 72.
 
 | Theory | Working states and table | Start state | Cells containing 1 |
 | --- | ---: | ---: | --- |
-| NF | [158](prepared/NF_158.tm) | 0 | −6, +6 |
+| NF | [158](prepared/NF_158.tm) | 0 | +7 |
 | NF + full Rosser Axiom of Counting | [169](prepared/NF_AxCount_169.tm) | 72 | 0, 1, 2 |
 | NF + full Cantorian Sets | [180](prepared/NF_CS_180.tm) | 0 | −1 |
 
@@ -33,10 +33,12 @@ $n$ working states, state $n$ halts.
 
 - [Blank-tape verification packet](NF_Machines_159_170_181_2026-12-02.zip). Unzip it and run
   `python3 verify.py` in the extracted directory.
-- [Prepared-tape verification packet](NF_Prepared_Tape_Checkpoints_2026-12-02.zip). Unzip it, extract the
+- [NF 158 one-mark verification packet](NF_158_One_Mark_2026-12-02.zip). Run
+  `python3 verify.py` in the extracted directory to replay 15,136 steps from the mark at +7.
+- [Earlier prepared-tape verification packet](NF_Prepared_Tape_Checkpoints_2026-12-02.zip). Unzip it, extract the
   ZIP for the theory of interest, and run `python3 verify.py` in that
-  machine's directory.
-- [SHA-256 checksums](SHA256SUMS) cover all six literal tables and both packets.
+  machine's directory. This packet also checks the earlier NF initialization with marks at −6 and +6.
+- [SHA-256 checksums](SHA256SUMS) cover all six literal tables and all three packets.
   Run `sha256sum -c SHA256SUMS` in this release directory.
 
 The verifiers check initialization and the connection to each inherited
