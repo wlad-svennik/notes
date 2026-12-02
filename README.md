@@ -8,7 +8,7 @@ Research notes and computational projects in geometry, linear algebra, automatic
 
 | Target theory | Working states | Literal table | Verification and scope |
 | --- | ---: | --- | --- |
-| NF | **164** | [NF_164.tm](nf-bb164/NF_164.tm) | [Executable certificates and unbounded simulation](nf-bb164/) |
+| NF | **163** | [NF_163.tm](nf-bb163/NF_163.tm) | [Executable certificates and unbounded simulation](nf-bb163/) |
 | NF + full Rosser Axiom of Counting | **173** | [NF_AxCount_173.tm](nf-axcount-bb173/NF_AxCount_173.tm) | [Portable and Lean component certificates](nf-axcount-bb173/) |
 | NF + full Cantorian Sets | **187** | [NF_CS_187.tm](nf-cs-bb187/NF_CS_187.tm) | [Executable certificates and full-CS source transfer](nf-cs-bb187/) |
 
