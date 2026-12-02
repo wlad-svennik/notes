@@ -1,0 +1,79 @@
+{
+  "status": "PASS_PUBLICATION_REPLAY",
+  "verified_at_utc": "2026-12-02T09:21:56.991038+00:00",
+  "python_version": "3.12.16",
+  "command": "python3 NF_163_Verification/verify.py",
+  "verifier_exit_code": 0,
+  "original_artifacts": [
+    {
+      "original_name": "NF_163_Machine_2026-12-02.tm",
+      "public_name": "NF_163.tm",
+      "sha256": "c7c69772bb5020f43c15e2e448aa496f89b481a7b2c3c5a9ba3d82965116dc5e"
+    },
+    {
+      "original_name": "NF_163_Verification_Packet_2026-12-02.zip",
+      "public_name": "NF_163_Verification.zip",
+      "sha256": "1eb44799f94a4d03ad0264d43886420fed6e8f9c243ef2a51f2e80d99b623db0"
+    },
+    {
+      "original_name": "NF_163_Reduction_Report_2026-12-02.txt",
+      "public_name": "Reduction_Report.txt",
+      "sha256": "a168dff0d755e9632527ebf4660933808738ade1146164e9eff949e03288c8a5"
+    }
+  ],
+  "result": {
+    "status": "PASS_PORTABLE_COMPLETE163_VERIFICATION",
+    "working_states": 163,
+    "halt_excluded": true,
+    "table_sha256": "c7c69772bb5020f43c15e2e448aa496f89b481a7b2c3c5a9ba3d82965116dc5e",
+    "source_sha256": "03c21443f5f8f3be0cd33ff82f00c5aacc20e9d2e2925a2b9a65ebcb2b364ae9",
+    "blank_standard_seed_steps": 32145,
+    "finite_interfaces": 5259,
+    "engine_hypotheses": 56,
+    "checks": [
+      {
+        "check": "all-natural transfer/location refinement",
+        "status": "PASS_INDEPENDENT_ALL_NATURAL_SOURCE_LOCATION_SIMULATION",
+        "receipt": "nf_structural_2026-12-02/source_lane/transfer_permutation/pruned_screen/182-cbeeb4230034393c/independent_source_simulation.json"
+      },
+      {
+        "check": "all-natural arithmetic quotient",
+        "status": "PASS_INDEPENDENT_ALL_NATURAL_ARITHMETIC_QUOTIENT",
+        "receipt": "nf_structural_2026-12-02/root_lane/source_quotient_independent.json"
+      },
+      {
+        "check": "all-natural comparison refinement",
+        "status": "PASS_INDEPENDENT_ALL_NATURAL_COMPARATOR_REFINEMENT",
+        "receipt": "nf_structural_2026-12-02/root_lane/full_comparator_source_independent.json"
+      },
+      {
+        "check": "complete finite controller and56 engine hypotheses",
+        "status": "PASS_INDEPENDENT_TYPED_STRUCTURAL_PHYSICAL_INTERFACES",
+        "receipt": "nf_structural_2026-12-02/root_lane/complete163_typed_comparator_first_independent.json"
+      },
+      {
+        "check": "arbitrary-tail engine identities",
+        "status": "PASS_ARBITRARY_TAIL_LOCAL_ENGINE_IDENTITIES",
+        "receipt": "nf_structural_2026-12-02/root_lane/complete163_engine/local_engine_lemmas.json"
+      },
+      {
+        "check": "exact entire blank tape and standard seed",
+        "status": "PASS_INDEPENDENT_COMPLETE163_BLANK_START",
+        "receipt": "nf_structural_2026-12-02/root_lane/complete163_blank_independent.json"
+      },
+      {
+        "check": "shared initializer local contexts",
+        "status": "PASS_SHARED_HELPER_CONTEXT_AND_ALL_SOURCE_INTERFACES",
+        "receipt": "nf_structural_2026-12-02/boot_lane/complete163_typed_comparator_first/helper_contexts.json"
+      },
+      {
+        "check": "unbounded coefficient and finite-window cost bound",
+        "status": "PASS_TYPED_UNBOUNDED_SEGMENT_COST_BOUND",
+        "receipt": "nf_structural_2026-12-02/root_lane/complete163_cost_bound.json"
+      }
+    ],
+    "proof_boundary": "Exact executable certificates plus the written all-natural induction/refinement arguments; full-NF logical calibration inherited. No fresh Lean build or minimality claim."
+  },
+  "credits": "R. Gutin and E. Glazer",
+  "publication_scope": "Complete163 binary blank-tape machine relative to the inherited full-NF logical calibration, including extensionality; mathematical arguments and executable certificates. No fresh end-to-end Lean/PRA build, new PA-internal independence proof, or global minimality claim."
+}

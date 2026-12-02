@@ -1,0 +1,580 @@
+NF: A STRUCTURAL REDUCTION FROM 164 TO 163 WORKING STATES
+R. Gutin and E. Glazer
+2 December 2026
+
+Research start: 2 December 2026, 02:06:30 London/UTC.
+Requested work window: three hours.
+Last discovery lane frozen: 04:55:34 London/UTC.
+Report assembled: 2026-12-02T04:56:22.556939+00:00.
+Final packaging and delivery follow the frozen research snapshot.
+
+RESULT
+
+A complete 163-state binary blank-tape NF machine has been admitted. This is a
+one-state improvement on the accepted 164-state machine. The count includes
+initialization and excludes the halting label. The logical target remains the
+inherited full-NF inconsistency search, including extensionality.
+
+Machine SHA256:
+  c7c69772bb5020f43c15e2e448aa496f89b481a7b2c3c5a9ba3d82965116dc5e
+Logical source SHA256:
+  03c21443f5f8f3be0cd33ff82f00c5aacc20e9d2e2925a2b9a65ebcb2b364ae9
+
+The new result is supported by an all-natural source-refinement argument,
+full finite controller certificates, the unchanged unary-engine induction,
+exact blank initialization and an independent adversarial composition review.
+The portable verification packet passed both in its construction directory
+and after a fresh extraction. It requires only Python's standard library.
+A new end-to-end Lean/PRA build and global state minimality are not claimed.
+The full-NF logical calibration is inherited from the existing project.
+
+1. What changed
+
+The successful idea was to simplify what the program computes in one small
+comparison region, then compile its loop continuation as an already-issued
+arithmetic operation. That combination allowed a controller role and the
+arithmetic gate to use the same physical state.
+
+The region receives TOP=a, CACHE=c, PARAM=p and a zero LEFT register. Its only
+observable output is
+
+  TOP = p if a=c, otherwise TOP=0;
+  LEFT=CACHE=PARAM=0;
+  all five other registers unchanged.
+
+For example, a=c=3,p=5 must finish with TOP=5. With a=3,c=2,p=5 it must finish
+with TOP=0. The magnitude of the nonzero difference is discarded in either
+case. Yet the old program constructed that difference, and on equality it
+copied the payload through a temporary register, restored the payload register,
+and immediately cleared it.
+
+The new routine consumes equal pairs of TOP and CACHE, preserves the payload
+only on equality, and clears the remaining scratch values. The failure branch
+uses an existing transfer-and-clear pattern so the physical decoder can share
+it with other code. Its source block has eleven leaves instead of fifteen.
+The exact proof has three cases: a<c, a=c and a>c; every internal loop is a
+natural-valued countdown. No bound on a,c or p is used.
+
+Two preparatory source transformations made this representation useful. One
+removes a transfer into a register proved zero by using a PC-dependent swap
+of register locations. Another identifies two increments of CACHE with the
+same continuation. All three transformations preserve the halting outcome.
+The original 2,285 source leaves become 2,279; the arithmetic graph shrinks from
+2,055 vertices/2,984 outcomes to 2,050 vertices/2,978 outcomes.
+
+The physical change is then possible at the comparison loop's continue.
+Rather than separately realizing its canonical target frame, the controller
+enters the selector for the next decrement of TOP. Its actual issued tape word
+is checked for both positive and zero returns. This removes a conflicting
+controller use of the state that can now serve as the ordinary arithmetic gate.
+The proof explicitly includes the pending arithmetic gate; it does not assume
+a source-root boundary appears between the jump and decrement.
+
+2. Counts and exact initialization
+
+                                  Previous accepted       New accepted
+  Working states                  164                     163
+  Transition rows                 328                     326
+  Tape symbols                    2                       2
+  Blank symbol                    0                       0
+  Initial state                   0                       0
+  Halt label                      164                     163
+  Source-root state               163                     152
+  Blank steps to standard seed    38,793                  32,145
+  Standard-seed extra padding     68                      48
+  Standard-seed one-cells          126                     106
+
+The physical register order is [2,8,5,4,3,7,0,1,6] and the guard is 01111100.
+The final source-root head position is -7. The logical standard seed is unchanged:
+  [CARRY,ENUM,STACK,LEFT,CACHE,TOP,PARAM,OUT,STREAM]
+  =[0,1,0,0,0,0,0,0,0]
+at logical PC0/path00000.
+
+The startup proof checks the entire tape support, including both blank
+exteriors. At 28,117 steps the table reaches all-zero registers at PC0; at 32,145
+it reaches the exact standard seed. The latter checkpoint is sufficient for
+the final theorem, so no alternate seed or eventual-convergence argument is
+needed.
+
+The prepared running core has 162 states plus an unused label 0. Three modified
+rows turn that label into a shared startup/helper state. In normal computation,
+its read-one arm implements a five-step identity on local pattern 110; all 171
+relevant visits have that pattern. Its read-zero arm handles blank startup and
+is absent from the full warm-interface traces and universal engine. The final
+machine has all 163 working states in the source-root-reachable graph.
+
+3. What was verified
+
+The source proof is bound to the exact sequence of hashes
+  458ba621... ->cbeeb423... ->172c8cb9... ->03c21443... .
+The transfer check proves a closed abstract invariant from arbitrary natural
+PC0 registers, checks the exclusive terminating loop being removed, and checks
+the register-location interpretation on every retained edge. The increment
+quotient has an explicit surjective labelled arithmetic graph map. The new
+comparison proof independently rechecks 3,204 invariant edges and 3,188 outside
+source edges. Its 2,197 small examples are diagnostic checks of the literal
+implementation; the theorem comes from the all-natural countdown argument.
+
+The COMPLETE final table, including startup modifications, passes 5,259 FULL
+finite interfaces. These comprise 2,279 source entries,2,978 ordinary arithmetic
+returns and the two actual-word returns for the direct decrement continuation.
+Every required source case is included; this admission does not prune
+interfaces using reachability assumptions.
+
+The final table matches all 56 row hypotheses of the universal unary engine.
+Ten local word identities were separately checked with unread exterior cells
+unknown, along with 25 unary-scan rows and 20 selector-zero rows. Induction on
+unary length and the finite register-block list supplies the arbitrary-natural
+register theorem. Exhaustive finite program windows then compose with those
+unbounded operations. Thus the verification is not an extrapolation from a
+long but finite run of the NF search.
+
+A separate agent reviewed the entire mathematical composition, including the
+nonexclusive arithmetic state, the actual issued word of the typed jump,
+its zero return, finite progress, the source permutation and the exact blank
+endpoint. No material mathematical gap was found. The complete review and
+its pinned hashes are included in the verification packet.
+
+4. Explicit overhead bound
+
+The local unary identities yield exact costs for m blocks, selected slot j,
+total value S and value P in preceding blocks:
+  increment: 6S+6m+7;
+  positive decrement: 6P+6j+11;
+  zero decrement: 2P+6j+7.
+The coefficient checker covers all 45 choices 1<=m<=9 and 0<=j<m. These are
+affine coefficient identities derived from the unbounded recurrence, not
+measurements fitted to sample values.
+
+The largest finite-window-plus-engine constant is 230. A simulation segment
+therefore costs at most 6S+2n+230, where n is extra padding. Each segment performs
+at most one arithmetic instruction; initially S=1 and n=48. Before segment i,
+S<=1+i and n<=48+i, so the cost is at most 332+8i. Summing gives 4m^2+328m for
+m segments. Every segment consumes at least one source instruction, while the
+special jump-and-decrement segment consumes two. Hence
+
+  physical halting time <=32,145+4k^2+328k
+
+if the NEW logical source halts within k primitive instructions, including HALT.
+This is a simulation-overhead theorem. It does not claim that the NF search
+halts, nor that its logical halting time is bounded by a particular number.
+
+5. How this run reached the reduction
+
+The opening searches relaxed the earlier insistence on several local unary
+identities and searched whole-operation contracts alongside the controller.
+That produced a particularly informative163-state proposal:6,600 of 6,601
+finite contracts passed, with one comparison-loop continuation failing. The
+candidate was not admitted; its blank run reached the same faulty continuation.
+
+This isolated a structural obstruction worth changing the source to remove.
+Direct local repairs merely moved the failure to the opening counter routine.
+Inlining that other call produced a fully valid complete 164-state machine,
+showing that the arithmetic state sharing itself was sound, but the changed
+decoder consumed the saved state. Reordering the initial increment and transfer
+loops produced further exact source variants, also without a net count saving.
+
+The comparison analysis then exposed the larger semantic simplification above.
+A direct compiler representation of the comparison continuation, together with
+the rewritten block, produced a 162-state running core. The existing shared-arm
+startup construction could be grafted to it in one state. The full source,
+physical and blank proofs were then independently checked and the complete 163
+machine was admitted at 03:59:59 London/UTC.
+
+The successful saving therefore came from a concrete algorithmic rewrite plus
+a proof-aware control representation. The search still used local synthesis
+to find and compact physical layouts, but the source theorem explained which
+work could safely be removed and which intermediate control boundary could
+be skipped.
+
+6. Limits and next directions
+
+The accepted 163-state machine is fixed and fully preserved. Separate later
+experiments examine another reduction without modifying it. They include
+alternative opening-loop layouts, additional direct arithmetic continuations,
+physical register orders, dead-write elimination, helper-state absorption,
+neutral controller rewrites and exact zero-stutter source entries.
+
+State count depends on the shared physical decoder, so an instruction that is
+redundant at source level can still help its representation reuse a physical
+state. In particular, deleting a newly identified dead increment in the
+comparison failure branch initially made the decoder larger. Such a source
+simplification is a proved semantic improvement, not automatically a state
+reduction.
+
+No global minimality result is implied by any unsuccessful local search.
+Exactly closed finite families are distinguished from searches stopped by
+window, step, trajectory or time limits. The full research archive preserves
+both successful certificates and the negative/bounded experimental records.
+The final search-close note appended below records the last outcome.
+
+7. Files and reproduction
+
+NF_163_Machine_2026-12-02.tm is the literal 326-row transition table.
+NF_163_Verification_Packet_2026-12-02.zip is a small self-contained proof packet.
+After extracting it, run
+  python3 NF_163_Verification/verify.py
+with Python 3.10 or later. It needs no network access, third-party package,
+native search binary or old workspace. It checks input hashes both before and
+after replay and writes verification-output/RESULT.json.
+
+The complete mathematical simulation note is reproduced after the run-close
+note, and is also inside the packet. The larger research archive contains the
+working source transformations, synthesis code, proposals, counterexamples and
+receipts from this run. Historical searches may depend on the prior research
+archives; the small accepted-machine verification packet is self-contained.
+
+NF research credits: R. Gutin and E. Glazer. The pinned ZF191 engine and formal
+proof organization come from FireflySentinel/busy-beaver-llm-experiment; its MIT
+license credits James Chang and FireflySentinel. The earlier PA/ZF study supplied
+useful layout and finite-controller/unbounded-engine proof methods. No public
+wiki or repository publication was part of this work.
+
+8. Subsequent structural work and final search scope
+
+The admitted result remains the complete 163-state c7c69772 machine. Further
+work after its admission did not produce a complete 162-state machine.
+The later results are useful source refinements and accurately delimited
+search records; they are not additional state-count improvements.
+
+A ten-leaf comparison variant has also been independently checked and made
+into a complete 163-state machine. On a mismatch it clears PARAM and continues
+counting down TOP, instead of moving PARAM into TOP and then clearing TOP.
+The same all-natural endpoint is proved by the two cases a<=c and a>c.
+Its logical source has 2,278 leaves, 2,048 arithmetic vertices and 2,975
+arithmetic outcomes. Both loop continuations directly issue decrement-TOP.
+The final table passes 5,257 full typed interfaces and all 56 engine rows,
+and an independent whole-support blank replay reaches the standard seed in
+33,615 steps. Its exact table hash is
+  0f7de86a15013e268735533724df7424b417af2ac65ce8d07c09d08430b587cf.
+It is a verified tie. The canonical release remains the earlier machine
+with its already completed portable proof packet and shorter startup.
+
+The ten-leaf variant also has a simple exact source-cost theorem:
+  3a+2p+4 instructions when a=c;
+  3a+p+|a-c|+4 instructions when a differs from c.
+Relative to the old fifteen-leaf comparison, equality saves 4p+2 logical
+instructions and inequality has the same cost. This is a source-level
+calculation; it does not assert that the alternative physical machine runs
+faster overall than the canonical eleven-leaf implementation.
+
+Another refinement reuses an entire clear-CACHE loop. At source PC2239,
+the closed reachable-state invariant guarantees PARAM=0, while CACHE may
+be any natural c. Clearing CACHE there, then following three forced-zero
+tests, reaches PC2267 in c+4 primitive instructions. Starting at the existing
+clear-CACHE loop at PC2266 reaches exactly the same register vector and exit
+in c+1 instructions. Thus replacing PC2239 by a jump to PC2266 takes c+2
+instructions in all, preserving the entire suffix. The reverse alias would
+not be valid for every entry to PC2266 and is deliberately not used.
+
+An independent checker closed all 3,200 old-source invariant edges, checked
+the local countdown theorem, and then bound it to a literal source-tree
+reassociation in which the jump is the cheap CB1 instruction. All 3,205 other
+logical edges remain unchanged. This produced a separately verified
+162-state running core, with all 5,257 source interfaces and 56 engine rows
+checked. Its program window is 53 cells rather than 51. Exact blank-start
+tests of every existing working state found only the documented finite
+halts and repeating fringe extensions, with no canonical source frame.
+The additional startup and pair-repair searches did not turn it into a
+complete 162-state machine.
+
+The controller work also proved branch-specific zero stutters and 22 further
+finite paths on which increments and decrements cancel exactly. A path is
+admitted only when every intermediate value is natural, every branch is
+forced by its input condition, and all nine register deltas return to zero
+at the candidate endpoint. These are exact finite path witnesses, separate
+from the unbounded clear-loop theorem. Pending arithmetic entries retain
+their actual tape words and both applicable return obligations.
+
+These broader semantic contracts enabled additional exact tests, but the
+completed branches did not produce a smaller verified running core or an
+unused warm transition arm. Several repair families still have explicit
+window, step or time bounds. Their remaining cases are recorded as bounded;
+they are not counted as mathematical exclusions. The controller and startup
+ledgers give the individual distinctions and certificate hashes.
+
+Physical register order was checked for both comparison algorithms. Reusing
+an optimized controller across a changed register order is allowed only when
+the physical operand slot is included in the helper's structural signature.
+The last five alternative-order runs for the ten-leaf source used 180 seconds
+each and explored 1,885 trajectories; their best defined-state counts were
+164, 165, 165, 166 and 165, all larger than the 163-defined parent with 162
+running states. These are bounded optimization outcomes, not order minima.
+
+Two final combinations directly issued the ENUM increment in the opening
+loop as well
+as the comparison decrements. Both compiled and transferred to 162 running
+states. Their separate 120-second native searches covered 407 and 483
+trajectories without improving that count. Exact natural blank-start screens
+of all 162 working states for each table found no canonical frame. The
+corresponding source refinements and actual typed-return checks are retained.
+
+The ten-leaf comparison and the directed clear-loop alias also compose into
+a further proved source variant. Root independently checked its literal
+source refinement and its raw typed compilation: all 5,255 interfaces and
+all 56 engine rows pass. No donor transfer, native optimization or
+blank constructor was attempted for that combination before the search closed.
+It is preserved as a concrete, unoptimized continuation point.
+
+Finally, the accepted source's complete labelled arithmetic graph has 2,050
+distinct bisimulation classes for its 2,050 vertices. After contracting pure
+jumps and the three globally forced-zero decrements, the resulting graph
+has 2,048 distinct classes, including its explicit halt node. Both finite
+partition refinements stabilize after 45 rounds. This closes the simple
+identical-future quotient idea for those specified graphs; it says nothing
+against new algorithms, branch-specific equivalences, register relations,
+whole-loop summaries, different tape encodings or smaller Turing machines.
+
+The useful next source direction is therefore to identify larger computations
+with the same observable effect under a proved register condition and to
+choose their source-address tree together with the physical decoder. This
+run demonstrates that this approach can save a state. It does not establish
+that a further state is likely to disappear under a particular time budget.
+
+The final source, controller, startup and root ledgers are included in the
+research archive. The canonical machine and its verification packet were
+frozen before these later experiments and remain unchanged.
+
+
+APPENDIX: THE COMPLETE MATHEMATICAL SIMULATION NOTE
+
+The following is the frozen simulation note included in the portable proof
+packet. It is reproduced verbatim so that its source hashes, proof boundary
+and exact conventions remain directly comparable with the executable records.
+
+NF163: COMPLETE BLANK-TAPE SIMULATION AND SOURCE REFINEMENT
+R. Gutin and E. Glazer
+2 December 2026
+
+1. Claim and exact identity
+
+The binary Turing machine in
+  boot_lane/complete163_typed_comparator_first/candidate.tm
+has 163 working states, numbered0..162, and halt label163. Halt is excluded
+from the working-state count. There are326 explicit transitions, two tape
+symbols, a two-way infinite tape, blank symbol0, and initial state0 with the
+head at coordinate0 on the entirely blank tape. The table SHA256 is
+  c7c69772bb5020f43c15e2e448aa496f89b481a7b2c3c5a9ba3d82965116dc5e.
+
+From blank it has the same halting outcome as the previously calibrated
+full-NF inconsistency-search source from its standard register seed. The
+source retains full NF, including extensionality. This document proves the
+new source refinements, physical simulation and exact initialization relative
+to that inherited logical calibration. It supplies ordinary mathematical
+induction and executable finite certificates. It does not claim a new Lean
+kernel check of the complete NF construction or a global state lower bound.
+
+The final logical source has SHA256
+  03c21443f5f8f3be0cd33ff82f00c5aacc20e9d2e2925a2b9a65ebcb2b364ae9.
+It contains2,279 source leaves,2,050 arithmetic vertices and2,978 arithmetic
+outcomes. A clear leaf is a single decrement with a positive self-edge,
+not an atomic unbounded operation. Source pure-jump chains have rank at most2.
+
+2. Source refinement chain
+
+The previously admitted contextual NF source has hash458ba621... . Its exact
+arithmetic-graph equality to the original calibrated source ce0fb987... is
+part of the prior frozen record, reproduced in the inherited proof materials.
+The new chain is
+
+  458ba621fa27ef6d804f0bf24f06c17327c87ee18013f290b5e7f56fa1ed1a8a
+  -> cbeeb4230034393c8a42693813d70b68db7b536ff61b03957162ef2a9178b97b
+  -> 172c8cb9ab0782b3c6fb1d92f54e9c30fbc14936d4c7fc2be6cb5cacac53bf52
+  -> 03c21443f5f8f3be0cd33ff82f00c5aacc20e9d2e2925a2b9a65ebcb2b364ae9.
+
+First, remove the old transfer of TOP into LEFT at originalPC2229. Every
+feasible external entry has LEFT=0. For TOP=a, its old completed effect is
+(TOP,LEFT)=(0,a). The replacement leaves the stored values(a,0) and changes
+the interpretation by swapping the two register names in the ensuing region.
+Each affected instruction is conjugated by that PC-dependent permutation.
+The interpretation switches back only at boundaries where the two values
+are provably equal. The initial interpretation is the identity.
+
+The independent transfer checker reconstructs the old source graph, checks a
+closed abstract invariant from arbitrary natural PC0 input registers, checks
+all retained instructions and edges, and verifies that the removed loop has
+no feasible interior entrance. Its donor strictly decreases on each iteration,
+so the omitted work always terminates. A subsequent no-op deletion preserves
+the complete contracted arithmetic graph. This is a reversible representation
+change plus finite stuttering; it does not identify the two data values.
+
+Second, source cbeeb has duplicate increment-CACHE instructions2232 and2234,
+with the identical successor2233. Source172c replaces the latter by a jump to
+the former. The explicit surjective arithmetic-vertex map preserves each
+operation, register and labelled successor, fixes the initial vertex, and
+preserves finite pure-jump ranks. The arithmetic trace is therefore unchanged
+for every natural register vector, modulo duplicate control positions.
+
+Third, replace the fifteen-leaf comparison block by an eleven-leaf block.
+Let its entry values be TOP=a, CACHE=c, PARAM=p and LEFT=0. The five other
+registers are arbitrary and untouched. The entire old block computes
+
+  TOP = p if a=c, and TOP =0 otherwise;
+  LEFT=CACHE=PARAM=0.
+
+The old block first constructs |a-c| in CACHE. In the equality case it copies
+PARAM into TOP and LEFT, restores PARAM from LEFT, and then clears PARAM.
+The new block avoids constructing the absolute difference and avoids the
+restore-before-clear work. Its paired decrement loop consumes TOP and CACHE.
+If a<=c, it reaches TOP=0 and CACHE=c-a. A positive CACHE remainder clears
+PARAM; equality preserves PARAM. It then moves PARAM into TOP and clears CACHE.
+If a>c, the zero-CACHE branch moves PARAM into the remaining TOP and clears TOP.
+The rest of the block preserves the resulting zeros. LEFT remains zero.
+
+Every internal loop is a finite natural countdown. The independent checker
+binds both literal CFGs, checks their sole external entrance and their exit
+correspondence, and checks all3,188 outside edges. It independently rechecks
+3,204 invariant edges supplying LEFT=0. Thus the block replacement preserves
+all source computations from PC0 up to finite internal work, including halting.
+The2,197 finite examples are diagnostic; the all-natural argument is the loop
+proof and the checked finite graph structure.
+
+3. Canonical tape frames and the unbounded register engine
+
+The logical register order is
+  CARRY, ENUM, STACK, LEFT, CACHE, TOP, PARAM, OUT, STREAM.
+The physical blocks run from the program toward the left exterior in order
+  [2,8,5,4,3,7,0,1,6].
+A natural valuev is represented byv+1 consecutive ones and a separator zero.
+Beyond the nine blocks the left exterior is blank. Between the register file
+and program window are two zero gate cells and any natural number of padding
+ones. At source root152 the head is on the first complemented source-address
+bit. All address cells fit in a43-cell region, followed on the right by the
+eight-cell guard01111100. The checked window therefore contains51 cells.
+The canonical extra padding is any n>=0; the right exterior is arbitrary.
+
+The new table shares the former arithmetic state gateArith(raw7) with the
+controller role j_cont2(raw37), both represented by physical state35. Under
+this map the56 required arithmetic, selector and return-scan transition rows
+are exactly the old unary-engine rows. j_cont2 is a controller role outside
+the engine proof domain; the old controller meaning is not assumed after
+sharing. Every resulting controller window is checked afresh.
+
+The unbounded engine proof uses induction on unary length and the finite list
+of register blocks. Selectors preserve one-cells while moving left and count
+crossed separators. Increment copies the finite suffix to the blank exterior
+and reconstructs it with a moving marker. Positive decrement removes one
+body one and returns with the marker. Zero decrement tests the compulsory one
+and its immediate separator and returns without changing the file. The marker
+identities restore preceding blocks and finish at the two-zero gate. Both
+successful operations move the gate left one cell and add one padding one;
+zero decrement preserves padding. Return scans cross arbitrary padding by
+their checked one-cell self-loops.
+
+The ten local word identities were replayed on the FINAL c7c69772 table with
+all exterior cells UNKNOWN. No read outside a stated finite word is allowed.
+Their step counts are5,4,2,2,3,2,3,7,1,1 for the recorded identities. The25
+one-scan rows and20 selector-zero rows were also checked. These identities
+support the stated inductions for arbitrary natural register values and
+padding, rather than extrapolating from bounded whole-register tests.
+The engine organization and inherited formal proof sources are the pinned
+ZF191 materials at upstream commit13e4190f8a56988f248bc95ecd2fc4a3958e7996.
+Their hashes and upstream license are included with the inherited evidence.
+
+4. Finite controller, direct continuation and progress
+
+The complete table passes5,259 FULL source-interface checks:
+  2,279 entries,2,978 ordinary arithmetic returns, and2 additional returns
+  from the actual issued word of the one direct arithmetic continuation.
+This is not the earlier experiment's coincidentally equal5,259 filtered count.
+No source-case pruning is needed for this machine.
+
+At an ordinary arithmetic entry the finite trace leaves the left edge in the
+exact selector for its operation and physical register slot, with a leading
+one. At every applicable return it reaches the exact next canonical source
+frame, including the entire guard. Every trace remains within the51-cell
+window until its prescribed exit. Induction on that finite trace therefore
+lifts it to arbitrary exterior tape and arbitrary register magnitudes.
+Ordinary jumps return to their exact source successor; halt entries halt.
+
+The single special entry is sourcePC2231, a jump whose next arithmetic terminal
+is decrement-TOP atPC2229. The machine directly issues that decrement through
+selector20 at head-1. This is a pending operation, not a completed decrement.
+The independent checker resumes BOTH readSuccess and readZero from the ACTUAL
+issued word and requires the two exact successor frames of2229. It does not
+substitute the issue word of an ordinary2229 entry.
+
+The simulation relation therefore includes canonical source frames and pending
+arithmetic gates. The special entry represents the finite source jump followed
+by one genuine arithmetic operation. It can omit the intermediate physical
+root boundary. The theorem is preservation of the source trace up to that
+finite grouping and of the halting outcome; it does not assert a physical
+root boundary after every individual source instruction.
+
+Ordinary pure jumps decrease their finite source rank. The special jump enters
+a finite unary macro followed by a checked return. No infinite jump-only or
+pending-gate-only execution is introduced. No nonhalt controller or engine
+segment can halt prematurely. Composing the universal engine with every exact
+finite controller trace proves all-natural halting equivalence from canonical
+frames.
+
+5. Exact blank initialization and use of the spare transition arm
+
+The frozen warm parent d2654285... has162 running states and a wholly unused
+label0. The complete machine uses that label for startup and normal execution.
+Three rows change:
+
+  state0,read0  ->write1,Right,state126;
+  state0,read1  ->write1,Right,state76;
+  state38,read1 ->write1,Left,state0.
+
+The former state38/read1 row was write0,Left,state23. At all171 of its checked
+warm visits, the three cells around the head are[1,1,0]. The new route follows
+38,0,76,25,24,23 in five steps. It erases the middle one, ends one cell left
+in state23, and leaves every other cell unchanged. It reads only those three
+cells, so the identity holds for arbitrary exteriors. The context property is
+checked over every source-interface trace, not inferred from a blank sample.
+State0/read0 is absent from all warm traces and the universal engine rows;
+state0/read1 serves the warm identity. All163 states are graph-reachable.
+
+Literal execution of the complete two-way infinite blank tape reaches all-zero
+registers at canonical sourcePC0 after28,117 steps. After32,145 total steps it
+reaches the EXACT inherited standard seed
+  logical registers[0,1,0,0,0,0,0,0,0], sourcePC0/path00000,
+  physical state152, head-7, gate distance91, extra padding48,
+  guard01111100 and exactly106 one-cells.
+Two independently implemented blank replays check the entire finite support
+against independently constructed canonical frames, including both blank
+exteriors. No generalized startup predicate or eventual-convergence assumption
+is needed: the final theorem starts from this exact standard seed.
+
+6. An explicit simulation-overhead bound
+
+For m unary blocks, selected slotj, total register sumS and preceding-register
+sumP, the exact engine costs from the local identities are
+  increment:6S+6m+7;
+  positive decrement:6P+6j+11;
+  zero decrement:2P+6j+7.
+The independent coefficient checker verifies all45 cases1<=m<=9,0<=j<m.
+The carry recurrence is C([])=2 and C(v::tail)=C(tail)+6v+6. These are
+coefficient identities for arbitrary natural values, supported by the same
+unary and finite-list inductions.
+
+Exact finite window costs give at most6S+2n+230 steps for a source-simulation
+segment. A segment performs at most one arithmetic operation. It contains one
+ordinary source instruction, or the special jump and its following decrement.
+Thus before segmenti, S<=1+i and n<=48+i. Summation yields
+
+  physical halting time <=32,145+4k^2+328k
+
+whenever the NEW logical source halts within k primitive source instructions,
+including its halt instruction. The number of physical segments is at mostk;
+the bound does not assert a root boundary between the fused jump and decrement.
+It bounds simulation overhead, not the duration or termination of NF proof
+search itself.
+
+7. Conclusion and reproducibility
+
+Compose the exact blank prefix, the all-natural physical simulation with
+pending arithmetic gates, and the three source refinements. The complete163
+binary machine halts from blank exactly when the unchanged inherited full-NF
+source halts from its standard seed. The original logical calibration then
+transfers on its existing basis. Extensionality has not been removed.
+
+The packet includes the literal machine, every source in the refinement chain,
+the closed invariants and source certificates, the independent controller and
+blank audits, arbitrary-tail engine checks, the cost certificate, a separate
+adversarial proof-composition review, and a standard-library-only verifier.
+A fresh end-to-end Lean/PRA instantiation and global minimality are not claimed.
+The NF research credits remain R. Gutin and E. Glazer. The upstream MIT license
+credits James Chang and FireflySentinel for the ZF engine/proof materials.
