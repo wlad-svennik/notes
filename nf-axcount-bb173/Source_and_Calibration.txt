@@ -1,0 +1,189 @@
+NF+FULL AXIOM OF COUNTING: SOURCE AND CALIBRATION OF THE 173-STATE MACHINE
+R. Gutin and E. Glazer
+2 December 2026
+
+1. Exact implementation statement
+
+The 173-state binary table with SHA-256
+9687b7d3c714a1698dd526660fb078896260100fe21abb74ab12eafe61e30c53
+starts in state 0 on a two-way infinite blank-zero tape. Its separate halt
+label is 173. The complete graph of its transition table contains exactly
+173 reachable working states and 346 binary transition rows.
+
+The new table implements the existing NF+full AxCount numerical detector
+from its original standard source seed. The logical calibration is inherited
+from the 182-state release, with the same scope and qualifications. This
+note records the exact source transport and that proof boundary. The physical
+simulation and arbitrary-unary-register induction are supplied separately.
+
+2. Source identity after contracting finite pure jumps
+
+Original source: 3,397 primitive instructions, SHA-256
+222bb33545c28307c2a358760ed9857f6897d43ef1bae010919a0abca7e2b8f4.
+
+Contextual source: 2,609 instructions, SHA-256
+0c17f4275fa6595350fc13791eb8debac31feaef6b0e58ca443c5906ba0a33fd.
+
+A right reassociation at original source prefix 1101111 changes only
+syntax addresses and exposes an existing R6 clear loop to fusion. It
+changes no primitive operation or jump operand. The intermediate unfused
+source has SHA-256
+62c5f7412ef22dea3329b72e0e75afa2ea1adecf1a2dab857f67fdbdfd4fb105.
+
+The contextual syntax combines an increment with its following continue,
+combines a decrement/continue self-loop, gives the final conditional halt an
+explicit halt leaf, and makes the outer cycle explicit. A combined clear
+instruction still performs one decrement and one branch. Its positive edge
+returns to itself, and its zero edge leaves the loop.
+
+The independent source checker reconstructs the complete ordered binary
+instruction trees and computes all arithmetic and control successors from
+their intervals. After contracting finite pure-jump chains, the two sources
+have identical ordered arithmetic graphs:
+
+  arithmetic vertices                         2,346
+  arithmetic branches, including both CD cases 3,405
+  initial arithmetic ordinal                       0
+  largest pure-jump rank in either graph             2
+
+At each paired vertex the operation, register operand and every destination
+agree. Register vectors are related by literal equality. The initial vector
+is (0,1,0,0,0,0,0,0,0) in both source programs.
+
+Every pure-jump chain has strictly decreasing finite rank until it reaches
+an arithmetic instruction or halt. Consequently an induction on arithmetic
+steps pairs all finite executions. A finite original halting execution gives
+a finite contextual halting execution, and conversely. Infinite execution
+is preserved because no new infinite jump-only execution is introduced.
+These statements hold for all natural register values, not only for a tested
+prefix of the enumerator.
+
+The numbered tape registers occur in a different physical order,
+(R2,R8,R5,R4,R3,R7,R0,R1,R6), but this does not rename the source registers.
+The decoder connects each source operand to its specified physical slot.
+
+3. The actual blank run joins the original standard seed
+
+The serialized 173-state table is run directly from an all-zero tape. Its
+first admitted source frame occurs after 27,321 Turing steps at contextual
+PC 2557, with vector (0,0,0,5,1,0,0,0,0). A further 46 complete source phases,
+executed as 11,500 literal Turing steps, reach contextual PC 0 with vector
+(0,1,0,0,0,0,0,0,0). The total is 38,821 Turing steps.
+
+The independent checker compares every marked tape cell and every register
+at each phase boundary. The final complete frame has head -7, padding 68,
+gate distance 111, and 126 one-cells. Its source address is 00000, the
+contextual representation of the original first arithmetic instruction.
+There is no appeal here to eventual correctness from an arbitrary warm
+proof stack: the actual blank run reaches the original standard seed.
+
+The separate finite interface audit covers all 2,609 source entries and
+all 3,405 arithmetic returns, 6,014 contracts in total. Every finite-window
+identity is checked without reading an unknown exterior cell. The pinned
+arithmetic-engine identities, newly kernel-checked all-natural unary scan
+lemmas, and written composition over the complete register frame supply
+the unbounded register behavior. Combining them with the
+source equivalence and exact startup proves that the 173-state table and
+the original standard-seed detector have the same halting outcome.
+
+4. Why the target remains full AxCount
+
+The numerical axiom emitter, axiom order, logical goal, term encoding,
+proof-word enumeration and standard starting register vector are those of
+the original source. The source transport preserves every arithmetic
+branch. None of the exploratory shorter counting rows or zero-loop source
+rewrites is used in this 173-state table.
+
+The inherited counting law is the universal readback identity
+
+  (F(Fx))T = Fx, for every x,
+
+with F=TT and native abstraction head B=FT. The emitted fifth row is its
+equivalent alias-head form
+
+  F=a implies (a(ab))T=ab.
+
+Substitution proves one direction. Instantiating a=F and detaching the
+reflexive equality F=F proves the other. The inherited quotient arguments
+and proper range-injection algebra make im(F) strongly Cantorian with a
+represented proper self-injection. The counting endpoint concludes T(n)=n
+for every internal Frege natural number. It is therefore the full internal
+axiom of counting, with the original interpretation and proof scope.
+
+5. Formal and written components remain distinct
+
+The uploaded interpretation sources contain the two interpretation chains
+
+  NF+Counting -> counted FunctionNF -> NFU+Infinity+Counting
+
+and the reverse passage from NFU+Infinity+Counting to pure NF+Counting.
+The relevant original theorem names include
+
+  SetTheory.NFFn.nfcInterpretsFNC
+  FNF.fncInterpretsNFUIC
+  FNF.countChurch_iff_counting
+  SetTheory.nfuicInterpretsNFC
+
+The inherited Calibration_Audit.txt identifies the exact formal endpoint,
+the historical build provenance and the written obligations. In particular:
+
+* The full designated chart realizing TT=F and FT=B while retaining the
+  variable tester, native abstraction and readback law is a written
+  mathematical construction in Staged_Counting_Calculus.md.
+* The full numerical emitter-to-derivability and eventual detecting-word
+  comparison is a written composition in Census_transfer.md and the
+  inherited source/enumeration arguments.
+* The adapter files CountingCalibration.lean and MachineBasisBridge.lean
+  were supplied as source and reviewed in the prior release; their complete
+  frontend/dependency build was not asserted there.
+* The new 173-state table has executable exact interface certificates,
+  fresh kernel-checked blank and engine components, and a written global
+  composition. It is not presented as a freshly compiled end-to-end Lean
+  theorem from the NF+AxCount axioms to its halting behavior.
+
+Fresh proof components for the new table are distinct from the recovered
+182-state certificates. All 38 exact blank-run segments covering 38,821
+steps have passed the standalone Lean kernel. Its arithmetic engine has
+80 newly accepted lemmas: 10 finite identities with arbitrary list tails,
+25 scans quantified over arbitrary natural unary lengths, 20 selector-zero
+lemmas and 25 supporting scan-step lemmas. These exports use a bijective
+renaming of the same numeric transition table, pinned by
+numeric_to_named.json; they do not replace the serialized machine.
+
+COMPLETED COMPONENT REPLAY: all 6,014 controller-window theorems with
+arbitrary exterior list tails passed the standalone Lean kernel in 126
+batches. The receipt in kernel/windows_chunked/verified.json records
+PASS_FRESH_LEAN_CONTROLLER_WINDOW_THEOREMS and the exact numeric table
+hash above. This completes the component check that was still running
+when the draft of this note was written.
+
+The theorem chaining the controller, unary engine, whole-frame invariants,
+source simulation and logical calibration is a written composition. Fresh
+local kernel checks strengthen its components without silently upgrading
+the full NF+AxCount-to-machine claim to one end-to-end Lean theorem.
+
+6. Required inherited documentation
+
+Preserve these paths under reference/NF_AxCount_182/ in a release packet:
+
+  machine/source.sites.json
+  README.txt
+  Reduction_proof.txt
+  reference/NF_AxCount_183/proof_connection/Calibration_Audit.txt
+  reference/NF_AxCount_183/proof_connection/CountingCalibration.lean
+  reference/NF_AxCount_183/proof_connection/MachineBasisBridge.lean
+  reference/NF_AxCount_183/proof_connection/provenance.json
+  reference/NF_AxCount_183/reference/AxCount184/Staged_Counting_Calculus.md
+  reference/NF_AxCount_183/reference/AxCount184/Census_transfer.md
+  reference/NF_AxCount_183/reference/AxCount184/inherited/source_argument.md
+  reference/NF_AxCount_183/reference/AxCount184/inherited/MarkerProof.md
+  reference/NF_AxCount_183/reference/AxCount184/inherited/PriorCountingUpper.md
+  reference/NF_AxCount_183/reference/AxCount184/inherited/PriorGroundChart.md
+  reference/NF_AxCount_183/reference/AxCount184/inherited/NF175-transfer.md
+
+The uploaded_sources directory next to Calibration_Audit.txt retains the
+selected interpretation sources and historical receipts. Include its original
+provenance when including those files; they are not the complete uploaded
+project or a fresh build closure. The parent 182-state release archive is
+the complete preserved implementation/reference package if more detail is
+needed.

@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-12-02T02:37:33.787340+00:00",
+  "table_sha256": "9687b7d3c714a1698dd526660fb078896260100fe21abb74ab12eafe61e30c53",
+  "working_states": 173,
+  "executable_verification": "PASS all original verify.py jobs in this relocated publication directory",
+  "recorded_kernel_receipts": "PASS exact table renaming, 6014 controller windows, 38821 contiguous blank steps, 80 engine lemmas",
+  "fresh_kernel_replay": {
+    "engine_lemmas": 80,
+    "controller_windows": [
+      0,
+      48
+    ],
+    "checker_sha256": "cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6",
+    "engine_export_sha256": "a5ca73d7e719f5663a2da5763a54d50c184a34147d7b34cc36431b25ad2f204e",
+    "controller_export_sha256": "142378da2646534317e450bce0b411b3e35ba225cc439eb4c628bc876055345b",
+    "outcome": "Lean default kernel accepts the solution"
+  },
+  "scope": "The full December 2 controller/blank receipts are preserved. This publication check freshly reran all executable tests, all engine kernel lemmas, and the first 48 controller kernel windows. It does not claim a new full component replay or an end-to-end theory proof."
+}

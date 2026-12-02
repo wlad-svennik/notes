@@ -1,0 +1,155 @@
+NF+full AxCount: source simulation and blank initialization
+R. Gutin and E. Glazer — 2 December 2026
+
+1. Claim and inherited boundary
+
+The literal table has 173 working states, two symbols, start0,
+separate halt label 173, and a two-way infinite zero tape.
+Table SHA-256: 9687b7d3c714a1698dd526660fb078896260100fe21abb74ab12eafe61e30c53
+
+It has the same halting outcome as the accepted 182-state register program
+from its established standard seed. That program's interpretation as a
+detector for inconsistency of NF+full Rosser Counting is inherited. The
+full chart construction and the numerical proof-enumeration/model bridge
+retain their written status as stated in calibration/Calibration_Audit.txt.
+The new code does not claim to formalize those obligations or to provide a
+fresh complete Lean proof. In particular, neither importing ideas from a
+Lean-verified ZF project nor a finite simulation is a Lean proof of this TM.
+
+2. Exact source comparison
+
+The original source hash is 222bb33545c28307c2a358760ed9857f6897d43ef1bae010919a0abca7e2b8f4; its 3,397 leaves
+are supplied in anchors/original_source.sites.json. The contextual hash is
+0c17f4275fa6595350fc13791eb8debac31feaef6b0e58ca443c5906ba0a33fd, with 2609 leaves.
+
+Two independent checkers reconstruct the complete ordered binary source
+tree and its successor semantics. One uses subtree intervals and the other
+prefix arithmetic. After contracting pure jumps, the ordered lists of
+arithmetic instruction kinds, register operands and successors agree at
+all 2346 vertices and all 3405 branches.
+Both decrement outcomes are included, without an input-value restriction.
+The initial arithmetic vertex agrees. All pure-jump chains terminate;
+the largest jump rank is2. The two sources therefore execute exactly the
+same arithmetic computation, with only finite jump stuttering. The fused
+CL operation remains one conditional decrement with a positive self-edge;
+it is not an assumed constant-time clear of an unbounded integer.
+
+3. Canonical tape frames
+
+Logical register order is CARRY, ENUM, STACK, LEFT, CACHE, TOP, PARAM, OUT,
+STREAM. From the program towards the left exterior their physical order is
+[2, 8, 5, 4, 3, 7, 0, 1, 6]. A natural value v has a block of v+1 ones and a zero
+separator. The compulsory first one represents zero unambiguously.
+
+Set the source-root head coordinate to0. Complemented source-address bits
+occupy cells0,-1,-2,...; unused cells down to -42 are ones. There are
+n additional ones, for any natural n, followed by a double-zero gate and
+the nine unary blocks. The left exterior is zero. The eight cells to the
+right are the fixed guard 01111100; the subsequent right exterior may be
+arbitrary. The physical source-root state is 172.
+
+The finite program window and source address do not depend on register
+sizes or on n. It is legitimate to enumerate every address in this fixed
+window and handle the unbounded register part by separate induction.
+
+4. Arbitrary-value engine proof
+
+The 56 protected row identities are those of the ZF191 unary engine from
+FireflySentinel/busy-beaver-llm-experiment, pinned commit
+13e4190f8a56988f248bc95ecd2fc4a3958e7996. The arithmetic core and selector
+chains supply54 identities; the two return scanners' read-one loops supply
+the other2. Return-scanner read-zero behavior belongs to the finite window.
+
+A selector preserves ones while moving outward, descending one chain
+index at a zero. Two steps cross the double gate; a further step crosses
+each preceding block. Slot j therefore uses selector index j+2, at most10.
+Induction on each unary length and the finite list of preceding blocks
+establishes selection for all natural values, including zero.
+
+The arithmetic engine uses a moving zero marker on a successful return.
+The elementary marker move across a body one takes5 literal steps; the
+move across a separator and compulsory block one takes4; the gate finish
+takes2. The local checker treats all cells beyond the specified word as
+unknown and fails if any is read. These identities consequently hold with
+arbitrary tails. Repetition is justified by ordinary induction on unary
+length, then by induction over the preceding blocks.
+
+On increment, copy0 replaces the selected separator by a one. The
+copy1/copy0 operation propagates the separator through the remaining
+blocks to the blank exterior and returns with the marker. Its empty-suffix
+cap is a two-step identity. Induction over the remaining list, with the
+unary-body identity inside each block, proves an increase of exactly one
+in the selected register and preservation of the other eight registers.
+
+On a zero decrement, the compulsory one is followed by its separator.
+The three-step begin identity starts the zero return. Crossing each
+earlier separator takes three steps followed by an arbitrary unary scan;
+the double gate ends in readZero. No value or padding is changed.
+For a positive decrement, the seven-step planting identity removes one
+body one and starts the same marker return. It decrements exactly the
+selected register and preserves all others.
+
+Successful increment and positive decrement move the gate one cell left,
+adding one padding cell; zero decrement preserves it. The return scanners
+cross any padding length by induction on their read-one loops. These are
+the inc_macro, dec_pos_macro and dec_zero_macro conclusions of the pinned
+engine. check_local_engine_lemmas.py independently checks all ten local
+identities,25 unary-scan rows and20 selector-zero rows of these inductions.
+No finite sample of counter values is used as a universal proof.
+
+5. Finite controller and whole simulation
+
+For every one of the 2609 contextual source addresses, the
+checkers construct its finite window and execute the literal final table.
+A jump must return to the exact next window and root/head; a halt must
+halt. An arithmetic instruction must leave the left edge in the correct
+selector state for its physical slot and with its specified issue window.
+
+Every one of the 3405 arithmetic outcomes is then checked
+from the corresponding return scanner at the window's left edge. The
+exact next address, guard and root/head must result. A trace may not read
+outside its stated window before its specified exit. Hence its behavior
+is independent of arbitrary exterior cells, by induction on literal steps.
+
+Compose each checked issue window, the arbitrary-value arithmetic macro,
+and the checked return window. This yields the exact next canonical frame
+for arbitrary nine natural registers and padding. Jump and halt cases
+follow directly from the finite traces. Each source step takes finitely
+many positive physical steps, and no nonhalt case halts prematurely.
+Determinism gives halting equivalence for every canonical starting frame.
+
+6. Blank tape and the exact original seed
+
+After 27321 literal steps, the complete machine reaches
+path 011011101101, registers [0, 0, 0, 5, 1, 0, 0, 0, 0], in a canonical frame.
+The two-integer tape interpreter verifies its full support and both zero
+tails. Independently, a set-of-integers tape interpreter starts from blank
+and repeats that run; it then checks all 46 source
+phases through the standard seed, comparing the whole tape after each.
+
+The exact endpoint occurs after 38821 total steps:
+sourcePC0, path 00000, registers [0, 1, 0, 0, 0, 0, 0, 0, 0], physical
+root 172, head -7, padding 68,
+gate distance 111, and 126 ones.
+A separate direct integer-tape run checks this endpoint without trusting
+the source-join assertion. No generalized startup-seed or eventual
+convergence assumption is needed.
+
+Combining this finite initialization, the exact source-graph comparison,
+and the arbitrary-value physical simulation proves that the final table
+halts exactly when the accepted AxCount source halts from its original
+standard seed. Its NF+full AxCount interpretation inherits precisely the
+logical proof scope identified in section1.
+
+7. Provenance
+
+PA184: https://github.com/elliotglazer/busy-beaver/tree/main/machines/pa184
+ZF engine: https://github.com/FireflySentinel/busy-beaver-llm-experiment
+Original AxCount182: https://github.com/wlad-svennik/notes/tree/main/nf-axcount-bb182
+Wiki: https://wiki.bbchallenge.org/wiki/Logical_independence
+
+The new implementation transfers contextual source fusion, shorter guards,
+register-order improvements, controller rewrites and shared initialization
+from the PA/ZF/NF/NF+CS work. R. Gutin and E. Glazer are credited for this
+NF project; the original engine/framework credit and MIT notice are
+retained for James Chang and FireflySentinel.
