@@ -1,0 +1,38 @@
+name: NF+CS Lean verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - nf-cs-bb172/NF_CS_Full_Lean.zip
+      - .github/workflows/nfcs-lean.yml
+
+permissions:
+  contents: read
+
+jobs:
+  formal-proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - name: Check out the published formalization
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: nf-cs-bb172
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build all machine-to-theory theorems and replay the kernel
+        shell: bash
+        run: |
+          unzip -q nf-cs-bb172/NF_CS_Full_Lean.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/NF_CS_Full_Lean"
+          bash verify.sh NFCSRelease 2
+      - name: Verify the published axiom inventory
+        shell: bash
+        run: |
+          diff -u nf-cs-bb172/RELEASE_AXIOMS.txt "$RUNNER_TEMP/NF_CS_Full_Lean/build/NFCSRelease.log"
