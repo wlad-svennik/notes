@@ -6,3 +6,7 @@
 'NFCS.Release.nine167' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NFCS.Release.ten166_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NFCS.Release.nine166_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Release.onHead171' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Release.threeMarks171' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Release.blank172_nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Release.blank172_halts_iff_zfcm_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]

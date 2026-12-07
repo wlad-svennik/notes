@@ -1,0 +1,35 @@
+{
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "upload_sha256": "abab70375aeb9f099e747c25a1c0ab02796cffbbf5eaecba978fa1affd30cc1c",
+  "theorem_roots": [
+    "FFL.FirstOrder.SetTheory.HinU.counting_of_cantorianSets",
+    "FFL.FirstOrder.SetTheory.nfaInterpretsNFUIA",
+    "FFL.FirstOrder.SetTheory.nfuiaInterpretsNFA",
+    "FFL.FirstOrder.SetTheory.nfaInterpretsZFCM",
+    "FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_nfuia",
+    "FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_zfcm",
+    "FFL.FirstOrder.SetTheory.consistent_nfuia_iff_consistent_zfcm"
+  ],
+  "source_modules": {
+    "uploaded archive": 204,
+    "pinned Foundation": 79
+  },
+  "module_manifest_sha256": "f01a0ea855c73726d52f1cb98d1ef6abaa96d0c5e864b511f00d86791d128605",
+  "lean_source_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "leanchecker_module_replay": "passed",
+  "independent_checker": "nanoda",
+  "independent_checked_declarations": 17771,
+  "strict_axiom_whitelist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "export_bytes": 240225492,
+  "export_sha256": "1849166e25d4cff2c5d32b96c11d687d2560887a2bd06c5e137fa621c1561d96",
+  "compiled_NFUIAConsistent_module_sha256": "9d2e431a0725f6160c6b28b8622608c842e06d1175fb1dc9078e828522c99c86",
+  "builtin_from_empty_environment": "passed"
+}
