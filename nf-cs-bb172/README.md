@@ -1,20 +1,26 @@
 # NF plus full Cantorian Sets
 
-**The 172-state machine started on blank tape halts if and only if first-order NF plus full Cantorian Sets proves a contradiction.** Lean 4.35.0 also verifies the 171-state machine with one fixed mark and both 166-state proof-input recognizers. Each machine has a two-way infinite, two-symbol tape. Counts include the working states, with a separate halt label. Full Cantorian Sets says that every Cantorian set is strongly Cantorian.
+**The 172-state binary Turing machine, started on an entirely blank tape, halts if and only if first-order NF plus full Cantorian Sets proves a contradiction.** Full Cantorian Sets asserts that every Cantorian set is strongly Cantorian. The tape is infinite in both directions. Each state count includes the working states and excludes the separate halt label.
 
-| Working states | Initial tape | Lean result |
+| Working states | Initial tape | What Lean proves |
 | ---: | --- | --- |
-| **172** | Entirely blank | [Halting iff NF+CS derives falsum](FullNFCSAutonomous.lean) |
-| **171** | The sole mark is at cell −1. The head starts at 0. | [Halting iff NF+CS derives falsum](FullNFCSAutonomous.lean) |
-| **166** | Finite computable proof input F(n), ten-row program | [Some F(n) halts iff NF+CS derives falsum](FullNFCS166.lean) |
-| **166** | Same F(n), distinct nine-row program | [Some F(n) halts iff NF+CS derives falsum](FullNFCS166.lean) |
-| 167 | Supplied proof number with fixed right exterior (two tables) | Original release contains the written proofs and executable verifiers. The ten-row zero-input cycle is also checked in Lean. |
-| 204 | Blank, earlier joint-witness table | [Earlier full-theory theorem](Historical204.lean), with twelve native-decision assumptions in its inherited finite checks |
+| [172](NF_CS_172_blank.tm) | Entirely blank | Halts iff NF+CS derives falsum |
+| [171](NF_CS_171_one_mark.tm) | One mark at cell −1, head at 0 | Halts iff NF+CS derives falsum |
+| 167, [ten rows](NF_CS_167_fixed_header.tm) or [nine rows](NF_CS_167_nine_rows.tm) | Supplied number in a unary register, with the same right-hand tape contents for every input | For each table, some input halts iff NF+CS derives falsum |
+| 166, [ten rows](NF_CS_166_ten_rows.tm) or [nine rows](NF_CS_166_nine_rows.tm) | Supplied number and finitely many six-cell return blocks | For each table and each of the two published block budgets, some input halts iff NF+CS derives falsum |
 
-**[Download the complete end-to-end Lean project](NF_CS_Full_Lean.zip).** Extract the archive and run `bash verify.sh NFCSRelease 2` with Lean 4.35.0 and Python 3. The source includes the literal table bindings, ordinary and special controller transfers, command semantics, numerical calculus, and its identification with first-order refutability. For the autonomous machines it also checks the startup, the unbounded direct census, and the proof that a refutation is eventually encountered. The four main theorems have exactly the three standard Lean axioms in their [axiom report](RELEASE_AXIOMS.txt).
+**[Read the eight Lean theorem statements](NFCSRelease.lean)** or **[download the full source project](NF_CS_Full_Lean.zip)**. Each public statement reads the literal five-column transition file. The proof connects its binary steps to the register program, the proof calculus and derivability of falsum in first-order NF+CS. The [axiom report](RELEASE_AXIOMS.txt) lists precisely propositional extensionality, classical choice and quotient soundness for all eight statements.
 
-The supplied-input convention uses the same number n for the proof stream and its external command-return budget. [The numerical project](NF_CS_166_Proof.zip) rebuilds separately with the Lean standard distribution. It includes the [pointwise theorems for arbitrary input and fuel](ProofInput166.lean).
+Run this command in the extracted NF_CS_Full_Lean directory with Lean 4.35.0 and Python 3.
 
-[The original machine release](NF_CS_Three_Hour_Extension.zip) preserves the transition tables, construction history, other initial-tape conventions, failed candidates, and independent executable checkers. Inside its NF_CS_Extension directory run `python3 -B verify_all.py --parent --scanners` with Python 3 and a C++17 compiler. [The replay](replay.txt) passed all 418 file-hash checks and all 29 verification steps.
+```sh
+bash verify.sh NFCSRelease 2
+```
 
-The state counts are upper bounds for the indicated tasks. The machine construction is due to R. Gutin. The full-CS interpretation uses the companion work of R. Gutin and E. Glazer.
+[GitHub Actions verification](https://github.com/wlad-svennik/notes/actions/workflows/nfcs-lean.yml) · [Theorem guide](LEAN_PROOFS.md) · [Companion set-theory results](SET_THEORY.md)
+
+The 166-state pointwise theorem identifies exactly which commands the machine can inspect for every proof number and block budget. The compact budget first increases at 5, 230 and 359,026,205. Its required block count grows at most doubly logarithmically in the supplied number. [Standalone numerical proof](NF_CS_166_Proof.zip)
+
+The [original construction and verification archive](NF_CS_Three_Hour_Extension.zip) includes the other startup conventions, alternative row presentations, and failed reduction attempts. All 418 recorded hashes and 29 executable verification steps passed in the [construction replay](replay.txt). The state counts above are upper bounds. The earlier [204-state blank machine](Historical204.lean) has a separate axiom inventory.
+
+The machine construction is due to R. Gutin. The full-CS interpretation draws on the companion mathematical work of R. Gutin and E. Glazer.
