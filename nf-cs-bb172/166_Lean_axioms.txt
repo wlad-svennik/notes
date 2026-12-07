@@ -1,0 +1,4 @@
+'NFCS.ten166_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.nine166_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.ten166_halts_iff_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.nine166_halts_iff_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
