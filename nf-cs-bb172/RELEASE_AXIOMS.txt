@@ -1,0 +1,4 @@
+'NFCS.blank172_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.marked171_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.ten166_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.nine166_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]

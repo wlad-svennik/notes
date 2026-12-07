@@ -1,29 +1,20 @@
 # NF plus full Cantorian Sets
 
-R. Gutin's latest construction has **172 working states from a blank tape**, **171 from one fixed mark at cell −1**, and **166 on a supplied finite proof input**. All machines use two symbols on a two-way infinite tape. The head starts at cell 0. The halt label is separate from the working states.
+**The 172-state machine started on blank tape halts if and only if first-order NF plus full Cantorian Sets proves a contradiction.** Lean 4.35.0 also verifies the 171-state machine with one fixed mark and both 166-state proof-input recognizers. Each machine has a two-way infinite, two-symbol tape. Counts include the working states, with a separate halt label. Full Cantorian Sets says that every Cantorian set is strongly Cantorian.
 
-| Working states | Initial tape | Construction |
+| Working states | Initial tape | Lean result |
 | ---: | --- | --- |
-| 172 | All cells zero | Autonomous proof enumeration |
-| 171 | Only cell −1 set | Autonomous proof enumeration |
-| 167 | Supplied proof number and a fixed right exterior | Ten-row checker |
-| 166 | Supplied proof number and a finite supply of command-return blocks | Ten-row checker |
-| 166 | Same input convention | Nine-row checker with a different instruction table |
+| **172** | Entirely blank | [Halting iff NF+CS derives falsum](FullNFCSAutonomous.lean) |
+| **171** | The sole mark is at cell −1. The head starts at 0. | [Halting iff NF+CS derives falsum](FullNFCSAutonomous.lean) |
+| **166** | Finite computable proof input F(n), ten-row program | [Some F(n) halts iff NF+CS derives falsum](FullNFCS166.lean) |
+| **166** | Same F(n), distinct nine-row program | [Some F(n) halts iff NF+CS derives falsum](FullNFCS166.lean) |
+| 167 | Supplied proof number with fixed right exterior (two tables) | Original release contains the written proofs and executable verifiers. The ten-row zero-input cycle is also checked in Lean. |
+| 204 | Blank, earlier joint-witness table | [Earlier full-theory theorem](Historical204.lean), with twelve native-decision assumptions in its inherited finite checks |
 
-For the autonomous machines the claimed calibration is that the machine halts exactly when first-order NF plus full Cantorian Sets proves a contradiction. For a supplied-input checker the claim quantifies over the proof input: the theory proves a contradiction exactly when **some** encoded input makes the checker halt. These are upper bounds. Full Cantorian Sets asserts that every Cantorian set is strongly Cantorian.
+**[Download the complete end-to-end Lean project](NF_CS_Full_Lean.zip).** Extract the archive and run `bash verify.sh NFCSRelease 2` with Lean 4.35.0 and Python 3. The source includes the literal table bindings, ordinary and special controller transfers, command semantics, numerical calculus, and its identification with first-order refutability. For the autonomous machines it also checks the startup, the unbounded direct census, and the proof that a refutation is eventually encountered. The four main theorems have exactly the three standard Lean axioms in their [axiom report](RELEASE_AXIOMS.txt).
 
-## Reproducible evidence
+The supplied-input convention uses the same number n for the proof stream and its external command-return budget. [The numerical project](NF_CS_166_Proof.zip) rebuilds separately with the Lean standard distribution. It includes the [pointwise theorems for arbitrary input and fuel](ProofInput166.lean).
 
-The original machine release includes the literal transition files, initial-tape definitions, source programs, transfer arguments and executable verifiers. After unpacking it, run the following from its NF_CS_Extension directory with Python 3 and a C++17 compiler.
+[The original machine release](NF_CS_Three_Hour_Extension.zip) preserves the transition tables, construction history, other initial-tape conventions, failed candidates, and independent executable checkers. Inside its NF_CS_Extension directory run `python3 -B verify_all.py --parent --scanners` with Python 3 and a C++17 compiler. [The replay](replay.txt) passed all 418 file-hash checks and all 29 verification steps.
 
-```sh
-python3 -B verify_all.py --parent --scanners
-```
-
-A fresh replay passed 418 file-hash checks and all 29 verification steps. These include the two distinct 166-state tables and several failed reductions, which are preserved as counterexamples.
-
-**The two 166-state proof recognizers.** [Download the complete Lean project](NF_CS_166_Proof.zip) or [read the endpoint declarations](ProofInput166.lean). On every proof number n and every fuel budget k, both literal machines halt exactly when their source interpreters detect contradiction within k+1 commands. With the release's diagonal input F(n), Lean proves that some input halts exactly when the corresponding ground calculus derives code 3. The project contains the 798 Lean modules in those proofs and rebuilds using the Lean 4.35.0 standard distribution. Each final theorem uses propext, Classical.choice and Quot.sound. The first-order identification of the ground calculi with full NF+CS is being checked separately.
-
-**Blank and one-mark initialization.** The [machine verification project](NF_CS_Machine_Lean.zip) checks the blank and marked boot configurations after 10,244 and 66,183 steps. From blank the machine reaches the first fresh census frame after 213,191 steps. The archive includes the complete written proofs and executable verifiers for the autonomous machines. Their end-to-end Lean calibration remains in progress.
-
-The machine construction and state reductions are due to R. Gutin. The companion work on choice and consistency strength is by R. Gutin and E. Glazer.
+The state counts are upper bounds for the indicated tasks. The machine construction is due to R. Gutin. The full-CS interpretation uses the companion work of R. Gutin and E. Glazer.
