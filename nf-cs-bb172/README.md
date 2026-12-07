@@ -25,4 +25,6 @@ The 166-state pointwise theorem identifies exactly which commands the machine ca
 
 The [original construction and verification archive](NF_CS_Three_Hour_Extension.zip) includes the other startup conventions, alternative row presentations, and failed reduction attempts. All 418 recorded hashes and 29 executable verification steps passed in the [construction replay](replay.txt). The state counts above are upper bounds. The earlier [204-state blank machine](Historical204.lean) has a separate axiom inventory.
 
+A new Lean [counterexample for the 171-state blank search](RankForkCounterexample.lean) rules out all 688 choices of the remaining selector instruction in one candidate family. Eighteen choices pass the entire blank startup and all 4,387 fixed transfers. Each still fails the required empty-tally return after 421 steps. [Download the counterexample and replay](NF_CS_171_Frontier.zip)
+
 The machine construction is due to R. Gutin. The full-CS interpretation draws on the companion mathematical work of R. Gutin and E. Glazer.
