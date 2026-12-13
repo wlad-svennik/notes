@@ -1,0 +1,8 @@
+'Published.file_matches' does not depend on any axioms
+'BlankCS.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_halts_iff_zfcm_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker EndToEnd passed
