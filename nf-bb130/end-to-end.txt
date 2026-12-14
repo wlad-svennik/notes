@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Target EndToEnd closure 277 reuse 101 from PureNF 154 compile 22
+10/22 Compile133 6.9s
+20/22 Numerical 11.3s
+22/22 EndToEnd 24.7s
+'Published.file_matches' does not depend on any axioms
+'CompactPure.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureMachine.blank_halts_iff_nf_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker EndToEnd passed in a total of 27.4s
