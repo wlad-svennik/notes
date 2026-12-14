@@ -1,0 +1,143 @@
+## Numerical
+
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.nohalt_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: success
+
+
+## FiniteSplitCertificate
+
+'Rising.finite_tester_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.encodedRelation_eq_close' depends on axioms: [propext, Quot.sound]
+'Rising.finite_encoded_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.TesterCertificate.preserves_equations' depends on axioms: [propext, Quot.sound]
+
+leanchecker: success
+
+
+## ExtensionAlgebra
+
+'Rising.tester_congr' does not depend on any axioms
+'Rising.H_congr' does not depend on any axioms
+'Rising.counting_cancel_and_gap' does not depend on any axioms
+'Rising.diagonal_readback' does not depend on any axioms
+'Rising.DiagonalEquation.weaken' does not depend on any axioms
+
+leanchecker: success
+
+
+## FiniteTapeBounds
+
+'NumericalBounds.blank_rays' depends on axioms: [propext, Quot.sound]
+'NumericalBounds.survival_prefix' depends on axioms: [propext, Quot.sound]
+'NumericalBounds.upper_bound_survival' depends on axioms: [propext, Quot.sound]
+
+leanchecker: success
+
+
+## NumericalProofTransform
+
+'NumericalProofTransform.ProofOperations.refuteConsistency_ok' does not depend on any axioms
+'NumericalProofTransform.refuteUpper_ok' depends on axioms: [propext]
+'NumericalProofTransform.no_numerical_proof' depends on axioms: [propext]
+
+leanchecker: success
+
+
+## InstructionBounds
+
+'Wall.active_live' depends on axioms: [propext, Quot.sound]
+'Wall.live_boundary' depends on axioms: [propext, Quot.sound]
+'Wall.hit_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall.register_bound' depends on axioms: [propext, Quot.sound]
+'Wall.release_bounded_register_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: success
+
+
+## CommandCertificateBounds
+
+'CommandCertificateBounds.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommandCertificateBounds.good_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommandCertificateBounds.observed_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommandCertificateBounds.hit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommandCertificateBounds.epoch_hit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: success
+
+
+## PortCertificateBounds
+
+'PortCertificateBounds.advance_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortCertificateBounds.walk_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortCertificateBounds.first_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: success
+
+
+## PhysicalCertificateBounds
+
+'PhysicalCertificateBounds.spend_once' depends on axioms: [propext, Quot.sound]
+'PhysicalCertificateBounds.physical_to_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalCertificateBounds.prefix_register_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalCertificateBounds.physical_prefix_register_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalCertificateBounds.physical_to_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalCertificateBounds.physical_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: success
+
+
+## ReleaseCertificates
+
+'ReleaseCertificates.Certificate.check_sound' depends on axioms: [propext, Quot.sound]
+'ReleaseCertificates.generated_iff_checked' depends on axioms: [propext, Quot.sound]
+'ReleaseCertificates.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: success
+
+
+## FieldBounds
+
+'FieldBounds.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldBounds.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldBounds.first_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldBounds.actual_command_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: success
+
+
+## CertificateSerialization
+
+'ReleaseCertificates.parse_fields' depends on axioms: [propext, Quot.sound]
+'ReleaseCertificates.parse_sound' depends on axioms: [propext]
+'ReleaseCertificates.decode_fields' depends on axioms: [propext, Quot.sound]
+'ReleaseCertificates.decodeFields_sound' depends on axioms: [propext]
+'ReleaseCertificates.decodeFields_none_iff' depends on axioms: [propext, Quot.sound]
+'ReleaseCertificates.checkFields_iff' depends on axioms: [propext, Quot.sound]
+'ReleaseCertificates.checkFields_sound' depends on axioms: [propext, Quot.sound]
+'ReleaseCertificates.generated_iff_fields' depends on axioms: [propext, Quot.sound]
+
+leanchecker: success
+
+
+## RadixEncoding
+
+'RadixEncoding.decode_encode' depends on axioms: [propext, Quot.sound]
+'RadixEncoding.encode_bound' depends on axioms: [propext, Quot.sound]
+'RadixEncoding.pair_bound' depends on axioms: [propext, Quot.sound]
+
+leanchecker: success
+
+
+## NaturalCertificateBounds
+
+'NaturalCertificateBounds.checkPacked_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NaturalCertificateBounds.checkPacked_sound' depends on axioms: [propext, Quot.sound]
+'NaturalCertificateBounds.packed_bound' depends on axioms: [propext, Quot.sound]
+'NaturalCertificateBounds.physical_natural_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: success
+

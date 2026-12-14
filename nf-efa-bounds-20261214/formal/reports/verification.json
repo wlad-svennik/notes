@@ -1,0 +1,606 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "scope": "Formal components of the numerical transfer; see README for the exact endpoints",
+  "formal_sources": {
+    "lean/Bounds.lean": "37b19c42b740187f3e76f1ee86bbd384dc9fa66481c20964344f7b65d9c6ff97",
+    "lean/CertificateSerialization.lean": "2219eeff113e8722cb45e37eaec0eea7a4a5f37f41dc6394174b8fd3104dce13",
+    "lean/Certificates.lean": "d2a1ea6ab103672911a604908db45c930853e99f45f818f1ec2fba6a3ae9f6cc",
+    "lean/CommandCertificateBounds.lean": "f4d42500083b3bc52c869a859c7c6df05235c524e3e4e55b51fc2198630a219e",
+    "lean/Examples.lean": "d6d7ce5b54f21568d926a8d9b178c2776d93bb888560fc87f0028f4775259317",
+    "lean/ExtensionAlgebra.lean": "5ef3e347a88c75dcb7d1c80399cd836f763855ca8cd942ef0eeffa8d117352fd",
+    "lean/FieldBounds.lean": "c14531c03e43f816f9e7a885fe431b66f15448226c30a5e67c6bbc5f536fb675",
+    "lean/FiniteSplitCertificate.lean": "430a58517574431d1ef78f934d1449b2740dc5f9dbcc96feaa53e842fca9274d",
+    "lean/FiniteTapeBounds.lean": "b72bde08769ee9b45c9d9e6c6eef6bf299d064bd095ec1f021ac09850a9f41ed",
+    "lean/InstructionBounds.lean": "8561d4c5a3b3ea51f40fef92710fe74ae085026ab4b9925d09316f6363e59f06",
+    "lean/NF130CommandCertificate.lean": "d1e51273f16b9f3dce32f6802307e6afe43f026335ae3d6c2bc5ac13e1106da7",
+    "lean/NF132Original.lean": "e345dbf3a3eba99847d99a112276a65be42332ff8195f79eb3f422d5057f94bc",
+    "lean/NaturalCertificateBounds.lean": "877141826ae6a23edc8269e93a4531e4d04b4864a18450b0d257d54d5e570326",
+    "lean/NumericalProofTransform.lean": "16e5077a695a24b64c440a85982e237e8b72a3d477542f1101c968a7122f7253",
+    "lean/PhysicalCertificateBounds.lean": "9fab63c76c5d7966e01f3f0b7aa352d0459156a224489cb2087908c7c8ab6ee0",
+    "lean/PortCertificateBounds.lean": "16033e6beaf7d5e328e4282d9acb7c83085b41660f6f7cef50837409987f0a75",
+    "lean/RadixEncoding.lean": "e06b447d850990e4b15fb0f857a3f15166dbfce3a8d42bd3b05b1de4bca6f136",
+    "lean/Recoding.lean": "736589df911d8ab885e23721e3c76cdddbd6b62eb8e53a964b39c1be31e2d0a1",
+    "lean/ReleaseCertificates.lean": "396ecbad39c5f914e905bb1a9999587e67e8e64f368842952c174aea7f77f53e",
+    "lean/SourceBinding.lean": "62bf27fd4eb7e81d5f08e7a879147b9a548c04c64dd5a9cc67762c91d631c408",
+    "upstream/NF132_Gate42.lean": "6f6c2a7a49f414b6c8d0f084205c6f576c750dd5a6e774dcc5fc7e576618eb3e",
+    "upstream/NF132_verify.py": "1d4c0de5c08ec696e1fcb8ae20af4617e0499ff4096eb6a13c4340b5ad5566e0"
+  },
+  "releases": {
+    "nf130": {
+      "archive_sha256": "3c6cbbe5f55b3f7faf7d7e50191357b029080ef1416c962bfa258e5ffe277138",
+      "machine_sha256": "e940213094bc0a60429cc3e965d118ac7a3dfc78afa2c1d3894c4de59af09584",
+      "seconds": 98.38,
+      "modules": [
+        {
+          "module": "Numerical",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Published.file_matches' does not depend on any axioms",
+            "'PureMachine.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PureMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "FiniteSplitCertificate",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Rising.finite_tester_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Rising.encodedRelation_eq_close' depends on axioms: [propext, Quot.sound]",
+            "'Rising.finite_encoded_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Rising.TesterCertificate.preserves_equations' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "ExtensionAlgebra",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Rising.tester_congr' does not depend on any axioms",
+            "'Rising.H_congr' does not depend on any axioms",
+            "'Rising.counting_cancel_and_gap' does not depend on any axioms",
+            "'Rising.diagonal_readback' does not depend on any axioms",
+            "'Rising.DiagonalEquation.weaken' does not depend on any axioms"
+          ]
+        },
+        {
+          "module": "FiniteTapeBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NumericalBounds.blank_rays' depends on axioms: [propext, Quot.sound]",
+            "'NumericalBounds.survival_prefix' depends on axioms: [propext, Quot.sound]",
+            "'NumericalBounds.upper_bound_survival' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "NumericalProofTransform",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NumericalProofTransform.ProofOperations.refuteConsistency_ok' does not depend on any axioms",
+            "'NumericalProofTransform.refuteUpper_ok' depends on axioms: [propext]",
+            "'NumericalProofTransform.no_numerical_proof' depends on axioms: [propext]"
+          ]
+        },
+        {
+          "module": "InstructionBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Wall.active_live' depends on axioms: [propext, Quot.sound]",
+            "'Wall.live_boundary' depends on axioms: [propext, Quot.sound]",
+            "'Wall.hit_within' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Wall.register_bound' depends on axioms: [propext, Quot.sound]",
+            "'Wall.release_bounded_register_halt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "CommandCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'CommandCertificateBounds.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.good_run' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.observed_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.hit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.epoch_hit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "PortCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'PortCertificateBounds.advance_good' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PortCertificateBounds.walk_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PortCertificateBounds.first_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "PhysicalCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'PhysicalCertificateBounds.spend_once' depends on axioms: [propext, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_to_graph' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.prefix_register_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_prefix_register_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_to_port' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "ReleaseCertificates",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'ReleaseCertificates.Certificate.check_sound' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.generated_iff_checked' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "FieldBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'FieldBounds.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.first_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.actual_command_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "CertificateSerialization",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'ReleaseCertificates.parse_fields' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.parse_sound' depends on axioms: [propext]",
+            "'ReleaseCertificates.decode_fields' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.decodeFields_sound' depends on axioms: [propext]",
+            "'ReleaseCertificates.decodeFields_none_iff' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.checkFields_iff' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.checkFields_sound' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.generated_iff_fields' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "RadixEncoding",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'RadixEncoding.decode_encode' depends on axioms: [propext, Quot.sound]",
+            "'RadixEncoding.encode_bound' depends on axioms: [propext, Quot.sound]",
+            "'RadixEncoding.pair_bound' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "NaturalCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NaturalCertificateBounds.checkPacked_pack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NaturalCertificateBounds.checkPacked_sound' depends on axioms: [propext, Quot.sound]",
+            "'NaturalCertificateBounds.packed_bound' depends on axioms: [propext, Quot.sound]",
+            "'NaturalCertificateBounds.physical_natural_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "Recoding",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NF130Transfer.generated_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "Certificates",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NF130Transfer.Certificate.old_sound' depends on axioms: [propext, Quot.sound]",
+            "'NF130Transfer.Certificate.new_sound' depends on axioms: [propext, Quot.sound]",
+            "'NF130Transfer.Certificate.old_complete' depends on axioms: [propext, Quot.sound]",
+            "'NF130Transfer.Certificate.new_complete' depends on axioms: [propext, Quot.sound]",
+            "'NF130Transfer.Certificate.translate_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130Transfer.Certificate.translate_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130Transfer.Certificate.target_certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "Bounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NF130Transfer.Certificate.translated_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130Transfer.Certificate.translated_writtenSymbols' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130Transfer.recodeCalls_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130Transfer.formulaCalls_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130Transfer.recode_major' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130Transfer.formula_major' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "Examples",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": []
+        },
+        {
+          "module": "NF132Original",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NF132Original.literal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF132Original.dropped' depends on axioms: [propext, Quot.sound]",
+            "'NF132Original.complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF132Original.sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF132Original.structural' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "SourceBinding",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NF130Transfer.original_generated_iff' does not depend on any axioms",
+            "'NF130Transfer.nf132_nf130_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130Transfer.nf130_certificate_to_nf132' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "NF130CommandCertificate",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NF130CommandCertificate.erase_checked' depends on axioms: [propext, Quot.sound]",
+            "'NF130CommandCertificate.epoch_hit_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130CommandCertificate.epoch_hit_old_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130CommandCertificate.first_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130CommandCertificate.first_old_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130CommandCertificate.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NF130CommandCertificate.physical_old_checked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        }
+      ],
+      "full_original_endpoint": false
+    },
+    "axcount141": {
+      "archive_sha256": "013eba20d447b727e4569735e6bfedd3a597ad16235234043165c5e05e1139e8",
+      "machine_sha256": "b9caf3fb57acb1cf2e65cefa69305e78e54a4318ec9e9516a2e62016b3c17aa2",
+      "seconds": 95.27,
+      "modules": [
+        {
+          "module": "Numerical",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Published.file_matches' does not depend on any axioms",
+            "'CountingMachine.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CountingMachine.nohalt_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "FiniteSplitCertificate",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Rising.finite_tester_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Rising.encodedRelation_eq_close' depends on axioms: [propext, Quot.sound]",
+            "'Rising.finite_encoded_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Rising.TesterCertificate.preserves_equations' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "ExtensionAlgebra",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Rising.tester_congr' does not depend on any axioms",
+            "'Rising.H_congr' does not depend on any axioms",
+            "'Rising.counting_cancel_and_gap' does not depend on any axioms",
+            "'Rising.diagonal_readback' does not depend on any axioms",
+            "'Rising.DiagonalEquation.weaken' does not depend on any axioms"
+          ]
+        },
+        {
+          "module": "FiniteTapeBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NumericalBounds.blank_rays' depends on axioms: [propext, Quot.sound]",
+            "'NumericalBounds.survival_prefix' depends on axioms: [propext, Quot.sound]",
+            "'NumericalBounds.upper_bound_survival' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "NumericalProofTransform",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NumericalProofTransform.ProofOperations.refuteConsistency_ok' does not depend on any axioms",
+            "'NumericalProofTransform.refuteUpper_ok' depends on axioms: [propext]",
+            "'NumericalProofTransform.no_numerical_proof' depends on axioms: [propext]"
+          ]
+        },
+        {
+          "module": "InstructionBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Wall.active_live' depends on axioms: [propext, Quot.sound]",
+            "'Wall.live_boundary' depends on axioms: [propext, Quot.sound]",
+            "'Wall.hit_within' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Wall.register_bound' depends on axioms: [propext, Quot.sound]",
+            "'Wall.release_bounded_register_halt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "CommandCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'CommandCertificateBounds.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.good_run' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.observed_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.hit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.epoch_hit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "PortCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'PortCertificateBounds.advance_good' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PortCertificateBounds.walk_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PortCertificateBounds.first_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "PhysicalCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'PhysicalCertificateBounds.spend_once' depends on axioms: [propext, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_to_graph' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.prefix_register_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_prefix_register_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_to_port' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "ReleaseCertificates",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'ReleaseCertificates.Certificate.check_sound' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.generated_iff_checked' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "FieldBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'FieldBounds.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.first_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.actual_command_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "CertificateSerialization",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'ReleaseCertificates.parse_fields' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.parse_sound' depends on axioms: [propext]",
+            "'ReleaseCertificates.decode_fields' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.decodeFields_sound' depends on axioms: [propext]",
+            "'ReleaseCertificates.decodeFields_none_iff' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.checkFields_iff' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.checkFields_sound' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.generated_iff_fields' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "RadixEncoding",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'RadixEncoding.decode_encode' depends on axioms: [propext, Quot.sound]",
+            "'RadixEncoding.encode_bound' depends on axioms: [propext, Quot.sound]",
+            "'RadixEncoding.pair_bound' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "NaturalCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NaturalCertificateBounds.checkPacked_pack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NaturalCertificateBounds.checkPacked_sound' depends on axioms: [propext, Quot.sound]",
+            "'NaturalCertificateBounds.packed_bound' depends on axioms: [propext, Quot.sound]",
+            "'NaturalCertificateBounds.physical_natural_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        }
+      ],
+      "full_original_endpoint": false
+    },
+    "cs149": {
+      "archive_sha256": "af76efb9379f3f2d438ef0fac22a69b40b21d29c7063829637217b17ee445e0a",
+      "machine_sha256": "7afa089bd07341cd3d8506fe00093bca898ceb6babf85b9065188a81e079a3d9",
+      "seconds": 100.94,
+      "modules": [
+        {
+          "module": "Numerical",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Published.file_matches' does not depend on any axioms",
+            "'literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "FiniteSplitCertificate",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Rising.finite_tester_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Rising.encodedRelation_eq_close' depends on axioms: [propext, Quot.sound]",
+            "'Rising.finite_encoded_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Rising.TesterCertificate.preserves_equations' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "ExtensionAlgebra",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Rising.tester_congr' does not depend on any axioms",
+            "'Rising.H_congr' does not depend on any axioms",
+            "'Rising.counting_cancel_and_gap' does not depend on any axioms",
+            "'Rising.diagonal_readback' does not depend on any axioms",
+            "'Rising.DiagonalEquation.weaken' does not depend on any axioms"
+          ]
+        },
+        {
+          "module": "FiniteTapeBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NumericalBounds.blank_rays' depends on axioms: [propext, Quot.sound]",
+            "'NumericalBounds.survival_prefix' depends on axioms: [propext, Quot.sound]",
+            "'NumericalBounds.upper_bound_survival' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "NumericalProofTransform",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NumericalProofTransform.ProofOperations.refuteConsistency_ok' does not depend on any axioms",
+            "'NumericalProofTransform.refuteUpper_ok' depends on axioms: [propext]",
+            "'NumericalProofTransform.no_numerical_proof' depends on axioms: [propext]"
+          ]
+        },
+        {
+          "module": "InstructionBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'Wall.active_live' depends on axioms: [propext, Quot.sound]",
+            "'Wall.live_boundary' depends on axioms: [propext, Quot.sound]",
+            "'Wall.hit_within' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Wall.register_bound' depends on axioms: [propext, Quot.sound]",
+            "'Wall.release_bounded_register_halt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "CommandCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'CommandCertificateBounds.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.good_run' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.observed_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.hit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'CommandCertificateBounds.epoch_hit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "PortCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'PortCertificateBounds.advance_good' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PortCertificateBounds.walk_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PortCertificateBounds.first_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "PhysicalCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'PhysicalCertificateBounds.spend_once' depends on axioms: [propext, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_to_graph' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.prefix_register_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_prefix_register_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_to_port' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PhysicalCertificateBounds.physical_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "ReleaseCertificates",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'ReleaseCertificates.Certificate.check_sound' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.generated_iff_checked' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "FieldBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'FieldBounds.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.physical_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.first_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'FieldBounds.actual_command_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        },
+        {
+          "module": "CertificateSerialization",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'ReleaseCertificates.parse_fields' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.parse_sound' depends on axioms: [propext]",
+            "'ReleaseCertificates.decode_fields' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.decodeFields_sound' depends on axioms: [propext]",
+            "'ReleaseCertificates.decodeFields_none_iff' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.checkFields_iff' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.checkFields_sound' depends on axioms: [propext, Quot.sound]",
+            "'ReleaseCertificates.generated_iff_fields' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "RadixEncoding",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'RadixEncoding.decode_encode' depends on axioms: [propext, Quot.sound]",
+            "'RadixEncoding.encode_bound' depends on axioms: [propext, Quot.sound]",
+            "'RadixEncoding.pair_bound' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        {
+          "module": "NaturalCertificateBounds",
+          "compiled": true,
+          "leanchecker": true,
+          "axiom_audit": [
+            "'NaturalCertificateBounds.checkPacked_pack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'NaturalCertificateBounds.checkPacked_sound' depends on axioms: [propext, Quot.sound]",
+            "'NaturalCertificateBounds.packed_bound' depends on axioms: [propext, Quot.sound]",
+            "'NaturalCertificateBounds.physical_natural_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ]
+        }
+      ],
+      "full_original_endpoint": false
+    }
+  },
+  "verification_date": "2026-12-14",
+  "receipt_note": "For each release, every compiled formal target was compared byte-for-byte with the published source after the clean build. The source map contains the published Lean modules and their exact pinned upstream inputs.",
+  "driver_sha256": "44e2ccb2e74d80afcf6d14ad0f3e47e9bbdc74b8c7c33f5c39b92f84df62e4bb",
+  "published_source_identity_verified": true
+}

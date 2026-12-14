@@ -2,6 +2,8 @@
 
 **R. Gutin — research draft, 14 December 2026**
 
+**Formal verification supplement.** [Lean sources, exact theorem statements and replay instructions](formal/README.md) now accompany this argument. They check literal-history certificate extraction for all three releases, quantitative instruction and certificate bounds, the NF132/NF130 syntactic transfer, and the finite tester and extension algebraic lemmas. The supplement records the boundary between these kernel-checked components and the ordinary arithmetized proof-printer inputs used below.
+
 ## Result and status
 
 Write `Ref(T)` for syntactic refutability in the ordinary presentation of T, `Con(T)` for its negation, and `H_k` for existence of a finite blank-tape halting history of the specific published k-state machine. Write `U(k,b)` for the ordinary numerical assertion that every halting k-state machine halts by step b. Use the proof, numeral, arithmetic interpretation and BB conventions of the December 11 and 12 numerical papers cited below.
@@ -18,7 +20,7 @@ For each of these three target theories the argument below gives
 
     EFA + Con(T) ⊢ ∀b ¬Prov_T(⌜U(k, numeral(b))⌝).
 
-In particular it excludes proofs of an exact numeral value of BB(k). The pure result is a direct recoding transfer of the existing 132-state argument; the two extension results use new finite-universal-theory reductions of the archived model constructions. The extension arguments are written proofs with explicitly identified imports, not a new end-to-end EFA formalization. The uniform arithmetization and new finite theory interpretations should receive independent review before being cited as certified numerical records. The existing published literal-machine Lean calibrations are not being treated as EFA theorems.
+In particular it excludes proofs of an exact numeral value of BB(k). The pure result is a direct recoding transfer of the existing 132-state argument; the two extension results use new finite-universal-theory reductions of the archived model constructions. The proof combines written arithmetic transformations with the kernel-checked machine, recoding, certificate-bound and algebraic components in the formal supplement. The ordinary proof banks and uniform arithmetic compiler remain written inputs; the supplement states the exact formal endpoints and their dependencies.
 
 The same proof extends the old Mac/BZ/BZC transfer to 130, subject to exactly its previous finite-height-model hypotheses. Conditional bounds via stronger theories are discussed separately in §7. No new proof of the unconditional own-consistency bound for the entire finite Mahlo scheme is claimed here.
 
@@ -37,7 +39,7 @@ The formalized second-incompleteness argument now transforms a proof of `Con(T)`
 
 ## 2. Numerical simulations: a bounded certificate lemma
 
-Use the actual tables and postfix words in the three release archives, not a substitute proof enumerator. For each release let `G(z)` be `Gate42.Generated z`: seed 0, guarded instances of the emitted rows, and detachment from E(u,v),u to v. Define `Der(d,z)` to check a finite ordinary derivation DAG of z (each row records its three numerical parameters and row index, each detachment records two earlier entries). The target is 2.
+Use the actual tables and postfix words in the three release archives, not a substitute proof enumerator. For each release let `G(z)` be `Gate42.Generated z`: seed 0, guarded instances of the emitted rows, and detachment from E(u,v),u to v. Define `Der(d,z)` by `NaturalCertificateBounds.checkPacked d = some z`. This total executable checker decodes a radix and a numerical field list from d, parses one finite derivation tree, and checks its rules. A seed is tagged 0; a row is tagged 1 and records its three numerical parameters and explicit conclusion; a detachment is tagged 2, records its antecedent and consequent, and contains its two premise trees. The checker verifies the positivity guards and membership of each conclusion in the actual emitted row list. It rejects incomplete or trailing data. The target is 2. A DAG is an optional intermediate representation in the resource argument, rather than the definition of the checked certificate.
 
 ### 2.1 Literal binding and PA simulation
 
@@ -57,19 +59,56 @@ where P is the ordinary pairing function used in the source. `FixedFields.quarti
 
 ### 2.2 Quantitative forward direction
 
-We also need a bounded version of the forward simulation. Let t be the duration of a supplied first-halting history. There is a fixed constant C, independent of t, such that PA proves
+Use the explicit bound proved in the [formal supplement](formal/README.md).
+Let `B0 = FieldBounds.initialBound`, the fixed sum of the published entry
+registers plus one, and define
 
-    Hist_M(h,t) → ∃d ≤ B(t) Der(d,2),                 (2)
-    B(t) = 2^(2^((C(t+1))^C)).
+    A(t) = 2*(B0+t+1)+2,
+    B(t) = (A(t) + A(t)^(5*(2^(t+2)-1)+1) + 1)^2.
 
-Increasing C or the fixed tower height is harmless. Here is the resource argument, which is important: it is NOT a bound on proof-search time in terms of proof length.
+For each of the three literal machines,
+`NaturalCertificateBounds.physical_natural_certificate` proves that a
+blank-tape halt at time t yields a natural number d≤B(t) with
+`checkPacked d = some 2`. Its arithmetic presentation is
 
-1. The fixed blank startup reaches the controller cut without halting. Its finite checks and the unary-file installation proof include the first borrow of one from the stack and the seven-to-eight-register change. The exceptional payload, after incrementing its packed entries by one, contains no exposed 2. The final buried 2 is exposed only when the stack empties, so the reset occurs before a detector observation. The respective exceptional-pop counts are 60, 80 and 70. The regular phase starts at epoch 2 with empty usable payload, top/cache zero and protected bottom 3 (`Ready133`). All startup computations and exceptional initial data may be absorbed in C.
-2. Every completed register instruction has positive physical duration; no intermediate segment contains an unaccounted halt. The finite controller checks distinguish the actual return branches, including the zero-test dummies. Thus a t-step halting history is covered by at most t+O(1) completed register instructions and the final detector. The occupied unary frame fits in the interval visited by the supplied history, up to the fixed startup allowance. In particular each register value at a recorded boundary is at most C(t+1). The numerical pairing codes stored in a unary register obey this bound too. It is not necessary to simulate a fictitious completed command after the first halt. Induction at the actual boundaries, using the file and positive-progress lemmas, suffices.
-3. Each full batch emits a fixed number of formulas. Charge each emitted formula to at least one of its register instructions; even the discarded last formula was produced by that batch. All row parameters and values on the observed prefix fit the unary bound (or a fixed polynomial in it for the local fixed-length postfix expressions). At normal boundaries carry a proof reference or a proof reference with a count of `E(0,–)` headers for each usable entry. This is the numerical `Safe` invariant in `Actions133` and `Compile133.good_step`. In MAN the entries move, in AX the new rows are justified directly and the old cache receives a header, in MODE a miss produces the seed. A matching header is removed only against zero. A genuine implication has even antecedent (the row formulas and their detached consequents are Horn); the matching safe antecedent therefore has a genuine derivation. Its detachment creates one new proof reference. A protected bottom is never a premise. This also covers zero, which has its seed derivation. At the detector the observed even 2 is genuinely derivable. The auxiliary header count can be charged to the preceding batches, and the number of genuine new proof lines to the number of emitted formulas and completed comparisons.
-4. The annotations can be represented as a bounded list with at most a fixed polynomial in t+1 records, using explicit binary (or unary) numerical fields and earlier-line references. Use a fixed polynomial bound in C(t+1) for its written length and a fixed-height exponential bound for its numerical code. If trees rather than DAGs are used, unfold earlier references at one additional exponential cost. The displayed B is more than sufficient for the DAG encoding and can be enlarged by a fixed exponential for a different syntax convention.
+    Hist_M(h,t) → ∃d ≤ B(t) Der(d,2).                 (2)
 
-These arguments use ordinary PA induction along the supplied trace and along the proof-reference list. In particular they provide a quantitative refinement of the *forward* numerical simulation; the proof of (1) alone would not establish (2).
+The total checker decodes the radix carried in d, parses the finite
+derivation, checks each exact row and its guards, and checks both premises
+of every detachment. Its soundness theorem yields the actual release's
+`Gate42.Generated 2`. Parser and numerical encoding roundtrip theorems
+are included. B is a closed elementary expression.
+
+The proof has four quantitative stages, all covered by Lean theorems:
+
+1. **Physical time to command count.** Every completed register instruction
+   takes positive physical time. The literal startup, active controller and
+   exact packed-command port give at most t+1 commands before the flag. The
+   additional command accounts for the initial borrowing instruction. The
+   protected bottom, reset transitions and exceptional initial payload are
+   covered by the invariant.
+2. **Numerical fields.** Each register in a surviving instruction prefix is
+   at most B0+t+1. The certificate construction is tied to actual completed
+   command states, giving the uniform bound `2*(B0+t+1)+1` on every
+   serialized field, including rule parameters and detachment conclusions.
+3. **Proof-tree size.** A comparison joins at most two existing proof trees.
+   The quantitative `Safe` invariant gives at most `2^(t+2)-1` nodes in the
+   extracted derivation. The executable certificate representation uses
+   at most five natural-number fields per node, so its field list has length
+   at most `5*(2^(t+2)-1)`.
+4. **One natural code.** All fields are strictly smaller than A(t). The
+   terminated radix encoding of a list of length L is below `A(t)^(L+1)`.
+   Pairing this code with A(t) gives the displayed B(t), using the checked
+   pairing estimate `pair(x,y) ≤ (x+y+1)^2`. The decoder recovers the exact
+   field list and the checker needs no external radix parameter.
+
+The same formal sources are compiled separately against each machine's
+original source closure. The bound concerns the certificate extracted from
+a supplied halting trace; it imposes no elementary bound on the time needed
+to find a refutation. Translating these numerical/list proofs into the
+ordinary arithmetic presentation is the arithmetization step described in
+§2.1. This quantitative forward result is the input needed below; the
+unbounded reverse simulation (1) alone would not provide it.
 
 ### 2.3 Move the outer resource bound to EFA without translating the PA inductions
 
@@ -114,6 +153,8 @@ These identities send every guarded old row to the new corresponding row and vic
     G_132(2) ↔ G_130(2).                             (3)
 
 For the EFA-facing use of D, the transformation is elementary: compute the values for all subcodes up to the largest raw input m, in increasing order, storing each value. If the previous maximum is v, a fixed polynomial in v+2 bounds the next value; the pair projections do not increase their input. After at most m+1 stages the values are bounded by `(m+2)^(d^(m+1))` for a fixed sufficiently large d (enlarge the base for tiny m). Formula translation by the same decreasing-subcode method incurs a fixed number of further exponentials. All guards, row identities and translated proof records can be checked by bounded induction. No general proof search or cut elimination is involved.
+
+The syntactic statements now have direct Lean proofs in the supplement. `NF130Transfer.nf132_nf130_target_iff` binds the equivalence to the exact pinned NF132 source. The finite certificate translation preserves executable checking and exact proof-node count. `Bounds.lean` proves the concrete majorant `recode(back,n), formula(back,n) ≤ 2^(32^(n+1))`, bounds recursive visits by `2^(n+1)-1`, and bounds translated written size by `5*(2^(32^(m+1))+1)*N` for a certificate with N nodes and fields at most m.
 
 ### 3.2 Outer and inner proofs
 
@@ -252,7 +293,7 @@ Apply §2.3 and §1 to obtain the proposed **149-state** numerical bound for pur
 
 ## 8. Replay evidence and limitations
 
-The standalone Python checkers from the three original ZIP archives were re-run in this session on the actual machine and word files. All completed successfully. The checks verify the finite controller closure, startup, table validity, sampled data cases and algebra, and the binding to the generated Lean data files. They are not a replay of the full Lean kernel proof, nor a mechanical verification of the new EFA/PA proof transformation.
+The standalone Python checkers from the three original ZIP archives were re-run on the actual machine and word files. All completed successfully. Their checks verify the finite controller closure, startup, table validity, sampled data cases and algebra, and the binding to the generated Lean data files. The formal supplement additionally rebuilds the original numerical Lean proofs and the new quantitative endpoints, then runs the standard independent `leanchecker` on every target. All three clean builds passed with Lean 4.35.0. The [verification receipt](formal/reports/verification.json) records source hashes, archive and literal-table hashes, the checked modules and their axiom audits.
 
 | Machine | SHA-256 of literal table | startup steps | register instructions | controller phases | exits/gates |
 |---|---|---:|---:|---:|---:|
@@ -262,7 +303,9 @@ The standalone Python checkers from the three original ZIP archives were re-run 
 
 Each controller has a longest finite window phase of 333 steps and one halt route. The replay JSON files record the detailed outputs.
 
-The mathematical imports are substantial: the original NF132 proof, the archived applicative chart constructions, the direct NFU-to-pure interpretations, and the fixed finite-basis comprehension compiler. This draft does not independently reprove them. Its new contributions are the sort-correct recoding transfer, the bounded-certificate method, and the finite universal theory constructions that replace an infinite quotient argument in the inner proofs of Counting and CS. The highest-priority review items are the fully written uniform finite-basis proof compiler for the composed extension interpretations, the quantitative refinement (2) of the physical simulation for all three tables, and the first-order expression of the two finite chart banks. No new Lean proof file of the EFA numerical theorem or concrete fixed PA proof code is supplied. The results should be described as paper-level transfers pending that audit, not as kernel-certified new EFA records.
+The new Lean proofs establish the literal-history-to-bounded-natural-certificate implication (2) for all three tables, including instruction counts, proof-tree sizes, numerical fields, serialization and code bounds. They also establish the sort-correct NF132/NF130 transfer against the pinned predecessor source, the finite tester list and preservation lemmas, and the Counting/CS algebraic equations. The numerical-independence argument is factored as a checked composition of explicitly specified proof-code operations.
+
+The mathematical imports remain the original NF132 ordinary proof printer, the archived applicative chart constructions, the direct NFU-to-pure interpretations and the fixed finite-basis comprehension compiler. The remaining arithmetic work is the ordinary first-order proof banks and uniform finite-basis/compiler instantiation for the composed extension interpretations. The distinction between these written inputs and the completed kernel theorems is stated once in the supplement's [exact scope](formal/README.md#relation-to-the-numerical-independence-paper).
 
 ## Sources
 

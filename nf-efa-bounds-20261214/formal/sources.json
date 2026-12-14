@@ -1,0 +1,42 @@
+{
+  "release_commit": "7c2ddb9cf9152f7be953b78abf2abaf03275d751",
+  "lean_version": "4.35.0",
+  "archives": {
+    "nf130": {
+      "path": "nf-bb130/Pure_NF_130.zip",
+      "sha256": "3c6cbbe5f55b3f7faf7d7e50191357b029080ef1416c962bfa258e5ffe277138"
+    },
+    "axcount141": {
+      "path": "nf-axcount-bb141/NF_AxCount_141.zip",
+      "sha256": "013eba20d447b727e4569735e6bfedd3a597ad16235234043165c5e05e1139e8"
+    },
+    "cs149": {
+      "path": "nf-cs-bb149/NFCS149.zip",
+      "sha256": "af76efb9379f3f2d438ef0fac22a69b40b21d29c7063829637217b17ee445e0a"
+    }
+  },
+  "formal_sources": {
+    "lean/Bounds.lean": "37b19c42b740187f3e76f1ee86bbd384dc9fa66481c20964344f7b65d9c6ff97",
+    "lean/CertificateSerialization.lean": "2219eeff113e8722cb45e37eaec0eea7a4a5f37f41dc6394174b8fd3104dce13",
+    "lean/Certificates.lean": "d2a1ea6ab103672911a604908db45c930853e99f45f818f1ec2fba6a3ae9f6cc",
+    "lean/CommandCertificateBounds.lean": "f4d42500083b3bc52c869a859c7c6df05235c524e3e4e55b51fc2198630a219e",
+    "lean/Examples.lean": "d6d7ce5b54f21568d926a8d9b178c2776d93bb888560fc87f0028f4775259317",
+    "lean/ExtensionAlgebra.lean": "5ef3e347a88c75dcb7d1c80399cd836f763855ca8cd942ef0eeffa8d117352fd",
+    "lean/FieldBounds.lean": "c14531c03e43f816f9e7a885fe431b66f15448226c30a5e67c6bbc5f536fb675",
+    "lean/FiniteSplitCertificate.lean": "430a58517574431d1ef78f934d1449b2740dc5f9dbcc96feaa53e842fca9274d",
+    "lean/FiniteTapeBounds.lean": "b72bde08769ee9b45c9d9e6c6eef6bf299d064bd095ec1f021ac09850a9f41ed",
+    "lean/InstructionBounds.lean": "8561d4c5a3b3ea51f40fef92710fe74ae085026ab4b9925d09316f6363e59f06",
+    "lean/NF130CommandCertificate.lean": "d1e51273f16b9f3dce32f6802307e6afe43f026335ae3d6c2bc5ac13e1106da7",
+    "lean/NF132Original.lean": "e345dbf3a3eba99847d99a112276a65be42332ff8195f79eb3f422d5057f94bc",
+    "lean/NaturalCertificateBounds.lean": "877141826ae6a23edc8269e93a4531e4d04b4864a18450b0d257d54d5e570326",
+    "lean/NumericalProofTransform.lean": "16e5077a695a24b64c440a85982e237e8b72a3d477542f1101c968a7122f7253",
+    "lean/PhysicalCertificateBounds.lean": "9fab63c76c5d7966e01f3f0b7aa352d0459156a224489cb2087908c7c8ab6ee0",
+    "lean/PortCertificateBounds.lean": "16033e6beaf7d5e328e4282d9acb7c83085b41660f6f7cef50837409987f0a75",
+    "lean/RadixEncoding.lean": "e06b447d850990e4b15fb0f857a3f15166dbfce3a8d42bd3b05b1de4bca6f136",
+    "lean/Recoding.lean": "736589df911d8ab885e23721e3c76cdddbd6b62eb8e53a964b39c1be31e2d0a1",
+    "lean/ReleaseCertificates.lean": "396ecbad39c5f914e905bb1a9999587e67e8e64f368842952c174aea7f77f53e",
+    "lean/SourceBinding.lean": "62bf27fd4eb7e81d5f08e7a879147b9a548c04c64dd5a9cc67762c91d631c408",
+    "upstream/NF132_Gate42.lean": "6f6c2a7a49f414b6c8d0f084205c6f576c750dd5a6e774dcc5fc7e576618eb3e",
+    "upstream/NF132_verify.py": "1d4c0de5c08ec696e1fcb8ae20af4617e0499ff4096eb6a13c4340b5ad5566e0"
+  }
+}

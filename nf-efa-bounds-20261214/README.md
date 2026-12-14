@@ -1,21 +1,38 @@
 # EFA numerical independence bounds for the NF family
 
-R. Gutin — 14 December 2026. Research draft, with AI assistance.
+**R. Gutin — 14 December 2026.** With AI assistance.
 
-| Target theory | Prior EFA-based bound | Proposed paper transfer |
+| Target theory | Prior EFA-based bound | Paper transfer |
 |---|---:|---:|
 | Pure NF | 132 | 130 |
 | NF + full AxCount | 169 | 141 |
 | NF + full CS | 180 | 149 |
 
-[Complete paper-level transfer argument](NF_EFA_numerical_bounds.md).
+- [Complete numerical transfer argument](NF_EFA_numerical_bounds.md).
+- [Lean verification: theorem statements, source map and reproduction instructions](formal/README.md).
+- [Machine-readable kernel-check receipt](formal/reports/verification.json).
 
-The draft targets `EFA + Con(T) ⊢ ∀b ¬Prov_T(⌜BB(k) ≤ numeral(b)⌝)`. The new transfer arguments have not been kernel-certified; in particular the extension arguments and uniform proof translations require independent review. The finite replay records below support the machine-side checks, not the new arithmetized independence theorems. No improved own-consistency bound for the entire finite Mahlo scheme is claimed.
+The formal supplement provides 20 Lean source modules. For each published
+machine, a literal blank-tape halt at time `t` yields a single natural-number
+proof certificate below an explicit elementary bound. A total executable
+checker validates the encoded derivation. The supplement also checks the
+source-bound NF132/NF130 recoding, finite tester construction, extension
+algebra and composition of the numerical-independence proof operations.
 
-## Machine releases and finite replay records
+The paper targets `EFA + Con(T) ⊢ ∀b ¬Prov_T(⌜BB(k) ≤ numeral(b)⌝)`.
+Its ordinary theory proof banks and internal arithmetic translations are
+written mathematical inputs, as explained in the formal supplement's
+[exact scope](formal/README.md#relation-to-the-numerical-independence-paper).
+The entire finite Mahlo scheme retains its previous 180-state own-consistency
+bound.
 
-- [Pure NF, 130 states](../nf-bb130) — [replay](Pure_NF_130_EFA_replay.json).
-- [NF + AxCount, 141 states](../nf-axcount-bb141) — [replay](NF_AxCount_141_EFA_replay.json).
-- [NF + CS, 149 states](../nf-cs-bb149) — [replay](NFCS149_EFA_replay.json).
+## Machine releases and replay records
 
-All four original files from the research packet are included individually and unchanged. See the proof draft for mathematical dependencies and prior contributions.
+- [Pure NF, 130 states](../nf-bb130) — [original finite replay](Pure_NF_130_EFA_replay.json).
+- [NF + AxCount, 141 states](../nf-axcount-bb141) — [original finite replay](NF_AxCount_141_EFA_replay.json).
+- [NF + CS, 149 states](../nf-cs-bb149) — [original finite replay](NFCS149_EFA_replay.json).
+
+The three original finite replay records are retained. The paper has been
+updated to identify the new formal results and their exact encoding. Original
+machine and interpretation credits remain in the linked releases; the NF
+paper is by **R. Gutin and E. Glazer**.
