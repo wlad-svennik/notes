@@ -1,0 +1,53 @@
+{
+  "working_states": 130,
+  "graph_reachable": 130,
+  "halt_state": 130,
+  "machine_sha256": "e940213094bc0a60429cc3e965d118ac7a3dfc78afa2c1d3894c4de59af09584",
+  "word_sha256": "75fefe1bc6d0d99014a0887f504300148beb0928078a83d5ce944d951fb3e2f6",
+  "letters": 108,
+  "row_lengths": [
+    39,
+    12,
+    10,
+    15,
+    19,
+    13
+  ],
+  "startup": {
+    "steps": 432108,
+    "state": 127,
+    "head": -10,
+    "address": 598,
+    "ones": 579
+  },
+  "controller": {
+    "phases": 2420,
+    "gates": 2443,
+    "return_25": 1645,
+    "return_26": 774,
+    "longest_phase": 333,
+    "dummy_L": 19,
+    "dummy_C": 2,
+    "dummy_O": 3,
+    "halt_routes": 1,
+    "instructions": 1645
+  },
+  "short_paths": 10,
+  "test_cases": {
+    "ordinary": 768,
+    "install": 600,
+    "invalid_borrow": 1
+  },
+  "algebra": {
+    "header": 931,
+    "raw_minimum": 931,
+    "observed": 60,
+    "last": 6
+  },
+  "lean_data_checked": [
+    "Literal.lean",
+    "Published.lean",
+    "Gate42.lean",
+    "Image.lean"
+  ]
+}
