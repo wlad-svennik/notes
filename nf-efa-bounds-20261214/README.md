@@ -23,8 +23,10 @@ The paper targets `EFA + Con(T) ⊢ ∀b ¬Prov_T(⌜BB(k) ≤ numeral(b)⌝)`.
 Its ordinary theory proof banks and internal arithmetic translations are
 written mathematical inputs, as explained in the formal supplement's
 [exact scope](formal/README.md#relation-to-the-numerical-independence-paper).
-The entire finite Mahlo scheme retains its previous 180-state own-consistency
-bound.
+For ZFC with the entire finite Mahlo scheme M, the paper also gives a
+**conditional 149-state numerical bound under Con(NF+CS)**. Under Con(M)
+alone, the bound remains **180**. The [conditional proof](NF_EFA_numerical_bounds.md#71-finite-mahlo-scheme-conditional-149-under-connfcs)
+includes the elementary resource bound for the existing lower refutation translation.
 
 ## Machine releases and replay records
 

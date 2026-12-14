@@ -144,7 +144,10 @@ requires the ordinary NF-family proof banks and their uniform arithmetic
 translations. The interface in
 `NumericalProofTransform` records those proof-printer obligations explicitly;
 it is a checked composition theorem, not an instantiated EFA proof for the
-three theories. The finite-Mahlo numerical bound remains a separate transfer.
+three theories. The written paper additionally gives a conditional 149-state
+bound for the finite Mahlo scheme under Con(NF+CS), using the elementary lower
+refutation translation explained in §7.1. The bound under the Mahlo scheme's
+own consistency assumption remains 180.
 
 The new formal supplement was developed with AI assistance. Original machine,
 interpretation and contributor source credits are preserved in the archived

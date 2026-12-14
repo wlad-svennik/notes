@@ -22,7 +22,7 @@ For each of these three target theories the argument below gives
 
 In particular it excludes proofs of an exact numeral value of BB(k). The pure result is a direct recoding transfer of the existing 132-state argument; the two extension results use new finite-universal-theory reductions of the archived model constructions. The proof combines written arithmetic transformations with the kernel-checked machine, recoding, certificate-bound and algebraic components in the formal supplement. The ordinary proof banks and uniform arithmetic compiler remain written inputs; the supplement states the exact formal endpoints and their dependencies.
 
-The same proof extends the old Mac/BZ/BZC transfer to 130, subject to exactly its previous finite-height-model hypotheses. Conditional bounds via stronger theories are discussed separately in §7. No new proof of the unconditional own-consistency bound for the entire finite Mahlo scheme is claimed here.
+The same proof extends the old Mac/BZ/BZC transfer to 130, subject to exactly its previous finite-height-model hypotheses. Conditional bounds are discussed separately in §7. In particular, the entire finite Mahlo scheme has a conditional 149-state numerical bound under Con(NF+CS); its bound under its own consistency assumption remains 180.
 
 ## 1. A modular numerical independence lemma
 
@@ -289,7 +289,80 @@ Apply §2.3 and §1 to obtain the proposed **149-state** numerical bound for pur
 
 **ZF/ZFC (conditional 149).** Analogously, the fixed proof of ZF/ZFC consistency from the CS theory, with the usual coded-proof comparisons, and the new numerical PA implication give a conditional 149 bound under Con(NF+CS). This is not a direct 149-state own-consistency proof for ZF/ZFC.
 
-**ZFC with the finite Mahlo scheme (not yet transferred).** The 149-state endpoint proves external equiconsistency with the entire scheme. The old 180-state numerical paper uses a particular finite-height, variable-order Mahlo proof printer. For a 149-state bound under just Con(ZFCM), one must establish a uniform elementary printer from the *new* CS chart derivation to a finite-order-Mahlo refutation, and a fixed internal comparison of its proof predicate. It is not sufficient to apply external equiconsistency to each standard proof. The two own-theory obligations for NF+CS in §6 do not automatically provide these additional comparisons. Retain 180 for this row until they are supplied. Likewise do not silently replace conditional cross-theory entries whose required old internal comparison has not been checked.
+### 7.1 Finite Mahlo scheme: conditional 149 under Con(NF+CS)
+
+Let S be pure NF with full CS, and let M be ZFC with a separate axiom asserting
+an n-Mahlo cardinal for each finite n, with order zero meaning inaccessible.
+The additional conditional conclusion is
+
+    EFA + Con(S) ⊢ ∀b ¬Prov_M(⌜U(149, numeral(b))⌝).
+
+Thus the numerical bound for the entire finite Mahlo scheme is **149 under
+Con(NF+CS)**. This also excludes proofs of exact numeral values of BB(149).
+
+The new argument above supplies the elementary outer transformation
+`H_149 → Ref(S)` and the fixed PA theorem `Ref(S) → H_149`.
+The [old lower comparison](https://github.com/elliotglazer/busy-beaver/blob/77450d821cd2cfb3ef25f144534ccd460480517b/research-notes/nf-manuscript-audit-181.md#the-lower-comparison)
+translates M-refutations into refutations of NFU + Dedekind Infinity + full CS.
+Its axioms in turn have a fixed interpretation in S, using the all-sets
+instance of NFU and the fixed Dedekind-Infinity theorem. This gives a translation
+
+    Ref(M) → Ref(S).                                (9)
+
+For this conditional corollary, the resource bound on (9) must be made
+explicit. The cited audit states its correctness in PA; that statement alone
+does not imply correctness in EFA. Its construction, however, uses fixed
+formula and proof templates. The Mahlo argument has fixed proofs of its base
+and successor step with a numerical parameter. To handle a requested order n,
+append n instances of that successor proof, retaining references to earlier
+derivations. Build the proof diagram first, apply each fixed interpretation
+once to the resulting syntax, and expand shared references once at the end.
+The first-order translations recurse on written formulas and use fixed
+templates for the logical rules and interpreted axioms; comprehension
+instances carry their translated proofs. The final NFU-to-S step uses fixed
+axiom proofs.
+
+The supplied proof code bounds its written length, the number of distinct
+parameter names and all explicitly requested numeral indices. Instantiating
+the templates, freshening variables, translating formula trees and expanding
+the resulting finite proof diagram therefore have a fixed-height elementary
+bound in that code. EFA verifies their local syntactic correctness by bounded
+induction on the written records. No variable-rank cut elimination is used in
+this direction. Consequently (9) is available as an elementary refutation
+printer, and EFA proves `Con(S) → Con(M)`.
+
+Since M contains PA, it proves both `¬H_149 → Con(S)` and
+`Con(S) → Con(M)`. Composing these gives a fixed M-proof of
+
+    ¬H_149 → Con(M).                               (10)
+
+Now take a proposed M-proof of U(149,b) and simulate the literal machine
+through b moves. A halt gives an S-refutation by the new outer printer.
+Otherwise the finite surviving history can be verified inside M; the
+proposed upper bound then gives an M-proof of nonhalting. Append (10) to
+obtain an M-proof of Con(M). The ordinary elementary second-incompleteness
+proof transformation gives an M-refutation, which (9) converts to an
+S-refutation. Both branches contradict Con(S), and all operations on the
+outside are elementary in the supplied proof and b.
+
+This uses the existing lower comparison in the direction
+M-refutation-to-S-refutation. It does not need a new elementary transformation
+from the 149-state CS chart to a finite-order-Mahlo refutation.
+
+### 7.2 Finite Mahlo scheme: 180 under Con(M)
+
+Under only Con(M), retain **180**. To obtain 149 with that assumption one still
+needs the opposite elementary outer transformation: from the new CS chart
+derivation, or directly from a supplied 149-state halting history, to an
+M-refutation. The old 180-state numerical paper has a particular finite-height,
+variable-order Mahlo printer for its own chart. The conditional argument in
+§7.1 does not supply that printer for the new chart.
+
+The [return comparison](https://github.com/elliotglazer/busy-beaver/blob/77450d821cd2cfb3ef25f144534ccd460480517b/research-notes/counting170-cs181.md#return-to-pure-nf-with-cs)
+in PA permits variable-rank cut reductions on arbitrary S-refutations.
+External equiconsistency, or this PA comparison alone, does not supply the
+elementary outer resource bound required under Con(M). The two entries are
+therefore **149 under Con(NF+CS)** and **180 under Con(M)**.
 
 ## 8. Replay evidence and limitations
 
