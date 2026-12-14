@@ -1,0 +1,19 @@
+Checking 277 Lean modules for EndToEnd
+25/277 (23 s)
+50/277 (60 s)
+75/277 (73 s)
+100/277 (79 s)
+125/277 (85 s)
+150/277 (169 s)
+175/277 (246 s)
+200/277 (312 s)
+225/277 (357 s)
+250/277 (407 s)
+275/277 (441 s)
+277/277 (446 s)
+'Published.file_matches' does not depend on any axioms
+'CompactPure.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureMachine.blank_halts_iff_nf_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.

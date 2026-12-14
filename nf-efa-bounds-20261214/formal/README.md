@@ -118,6 +118,19 @@ introduces no axioms and uses no `sorry` admissions.
 | AxCount141 | [build log](reports/axcount141-numerical-build.log) | [kernel records](reports/axcount141-module-audits.log) |
 | CS149 | [build log](reports/cs149-numerical-build.log) | [kernel records](reports/cs149-module-audits.log) |
 
+Additional replays of the original full theory calibrations passed for NF130
+(277 source modules) and AxCount141 (352 source modules). The CS149 full archive
+replay was interrupted after its last progress report of 450 out of 492 modules;
+its final `EndToEnd` kernel check did not complete in that run. The numerical
+and certificate checks in the table above passed for all three releases.
+
+The [original-source audit and replay status](reports/original-endpoints.json)
+records source identities, original calibration names and each run's outcome.
+
+- [NF130 full theory replay — passed](reports/nf130-full-theory-build.log).
+- [AxCount141 full theory replay — passed](reports/axcount141-full-theory-build.log).
+- [CS149 full theory replay — interrupted](reports/cs149-full-theory-build.log).
+
 ## Relation to the numerical-independence paper
 
 The earlier [11 December numerical-bound paper](https://github.com/elliotglazer/busy-beaver/blob/0a48d27d6ff5535919a567d3fdd8f3d33e9c9f1b/research-notes/December-11-bounds.md)

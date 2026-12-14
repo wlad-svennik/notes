@@ -266,7 +266,19 @@
           ]
         }
       ],
-      "full_original_endpoint": false
+      "full_original_endpoint": true,
+      "full_original_endpoint_replay": {
+        "target": "EndToEnd",
+        "status": "passed",
+        "compiled": true,
+        "leanchecker": true,
+        "dependency_closure_modules": 277,
+        "last_reported_completed_modules": 277,
+        "last_reported_compiler_seconds": 446,
+        "log": "nf130-full-theory-build.log",
+        "log_sha256": "163cb77dd822459050b66f639e9e115d9c9ec9bb3910cc79a2e689006e24d82b",
+        "EndToEnd_source_sha256": "34d442ffece1cb02ecc49a5d5205f36dca79ce7c786751df6308f335ce894a82"
+      }
     },
     "axcount141": {
       "archive_sha256": "013eba20d447b727e4569735e6bfedd3a597ad16235234043165c5e05e1139e8",
@@ -432,7 +444,19 @@
           ]
         }
       ],
-      "full_original_endpoint": false
+      "full_original_endpoint": true,
+      "full_original_endpoint_replay": {
+        "target": "EndToEnd",
+        "status": "passed",
+        "compiled": true,
+        "leanchecker": true,
+        "dependency_closure_modules": 352,
+        "last_reported_completed_modules": 352,
+        "last_reported_compiler_seconds": 1043,
+        "log": "axcount141-full-theory-build.log",
+        "log_sha256": "151cf2906c56af304ad3f64fc309d95ead755f4f489b83c08e0474eb577cc456",
+        "EndToEnd_source_sha256": "588e2515e59108fa101ef5b1e2fddf384e6f8cad43f0d16810168e76d93d9bdb"
+      }
     },
     "cs149": {
       "archive_sha256": "af76efb9379f3f2d438ef0fac22a69b40b21d29c7063829637217b17ee445e0a",
@@ -596,11 +620,26 @@
           ]
         }
       ],
-      "full_original_endpoint": false
+      "full_original_endpoint": false,
+      "full_original_endpoint_replay": {
+        "target": "EndToEnd",
+        "status": "interrupted",
+        "compiled": false,
+        "leanchecker": false,
+        "dependency_closure_modules": 492,
+        "last_reported_completed_modules": 450,
+        "last_reported_compiler_seconds": 2043,
+        "log": "cs149-full-theory-build.log",
+        "log_sha256": "222176c292b8bf0deabe43035ceec7db458d55e5313b8fa10b620720195902df",
+        "EndToEnd_source_sha256": "1cbf0d99b3da02726056fc8def7fbb22040a43ff5c44ea73c8185d0a12c17f03",
+        "note": "The run was interrupted. The final EndToEnd kernel check did not complete. The separate numerical supplement checks passed."
+      }
     }
   },
   "verification_date": "2026-12-14",
   "receipt_note": "For each release, every compiled formal target was compared byte-for-byte with the published source after the clean build. The source map contains the published Lean modules and their exact pinned upstream inputs.",
   "driver_sha256": "44e2ccb2e74d80afcf6d14ad0f3e47e9bbdc74b8c7c33f5c39b92f84df62e4bb",
-  "published_source_identity_verified": true
+  "published_source_identity_verified": true,
+  "timing_scope": "Per-release seconds measure the clean numerical supplement build and explicit kernel checks. Original full theory replays were run separately.",
+  "original_endpoint_source_audit": "original-endpoints.json"
 }

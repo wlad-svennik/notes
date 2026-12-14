@@ -1,0 +1,29 @@
+Checking 352 Lean modules for EndToEnd
+25/352 (52 s)
+50/352 (107 s)
+75/352 (157 s)
+100/352 (169 s)
+125/352 (181 s)
+150/352 (407 s)
+175/352 (596 s)
+200/352 (622 s)
+225/352 (702 s)
+250/352 (764 s)
+275/352 (837 s)
+300/352 (912 s)
+325/352 (977 s)
+350/352 (1038 s)
+352/352 (1043 s)
+NF_CS_Full_Lean/lean/EndToEnd.lean:25:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.

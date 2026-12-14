@@ -1,0 +1,388 @@
+{
+  "scope": "Byte-for-byte comparison of original full-endpoint sources with pinned release archives, together with current replay status. NF130 and AxCount141 full EndToEnd compiler/kernel replays passed. The CS149 full replay was interrupted after its last progress report of 450/492 modules. All three separate numerical supplement builds and kernel checks passed.",
+  "checked_date": "2026-12-14",
+  "releases": {
+    "nf130": {
+      "archive": "nf-bb130/Pure_NF_130.zip",
+      "archive_sha256": "3c6cbbe5f55b3f7faf7d7e50191357b029080ef1416c962bfa258e5ffe277138",
+      "archive_matches_package_pin": true,
+      "release_checksum_entries_verified": 148,
+      "nested_source_archive_sha256": "1068bc5a40e3e2a7db8270a686db68b305edb10cf74fd33eb441872ed700fb93",
+      "source_validation": {
+        "status": "passed",
+        "original_files_checked": 3225,
+        "release_proof_files_checked": 124,
+        "nested_overlay_conflicts": [],
+        "missing_files": [],
+        "mismatched_files": []
+      },
+      "endpoints": [
+        {
+          "theorem": "CompactPure.calibration",
+          "source": "proof/PureNF.lean",
+          "sha256": "9407a59964bc539919491a5f5e15d1413e823fcf5e8eeca9e475426ef5f76f64"
+        },
+        {
+          "theorem": "PureMachine.blank_halts_iff_nf_refutes",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "34d442ffece1cb02ecc49a5d5205f36dca79ce7c786751df6308f335ce894a82"
+        },
+        {
+          "theorem": "PureMachine.blank_nonhalting_iff_consistent",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "34d442ffece1cb02ecc49a5d5205f36dca79ce7c786751df6308f335ce894a82"
+        },
+        {
+          "theorem": "PureMachine.checked_machine",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "34d442ffece1cb02ecc49a5d5205f36dca79ce7c786751df6308f335ce894a82"
+        }
+      ],
+      "archived_axiom_receipts": [
+        {
+          "file": "checks/end-to-end.txt",
+          "sha256": "b4961cf8c641c10cf405673a63b2773aaa7e32e99b27228afe6baa0d168bb620",
+          "axiom_audit": [
+            {
+              "theorem": "Published.file_matches",
+              "axioms": []
+            },
+            {
+              "theorem": "CompactPure.calibration",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "PureMachine.blank_halts_iff_nf_refutes",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "PureMachine.checked_machine",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "PureMachine.blank_nonhalting_iff_consistent",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "kernel_receipt_lines": [
+            "leanchecker EndToEnd passed in a total of 27.4s"
+          ]
+        }
+      ],
+      "current_EndToEnd_compile_log_present": true,
+      "current_EndToEnd_axiom_audit": [
+        "'Published.file_matches' does not depend on any axioms",
+        "'CompactPure.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PureMachine.blank_halts_iff_nf_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PureMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PureMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "current_full_replay": {
+        "target": "EndToEnd",
+        "status": "passed",
+        "compiled": true,
+        "leanchecker": true,
+        "dependency_closure_modules": 277,
+        "last_reported_completed_modules": 277,
+        "last_reported_compiler_seconds": 446,
+        "log": "nf130-full-theory-build.log",
+        "log_sha256": "163cb77dd822459050b66f639e9e115d9c9ec9bb3910cc79a2e689006e24d82b",
+        "EndToEnd_source_sha256": "34d442ffece1cb02ecc49a5d5205f36dca79ce7c786751df6308f335ce894a82"
+      }
+    },
+    "axcount141": {
+      "archive": "nf-axcount-bb141/NF_AxCount_141.zip",
+      "archive_sha256": "013eba20d447b727e4569735e6bfedd3a597ad16235234043165c5e05e1139e8",
+      "archive_matches_package_pin": true,
+      "release_checksum_entries_verified": 162,
+      "nested_source_archive_sha256": "1068bc5a40e3e2a7db8270a686db68b305edb10cf74fd33eb441872ed700fb93",
+      "source_validation": {
+        "status": "passed",
+        "original_files_checked": 3238,
+        "release_proof_files_checked": 137,
+        "nested_overlay_conflicts": [],
+        "missing_files": [],
+        "mismatched_files": []
+      },
+      "endpoints": [
+        {
+          "theorem": "CountingMachine.calibration",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "588e2515e59108fa101ef5b1e2fddf384e6f8cad43f0d16810168e76d93d9bdb"
+        },
+        {
+          "theorem": "CountingMachine.blank_halts_iff_counting_refutes",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "588e2515e59108fa101ef5b1e2fddf384e6f8cad43f0d16810168e76d93d9bdb"
+        },
+        {
+          "theorem": "CountingMachine.blank_nonhalting_iff_consistent",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "588e2515e59108fa101ef5b1e2fddf384e6f8cad43f0d16810168e76d93d9bdb"
+        },
+        {
+          "theorem": "CountingMachine.checked_machine",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "588e2515e59108fa101ef5b1e2fddf384e6f8cad43f0d16810168e76d93d9bdb"
+        }
+      ],
+      "archived_axiom_receipts": [
+        {
+          "file": "checks/end-to-end.txt",
+          "sha256": "4f13789fc6cebfc07285a38ba54da84582adf67a46b4414c19727973aa0dc611",
+          "axiom_audit": [
+            {
+              "theorem": "Published.file_matches",
+              "axioms": []
+            },
+            {
+              "theorem": "CountingMachine.calibration",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "CountingMachine.checked_machine",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "CountingMachine.blank_nonhalting_iff_consistent",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "kernel_receipt_lines": [
+            "leanchecker EndToEnd passed"
+          ]
+        }
+      ],
+      "current_EndToEnd_compile_log_present": true,
+      "current_EndToEnd_axiom_audit": [
+        "'Published.file_matches' does not depend on any axioms",
+        "'CountingMachine.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CountingMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CountingMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "current_full_replay": {
+        "target": "EndToEnd",
+        "status": "passed",
+        "compiled": true,
+        "leanchecker": true,
+        "dependency_closure_modules": 352,
+        "last_reported_completed_modules": 352,
+        "last_reported_compiler_seconds": 1043,
+        "log": "axcount141-full-theory-build.log",
+        "log_sha256": "151cf2906c56af304ad3f64fc309d95ead755f4f489b83c08e0474eb577cc456",
+        "EndToEnd_source_sha256": "588e2515e59108fa101ef5b1e2fddf384e6f8cad43f0d16810168e76d93d9bdb"
+      }
+    },
+    "cs149": {
+      "archive": "nf-cs-bb149/NFCS149.zip",
+      "archive_sha256": "af76efb9379f3f2d438ef0fac22a69b40b21d29c7063829637217b17ee445e0a",
+      "archive_matches_package_pin": true,
+      "release_checksum_entries_verified": 163,
+      "nested_source_archive_sha256": "1068bc5a40e3e2a7db8270a686db68b305edb10cf74fd33eb441872ed700fb93",
+      "source_validation": {
+        "status": "passed",
+        "original_files_checked": 3238,
+        "release_proof_files_checked": 138,
+        "nested_overlay_conflicts": [],
+        "missing_files": [],
+        "mismatched_files": []
+      },
+      "endpoints": [
+        {
+          "theorem": "CompactCS.calibration",
+          "source": "proof/FullH.lean",
+          "sha256": "1adaadd0d0f4633497ba1c6e1788772191e3805273fc3ed7457b070f97a0a91d"
+        },
+        {
+          "theorem": "CompactCS.blank_halts_iff_nfcs_refutes",
+          "source": "proof/FullH.lean",
+          "sha256": "1adaadd0d0f4633497ba1c6e1788772191e3805273fc3ed7457b070f97a0a91d"
+        },
+        {
+          "theorem": "NFCS.compact_halts_iff_nfcs_refutes",
+          "source": "proof/Standard.lean",
+          "sha256": "393a241224339cb4404bda3c5acb4ff4f97770febfdf00f1942d6b3a0ec190c2"
+        },
+        {
+          "theorem": "NFCS.compact_nonhalting_iff_consistent_nfcs",
+          "source": "proof/Standard.lean",
+          "sha256": "393a241224339cb4404bda3c5acb4ff4f97770febfdf00f1942d6b3a0ec190c2"
+        },
+        {
+          "theorem": "NFCS.compact_halts_iff_zfcm_refutes",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "1cbf0d99b3da02726056fc8def7fbb22040a43ff5c44ea73c8185d0a12c17f03"
+        },
+        {
+          "theorem": "NFCS.compact_nonhalting_iff_consistent_zfcm",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "1cbf0d99b3da02726056fc8def7fbb22040a43ff5c44ea73c8185d0a12c17f03"
+        },
+        {
+          "theorem": "NFCS.checked_machine",
+          "source": "proof/EndToEnd.lean",
+          "sha256": "1cbf0d99b3da02726056fc8def7fbb22040a43ff5c44ea73c8185d0a12c17f03"
+        }
+      ],
+      "archived_axiom_receipts": [
+        {
+          "file": "endpoint.txt",
+          "sha256": "9a3f0f5ea43df8c22c79a427472f35da81b4cf0adf8fb6c69072eceaefff134d",
+          "axiom_audit": [
+            {
+              "theorem": "Published.file_matches",
+              "axioms": []
+            },
+            {
+              "theorem": "BlankCS.literal",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "NFCS.compact_halts_iff_nfcs_refutes",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "NFCS.compact_nonhalting_iff_consistent_nfcs",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "NFCS.compact_nonhalting_iff_consistent_zfcm",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "NFCS.compact_halts_iff_zfcm_refutes",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "NFCS.checked_machine",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "kernel_receipt_lines": [
+            "leanchecker EndToEnd passed"
+          ]
+        },
+        {
+          "file": "host-check.txt",
+          "sha256": "545cdec42d46f1043261a0439d718fb3ab63ecab9b3b12da98034064c42dbaa3",
+          "axiom_audit": [
+            {
+              "theorem": "CompactCS.readSingleLaw",
+              "axioms": [
+                "propext",
+                "choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "FFL.FirstOrder.FNF.CountSet.RPR.all_cantorian_of_readH",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "CompactCS.refute",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "CompactCS.calibration",
+              "axioms": [
+                "propext",
+                "choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "theorem": "CompactCS.blank_halts_iff_nfcs_refutes",
+              "axioms": [
+                "propext",
+                "choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "kernel_receipt_lines": [
+            "leanchecker ReadLift passed",
+            "leanchecker DownRead passed",
+            "leanchecker PureH passed",
+            "leanchecker FullH passed"
+          ]
+        }
+      ],
+      "current_EndToEnd_compile_log_present": false,
+      "current_EndToEnd_axiom_audit": [],
+      "current_full_replay": {
+        "target": "EndToEnd",
+        "status": "interrupted",
+        "compiled": false,
+        "leanchecker": false,
+        "dependency_closure_modules": 492,
+        "last_reported_completed_modules": 450,
+        "last_reported_compiler_seconds": 2043,
+        "log": "cs149-full-theory-build.log",
+        "log_sha256": "222176c292b8bf0deabe43035ceec7db458d55e5313b8fa10b620720195902df",
+        "EndToEnd_source_sha256": "1cbf0d99b3da02726056fc8def7fbb22040a43ff5c44ea73c8185d0a12c17f03",
+        "note": "The run was interrupted. The final EndToEnd kernel check did not complete. The separate numerical supplement checks passed."
+      }
+    }
+  },
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+}
