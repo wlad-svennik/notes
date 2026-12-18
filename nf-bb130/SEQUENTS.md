@@ -57,11 +57,12 @@ search to NF.
 
 ## The equality tester and the separator
 
-For a term $b$ of positive code, write $\delta_b$ for the equality
-tester centred at $b$. We write its application to $a$ as
+For a term $a$ of positive code, write $\delta_a$ for the equality
+tester centred at $a$. The left operand selects the tester and the
+right operand is its argument.
 
 $$
-a\mathbin{\overset{?}{=}}b := \delta_b\ a
+a\mathbin{\overset{?}{=}}b := \delta_a\ b
 $$
 
 The equation $a=b$ is a **proposition**. The test
@@ -86,17 +87,25 @@ $$
 \mathrm K &\qquad & &\vdash J\ \delta_b\ x=b \\
 \mathrm G & & &\vdash A\ f\ g\ b=f\ \delta_b\ (g\ b) \\
 \mathrm L & & &\vdash
-  \big(a\ \sigma(a, b)\mathbin{\overset{?}{=}}b\ \sigma(a, b)\big)(f\ a)
-  =\big(a\mathbin{\overset{?}{=}}b\big)(f\ b) \\
+  \big(b\ \sigma(a, b)\mathbin{\overset{?}{=}}a\ \sigma(a, b)\big)(f\ a)
+  =\big(b\mathbin{\overset{?}{=}}a\big)(f\ b) \\
 \mathrm F & & f=g &\vdash f\ b=g\ b \\
-\mathrm D & & a=b &\vdash (a\mathbin{\overset{?}{=}}b)\ x=x \\
+\mathrm D & & a=b &\vdash (b\mathbin{\overset{?}{=}}a)\ x=x \\
 \mathrm X & & a=b,\quad a=c &\vdash b=c
 \end{aligned}
 $$
 
 K, G and L have no premises. F and D have one each. Only X has two.
-In D, proving the equation $a=b$ lets us conclude that the test
-$a\mathbin{\overset{?}{=}}b$ returns its argument $x$.
+
+The order in D is deliberate. The premise is $a=b$ and the machine
+applies the tester centred at $b$ to $a$. Expanding the notation gives
+
+$$
+a=b\quad\vdash\quad (\delta_b\ a)\ x=x
+$$
+
+In particular, the restriction on $b$ ensures that the tester exists
+even when $a$ is $J$.
 
 ## Interpreting the tester and separator in NF
 
@@ -114,7 +123,7 @@ $$
 The construction lets us fix any element $n$ as the default. When
 $a\ne b$, the tester returns $K_n$, so $(a\mathbin{\overset{?}{=}}b)\ x=n$
 for every $x$. **Here we choose $n=I$.** The analogy with the Kronecker
-delta is that $\delta_b$ singles out $b$. Its two values here are
+delta is that $\delta_a$ singles out $a$. Its two values here are
 functions.
 
 $$
@@ -147,15 +156,16 @@ symbol for $n$ and D specifies only the successful case. In the
 
 ### Reading L in this model
 
-The left side tests whether $a$ and $b$ agree at the separator
-$\sigma(a, b)$. The right side tests whether $a$ and $b$ are equal.
+The right side uses $\delta_b\ a$. The left side makes the same test
+after applying both functions to the separator $\sigma(a, b)$.
+Its tester is $\delta_{b\ \sigma(a, b)}$ and its argument is $a\ \sigma(a, b)$.
 The separator depends only on $a$ and $b$, so the same input works
 for every $f$.
 
 $$
 \vdash
-\big(a\ \sigma(a, b)\mathbin{\overset{?}{=}}b\ \sigma(a, b)\big)(f\ a)
-=\big(a\mathbin{\overset{?}{=}}b\big)(f\ b)
+\big(b\ \sigma(a, b)\mathbin{\overset{?}{=}}a\ \sigma(a, b)\big)(f\ a)
+=\big(b\mathbin{\overset{?}{=}}a\big)(f\ b)
 $$
 
 If $a=b$, both tests return $I$. The two sides reduce to $f a$
@@ -244,23 +254,29 @@ $$
 $$
 
 For the **term codes** below, put $m=\lvert a\rvert$ and
-$n=\lvert b\rvert$. The last three rows assume $n>0$.
+$n=\lvert b\rvert$. The tester $\delta_a$ and the test
+$a\mathbin{\overset{?}{=}}b$ require $m>0$. The separator
+$\sigma(a, b)$ requires $n>0$.
 
 $$
 \begin{aligned}
 \lvert J\rvert &=0\\
 \lvert A\rvert &=1\\
 \lvert a b\rvert &=\mathsf I(m,n)\\
-\lvert\delta_b\rvert &=\mathsf E(0,n)\\
-\lvert a\mathbin{\overset{?}{=}}b\rvert &=\mathsf I(\mathsf E(0,n),m)\\
+\lvert\delta_a\rvert &=\mathsf E(0,m)\\
+\lvert a\mathbin{\overset{?}{=}}b\rvert &=\mathsf I(\mathsf E(0,m),n)\\
 \lvert\sigma(a, b)\rvert &=\mathsf E(\mathsf I(m,n),\mathsf I(m,n))
 \end{aligned}
 $$
 
-The tester goes first in the code of the test because the application
-is $\delta_b\ a$. When $n>0$, the code of $\delta_b$ differs from the
-reserved code $\mathsf E(0,0)=1$ of $A$. Also $\mathsf I(m,n)>0$,
-so the code of $\sigma(a, b)$ differs from every tester code.
+The order matters even in the simplest example. The test
+$A\mathbin{\overset{?}{=}}J$ is $\delta_A\ J$ and has code
+$\mathsf I(\mathsf E(0,1),0)=18$. Reversing the operands would
+require $\delta_J$, but the machine reserves $\mathsf E(0,0)=1$
+for $A$.
+
+When $n>0$, we have $\mathsf I(m,n)>0$, so the code of
+$\sigma(a, b)$ differs from every tester code.
 Since $\mathsf I(0,0)=0$, $J J$ has the same code as $J$.
 
 For a **proposition**, put $[s=t]=\mathsf I(\lvert s\rvert,\lvert t\rvert)$.
@@ -315,6 +331,8 @@ $$
 Substituting the term codes into the six schemata gives the six
 numerical rows with exactly the same restrictions. For example, L
 uses the codes of $f$, $a$ and $b$ in that order as the arguments of `Gate42.rL`.
+Writing $m=\lvert a\rvert$ and $n=\lvert b\rvert$ as above, the test
+$b\mathbin{\overset{?}{=}}a$ on the right has code $\mathsf I(\mathsf E(0,n),m)$.
 Both occurrences of $\sigma(a, b)$ have the same code.
 A pop takes the codes $p$ and $\mathsf E(p,r)$ to $r$, exactly
 as in the numerical detachment step. Induction on sequent proofs
