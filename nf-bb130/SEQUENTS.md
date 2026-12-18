@@ -27,7 +27,7 @@ to the machine's calculus. NF itself is expressed in first-order logic.
 
 Write application by juxtaposition, associating to the left, so that
 $abc=(ab)c$. Every natural number can serve as a term code. The letters
-$a,b,c$ are metavariables for these codes. The machine instantiates
+$a,b,c,f,g,x$ are metavariables for these codes. The machine instantiates
 them when it generates an axiom. There is no separate substitution rule.
 
 A proposition has the form $s=t$. We use the equality sign for the
@@ -53,52 +53,55 @@ The language has no $\top$ or $\bot$. The machine starts with a
 particular equation and searches for another. The significance of
 finding it comes from the theorem relating this search to NF.
 
-## The six sequent schemata
+## Testers and witnesses
 
-In addition to the initial sequent, take all the following instances.
-In every row $c>0$. In X also require $a>0$. All other parameters may
-be zero. These tests concern the numerical codes only.
-
-$$
-\begin{aligned}
-\mathrm K &\qquad & &\vdash 0\,H(c)\,a=c \\
-\mathrm G & & &\vdash 1\,b\,a\,c=b\,H(c)\,(a\,c) \\
-\mathrm L & & &\vdash H(c\,w)\,(b\,w)\,(a\,b)=H(c)\,b\,(a\,c) \\
-\mathrm F & & a=b &\vdash a\,c=b\,c \\
-\mathrm D & & b=c &\vdash H(c)\,b\,a=a \\
-\mathrm X & & a=b,\ a=c &\vdash b=c
-\end{aligned}
-$$
-
-Here $H(c)$ is a term and $w=w(b,c)$ is the witness term used in L.
-Their exact codes are given below. K, G and L have no premises. F
-and D have one each. Only X has two.
-
-## The equality tester
-
-For a positive term code $b$, write $\tau_b=H(b)$ and abbreviate
-application of this tester by
+For a positive term code $b$, let $\tau_b$ be the equality tester for $b$.
+We write its application to $a$ as
 
 $$
 a\mathbin{\overset{?}{=}}b := \tau_b\,a.
 $$
 
-The distinction is visible in D, with the variables renamed.
+The equation $a=b$ is a **proposition**. The test
+$a\mathbin{\overset{?}{=}}b$ is a **term**. For example, we can apply it
+to $x$ to form $(a\mathbin{\overset{?}{=}}b)\,x$. The question mark
+adds no propositional connective.
+
+For $b>0$, the witness term $\delta(a,b)$ supplies a common argument
+for $a$ and $b$ in L. In the NF interpretation, if $a$ and $b$ differ,
+$\delta(a,b)$ is an input on which they disagree.
+
+## The six sequent schemata
+
+In addition to the initial sequent, take all instances of the six rows
+below. The metavariables are local to each row. K, G, L, F and D require
+$b>0$. X requires $a>0$ and $c>0$. All other term codes may be zero.
 
 $$
-a=b \ \vdash\ (a\mathbin{\overset{?}{=}}b)\,x=x
+\begin{aligned}
+\mathrm K &\qquad & &\vdash 0\,\tau_b\,x=b \\
+\mathrm G & & &\vdash 1\,f\,g\,b=f\,\tau_b\,(g\,b) \\
+\mathrm L & & &\vdash
+  \big(a\,\delta(a,b)\mathbin{\overset{?}{=}}b\,\delta(a,b)\big)(f\,a)
+  =\big(a\mathbin{\overset{?}{=}}b\big)(f\,b) \\
+\mathrm F & & f=g &\vdash f\,b=g\,b \\
+\mathrm D & & a=b &\vdash (a\mathbin{\overset{?}{=}}b)\,x=x \\
+\mathrm X & & a=b,\ a=c &\vdash b=c
+\end{aligned}
 $$
 
-On the left, $a=b$ is a proposition. On the right,
-$a\mathbin{\overset{?}{=}}b$ is a **term** that can be applied to $x$.
-The question mark adds no propositional connective.
+K, G and L have no premises. F and D have one each. Only X has two.
+In D, proving the equation $a=b$ lets us conclude that the test
+$a\mathbin{\overset{?}{=}}b$ returns its argument $x$.
+
+## Interpreting the tester and witness in NF
 
 ### Choosing the identity as the default
 
 Now interpret the terms in the application structure built from a model
 of NF. Write $I$ for the identity function in this section, and $K_t$
 for the constant function with value $t$. Thus $I\,x=x$ and $K_t\,x=t$.
-Schema K supplies $K_t$ as $0\,H(t)$ for positive term codes $t$.
+Schema K supplies $K_t$ as $0\,\tau_t$ for positive term codes $t$.
 
 The construction lets us fix any element $n$ as the default. When
 $a\ne b$, the tester returns $K_n$, so $(a\mathbin{\overset{?}{=}}b)\,x=n$
@@ -134,9 +137,9 @@ symbol for $n$ and D specifies only the successful case. In the
 
 ### Reading L in this model
 
-Rename the functions being compared to $a,b$ and write
-$\delta(a,b)=w(a,b)$ for their witness. The same witness is used
-for every $f$. With the restriction $b>0$ on the code, L reads
+On the left, L tests whether $a$ and $b$ agree at $\delta(a,b)$.
+On the right, it tests whether $a$ and $b$ are equal. The witness
+depends only on $a$ and $b$, so the same one works for every $f$.
 
 $$
 \vdash
@@ -144,11 +147,12 @@ $$
 = \big(a\mathbin{\overset{?}{=}}b\big)(f\,b).
 $$
 
-If $a=b$, both tests succeed and the two sides give $f\,a=f\,b$.
+If $a=b$, both tests return $I$. The two sides reduce to $f\,a$
+and $f\,b$, which are equal.
+
 If $a\ne b$, extensionality lets us choose $\delta(a,b)$ externally
-so that $a\,\delta(a,b)\ne b\,\delta(a,b)$. Both tests then fail.
-Each side has supplied just one argument to $K_I$, so both sides
-give $I$.
+so that $a\,\delta(a,b)\ne b\,\delta(a,b)$. Both tests return $K_I$.
+Applying $K_I$ to either $f\,a$ or $f\,b$ gives $I$.
 
 ## Pop Off a Premise When It's Proven
 
@@ -167,7 +171,7 @@ derivation has at most two premises.
 ### An example with two identical premises
 
 We can derive $\vdash x=x$ for every positive code $x$.
-Put $t=0\,H(x)\,0$. K gives $\vdash t=x$. Since $t$ is positive,
+Put $t=0\,\tau_x\,0$. K gives $\vdash t=x$. Since $t$ is positive,
 we may take $a=t$ and $b=c=x$ in X. The resulting proof is
 
 $$
@@ -224,13 +228,19 @@ $$
 In **term position** the codes are
 
 $$
-a\,b=I(a,b),\qquad H(c)=E(0,c),\qquad w(b,c)=E(I(b,c),I(b,c)).
+\begin{aligned}
+a\,b & = I(a,b),\\
+\tau_b & = E(0,b),\\
+a\mathbin{\overset{?}{=}}b & = I(\tau_b,a)=I(E(0,b),a),\\
+\delta(a,b) & = E(I(a,b),I(a,b)).
+\end{aligned}
 $$
 
-These are conventions for reading numbers. In particular $I(0,0)=0$,
-so applying $0$ to itself already gives code $0$. The restriction
-$c>0$ keeps $H(c)$ distinct from the reserved code $E(0,0)=1$ and
-makes the first component of the witness code positive.
+The order in $I(\tau_b,a)$ matters because the tester is applied to $a$.
+The condition $b>0$ keeps $\tau_b$ distinct from the reserved code
+$E(0,0)=1$. It also makes $I(a,b)>0$, so the witness code is distinct
+from every tester code. Since $I(0,0)=0$, applying $0$ to itself
+already gives code $0$.
 
 In **proposition position** write $[s=t]=I(s,t)$. Encode a sequent
 by starting at its conclusion and adding the premises from right to left.
@@ -247,8 +257,8 @@ of $E$ record two entries in a list. The original description reads
 this number as a right-associated implication. The sequent reading
 requires no implication symbol at all.
 
-For example, take $x=1$ in the proof of reflexivity. Then $H(1)=3$,
-$0\,H(1)$ has code $12$ and $t$ has code $180$. Write
+For example, take $x=1$ in the proof of reflexivity. Then $\tau_1=3$,
+$0\,\tau_1$ has code $12$ and $t$ has code $180$. Write
 $p=I(180,1)=33302$ and $q=I(1,1)=8$. Both pops use the same proof
 of the equation with code $p$.
 
@@ -260,8 +270,10 @@ $$
 `Gate42.Generated` is precisely the set of codes of derivable sequents.
 
 **Proof.** Code $0=I(0,0)$ represents the initial sequent. Substituting
-the definitions into the six schemata gives the six numerical rows
-with the same restrictions. A pop takes the codes $p$
+the term codes into the six schemata gives the six numerical rows.
+For example, L uses the arguments $(f,a,b)$ of `Gate42.rL`, with $b>0$.
+Both occurrences of $\delta(a,b)$ have code $E(I(a,b),I(a,b))$.
+A pop takes the codes $p$
 and $E(p,r)$ to $r$, exactly the numerical detachment step. This proves
 one inclusion by induction on sequent proofs.
 
@@ -342,5 +354,5 @@ equation is treated as an atom.
 - Samuel R. Buss, [*An Introduction to Proof Theory*](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/handbookI/ChapterI.pdf#page=25),
   §1.3.5, on resolution for Horn clauses.
 - The [earlier numerical calculus](https://github.com/elliotglazer/busy-beaver/blob/0a48d27d6ff5535919a567d3fdd8f3d33e9c9f1b/research-notes/nf132-20261210/predecessor/transfer.md#arithmetic-formulas-and-terms)
-  gives the six rows in implication notation. The witness in L here
+  gives the six rows in implication notation. The witness $\delta(a,b)$ in L
   uses the revised 130-state encoding.
