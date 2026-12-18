@@ -1,0 +1,69 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Target FiniteMahlo147
+Table SHA256 3a1c9b19b23dd49f0f92a6bb42d188bf929d089aaf5617af85c6e41bbf7f04ca
+502 local Lean modules checked
+
+File147.lean
+'NFCS.Binary.render_exact' does not depend on any axioms
+
+Standard.lean
+'NFCS.compact_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FiniteLevels147.lean
+NFCS.FiniteMahlo.models_scheme_iff {V : Type} [SetStructure V] [Nonempty V] :
+  V↓[ℒₛₑₜ] ⊧* 𝗭𝗙𝗖𝗠 ↔ V↓[ℒₛₑₜ] ⊧* 𝗭𝗙𝗖 ∧ ∀ (n : ℕ), ∃ κ, MH.MahloW (fun x => True) n κ
+NFCS.FiniteMahlo.level_zero_iff {V : Type} [SetStructure V] [Nonempty V] :
+  V↓[ℒₛₑₜ] ⊧ Axiom.mahlo 0 ↔ ∃ κ, MH.InaccW (fun x => True) κ
+NFCS.FiniteMahlo.level_mono {i j : ℕ} (hij : i ≤ j) : level i ⪯ level j
+NFCS.FiniteMahlo.provable_iff (φ : Sentence ℒₛₑₜ) : 𝗭𝗙𝗖𝗠 ⊢ φ ↔ ∃ n, level n ⊢ φ
+NFCS.FiniteMahlo.consistent_iff : Entailment.Consistent 𝗭𝗙𝗖𝗠 ↔ ∀ (n : ℕ), Entailment.Consistent (level n)
+'NFCS.FiniteMahlo.exact_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.models_scheme_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.level_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.level_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.consistent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Mahlo.lean
+'CompactCS.blank_nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.blank_halts_iff_zfcm_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EndToEnd.lean
+'Published.file_matches' does not depend on any axioms
+'BlankCS.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_halts_iff_zfcm_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FiniteMahlo147.lean
+FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_zfcm : Entailment.Consistent 𝗡𝗙𝗔 ↔ Entailment.Consistent 𝗭𝗙𝗖𝗠
+NFCS.earlier147_finite_mahlo :
+  render Binary.compact = sourceText ∧
+    Binary.compact.states = 147 ∧
+      validRows Binary.compact = true ∧
+        haltEdges Binary.compact = 1 ∧
+          (Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗔 ⊢ ⊥) ∧
+            (Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗭𝗙𝗖𝗠 ⊢ ⊥) ∧
+              (¬Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ Entailment.Consistent 𝗭𝗙𝗖𝗠) ∧
+                (Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ n, level n ⊢ ⊥) ∧
+                  (¬Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ ∀ (n : ℕ), Entailment.Consistent (level n))
+'NFCS.Binary.render_exact' does not depend on any axioms
+'FFL.FirstOrder.SetTheory.consistent_zfcm_of_consistent_nfa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.SetTheory.consistent_nfuia_of_consistent_zfcm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.SetTheory.consistent_nfa_of_consistent_nfuia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.nonhalting_iff_all_mahlo_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.halts_iff_some_mahlo_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.earlier147_finite_mahlo' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker FiniteLevels147 passed
+leanchecker NFUIAConsistent passed
+leanchecker Mahlo passed
+leanchecker EndToEnd passed
+leanchecker FiniteMahlo147 passed

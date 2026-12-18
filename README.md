@@ -2,22 +2,26 @@
 
 Research notes and computational projects in geometry, linear algebra, automatic differentiation and formal verification.
 
-## Latest NF-family machines
+## NF-family machines
 
-**R. Gutin · NF+CS results updated 7 December 2026**
+**R. Gutin · NF+CS results updated 18 December 2026**
 
 | Theory | Blank-tape states | Prepared-tape states | Cells initially set to 1 on the prepared tape |
 | --- | ---: | ---: | --- |
 | NF | [159](nf-machines-159-170-181/fast-starts/NF_159.tm) | [158](nf-machines-159-170-181/prepared/NF_158_One_Mark_6.tm) | +6 |
 | NF + full Rosser Axiom of Counting | [170](nf-machines-159-170-181/fast-starts/NF_AxCount_170.tm) | [169](nf-machines-159-170-181/prepared/NF_AxCount_169_One_Mark.tm) | +1 |
-| NF + full Cantorian Sets | [172](nf-cs-bb172/NF_CS_172_blank.tm) | [171](nf-cs-bb172/NF_CS_171_one_mark.tm) | −1 |
+| NF + full Cantorian Sets | [147](nf-cs-bb147/NFCS147_Fast.tm) | [171](nf-cs-bb172/NF_CS_171_one_mark.tm) | −1 |
 
-The head starts at cell 0. The blank-tape counts include initialization. The
-prepared-tape counts assume the marks shown. All six counts exclude the halt
-state. See the [NF and NF + Counting release](nf-machines-159-170-181/) and
-the [NF + Cantorian Sets release](nf-cs-bb172/) for the starting states,
-proof scope and replay instructions. The latter also includes two 166-state
-versions on supplied finite proof inputs. The current release gives the scope of the Lean proofs for these state counts.
+The [147-state NF + Cantorian Sets release](nf-cs-bb147/) includes both
+blank-tape tables, the full Lean verification and the finite Mahlo transfer.
+Each machine halts exactly when NF+CS proves a contradiction, equivalently
+when ZFC plus the existence of an n-Mahlo cardinal proves a contradiction
+for some natural number n.
+
+The head starts at cell 0. All counts exclude the halt state.
+The [earlier NF and Counting tables](nf-machines-159-170-181/) and the
+[earlier NF+CS release](nf-cs-bb172/) document the prepared-tape variants
+and their starting conditions.
 
 R. Gutin is the author of these machines and reductions. The results PDF,
 *Choice and Consistency Strength in NF and NFU*, is by R. Gutin and E. Glazer.

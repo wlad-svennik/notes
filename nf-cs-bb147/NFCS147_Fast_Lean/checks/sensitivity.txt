@@ -1,0 +1,2 @@
+Mutations rejected 882
+First detected by {'controller': 712, 'startup': 4, 'engine': 162, 'unique terminal transition': 4}

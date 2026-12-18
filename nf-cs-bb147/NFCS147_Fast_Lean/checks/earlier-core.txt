@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+NFCS.core147_checked :
+  render compact = literalText ∧
+    compact.states = 147 ∧
+      validRows compact = true ∧
+        haltEdges compact = 1 ∧
+          (∀ (q : Nat), q ≤ compact.states → Accessible compact q) ∧
+            compact.fetch 44 0 = { write := false, move := Move.left, next := 147 } ∧
+              (∀ (k : Nat), k ≤ 431118 → (run compact k { q := 0, left := 0, right := 0 }).q ≠ compact.states) ∧
+                (Halts compact { q := 0, left := 0, right := 0 } ↔ Original42.Generated 2)
+'NFCS.Binary.render_exact' does not depend on any axioms
+'NFCS.core147_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Core147 passed

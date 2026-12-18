@@ -1,0 +1,37 @@
+Lean 4.35.0, fast table
+leanchecker EndToEnd passed
+leanchecker Foundation.FirstOrder.SetTheory.FunctionSet passed
+leanchecker Foundation.FirstOrder.SetTheory.NaturalNumberRec passed
+leanchecker Foundation.FirstOrder.SetTheory.Ordinal passed
+leanchecker Foundation.FirstOrder.SetTheory.TransitiveClosure passed
+leanchecker Foundation.FirstOrder.SetTheory.Z.Z passed
+leanchecker Foundation.FirstOrder.SetTheory.ZF.Model passed
+leanchecker Foundation.FirstOrder.SetTheory.ZF.ZF passed
+leanchecker Mahlo passed
+leanchecker NFUAut passed
+leanchecker NFUAutCS passed
+leanchecker NFUAutCant passed
+leanchecker NFUAutModel passed
+leanchecker NFUIAConsistent passed
+leanchecker UltraSet passed
+leanchecker ZFAutData passed
+leanchecker ZFBase passed
+leanchecker ZFChoice passed
+leanchecker ZFClub passed
+leanchecker ZFCollapse passed
+leanchecker ZFDefM passed
+leanchecker ZFFin passed
+leanchecker ZFHull passed
+leanchecker ZFHullAut passed
+leanchecker ZFIdx passed
+leanchecker ZFKDef passed
+leanchecker ZFOrd passed
+leanchecker ZFPart passed
+leanchecker ZFRank passed
+leanchecker ZFRec passed
+leanchecker ZFSkolem passed
+leanchecker ZFSmall passed
+leanchecker ZFTask passed
+leanchecker ZFTup passed
+leanchecker ZFWin passed
+All 35 additional modules passed.

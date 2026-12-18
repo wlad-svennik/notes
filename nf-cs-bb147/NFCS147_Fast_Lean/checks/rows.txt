@@ -1,0 +1,7 @@
+ZCCB*+**+BCB*+**AB**ZC*+B*AC*** ZAAA*+Z***+AZAAZAAA*+Z***+*A*Z***+**AC**AA*+ZC*+** [10, 15, 31, 12, 19, 13, 50] 150
+ZCZ+BC**+**+BZ+BC**+**AB**ZC*+B*AC*** ZAAZ*+Z***+AZAAZAAZ*+Z***+*A*Z***+**AC**AZ*+ZC*+** [10, 15, 37, 12, 19, 13, 50] 156
+147 a5ed904d3403f064c4c2528d5640a23fab645bcca30fe1e98c883fa80b857980 {'steps': 429674, 'state': 127, 'head': -10, 'address': 598, 'ones': 579} {'header': 931, 'raw_minimum': 931, 'observed': 70, 'last': 6}
+{'phases': 3260, 'gates': 3286, 'return_25': 2217, 'return_26': 1042, 'total_steps': 403613, 'longest_phase': 323, 'dummy_L': 22, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2217}
+gate 10 {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Forward 2016
+Reverse 2016

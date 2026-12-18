@@ -1,0 +1,22 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Target EndToEnd
+Table SHA256 a5ed904d3403f064c4c2528d5640a23fab645bcca30fe1e98c883fa80b857980
+493 local Lean modules checked
+
+NFUIAConsistent.lean
+
+Mahlo.lean
+'CompactCS.blank_nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.blank_halts_iff_zfcm_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EndToEnd.lean
+'Published.file_matches' does not depend on any axioms
+'BlankCS.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_halts_iff_zfcm_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker NFUIAConsistent passed
+leanchecker Mahlo passed
+leanchecker EndToEnd passed

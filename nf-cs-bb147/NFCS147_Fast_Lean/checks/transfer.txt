@@ -1,0 +1,67 @@
+{
+  "working_states": 147,
+  "graph_reachable": 147,
+  "halt_state": 147,
+  "machine_sha256": "a5ed904d3403f064c4c2528d5640a23fab645bcca30fe1e98c883fa80b857980",
+  "word_sha256": "1a7f1ce8afc77ab7a4ed416736317f78e47a152aee83f7c8292d4c7d102283b0",
+  "letters": 156,
+  "row_lengths": [
+    10,
+    15,
+    37,
+    12,
+    19,
+    13,
+    50
+  ],
+  "startup": {
+    "steps": 429674,
+    "state": 127,
+    "head": -10,
+    "address": 598,
+    "ones": 579
+  },
+  "controller": {
+    "phases": 3260,
+    "gates": 3286,
+    "return_25": 2217,
+    "return_26": 1042,
+    "total_steps": 403613,
+    "longest_phase": 323,
+    "dummy_L": 22,
+    "dummy_C": 2,
+    "dummy_O": 3,
+    "halt_routes": 1,
+    "instructions": 2217
+  },
+  "short_paths": 10,
+  "test_cases": {
+    "ordinary": 768,
+    "install": 600,
+    "invalid_borrow": 1
+  },
+  "algebra": {
+    "header": 931,
+    "raw_minimum": 931,
+    "observed": 70,
+    "last": 6
+  },
+  "lean_data_checked": [
+    "Literal.lean",
+    "Published.lean",
+    "Gate42.lean",
+    "Image.lean"
+  ]
+}
+Checking 134 Lean modules for Transfer
+25/134 (81 s)
+50/134 (163 s)
+75/134 (280 s)
+100/134 (315 s)
+125/134 (362 s)
+134/134 (373 s)
+'Published.file_matches' does not depend on any axioms
+'Equivalence.generated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.reduced_halts_iff_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.reduced_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.

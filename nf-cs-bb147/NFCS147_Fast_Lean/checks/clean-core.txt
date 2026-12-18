@@ -1,0 +1,74 @@
+{
+  "working_states": 147,
+  "graph_reachable": 147,
+  "halt_state": 147,
+  "machine_sha256": "a5ed904d3403f064c4c2528d5640a23fab645bcca30fe1e98c883fa80b857980",
+  "word_sha256": "1a7f1ce8afc77ab7a4ed416736317f78e47a152aee83f7c8292d4c7d102283b0",
+  "letters": 156,
+  "row_lengths": [
+    10,
+    15,
+    37,
+    12,
+    19,
+    13,
+    50
+  ],
+  "startup": {
+    "steps": 429674,
+    "state": 127,
+    "head": -10,
+    "address": 598,
+    "ones": 579
+  },
+  "controller": {
+    "phases": 3260,
+    "gates": 3286,
+    "return_25": 2217,
+    "return_26": 1042,
+    "total_steps": 403613,
+    "longest_phase": 323,
+    "dummy_L": 22,
+    "dummy_C": 2,
+    "dummy_O": 3,
+    "halt_routes": 1,
+    "instructions": 2217
+  },
+  "short_paths": 10,
+  "test_cases": {
+    "ordinary": 768,
+    "install": 600,
+    "invalid_borrow": 1
+  },
+  "algebra": {
+    "header": 931,
+    "raw_minimum": 931,
+    "observed": 70,
+    "last": 6
+  },
+  "lean_data_checked": [
+    "Literal.lean",
+    "Published.lean",
+    "Gate42.lean",
+    "Image.lean"
+  ]
+}
+Checking 137 Lean modules for Core147
+25/137 (6 s)
+50/137 (14 s)
+75/137 (27 s)
+100/137 (83 s)
+125/137 (116 s)
+137/137 (124 s)
+NFCS.core147_checked :
+  render compact = literalText ∧
+    compact.states = 147 ∧
+      validRows compact = true ∧
+        haltEdges compact = 1 ∧
+          (∀ (q : Nat), q ≤ compact.states → Accessible compact q) ∧
+            compact.fetch 44 0 = { write := false, move := Move.left, next := 147 } ∧
+              (∀ (k : Nat), k ≤ 429674 → (run compact k { q := 0, left := 0, right := 0 }).q ≠ compact.states) ∧
+                (Halts compact { q := 0, left := 0, right := 0 } ↔ Original42.Generated 2)
+'NFCS.Binary.render_exact' does not depend on any axioms
+'NFCS.core147_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.

@@ -1,0 +1,74 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Target Fast147
+Table SHA256 a5ed904d3403f064c4c2528d5640a23fab645bcca30fe1e98c883fa80b857980
+465 local Lean modules checked
+
+Published.lean
+'Published.file_matches' does not depend on any axioms
+'Published.literal' depends on axioms: [Quot.sound]
+
+Startup.lean
+'Boot.startup' does not depend on any axioms
+
+Classic.lean
+'NFCS.Binary.all_accessible' depends on axioms: [propext, Quot.sound]
+'NFCS.Binary.same_halt' depends on axioms: [propext, Quot.sound]
+
+File147.lean
+'NFCS.Binary.render_exact' does not depend on any axioms
+
+Audit147.lean
+'NFCS.Binary.only_stop' does not depend on any axioms
+'NFCS.Binary.at_startup' depends on axioms: [propext, Quot.sound]
+'NFCS.Binary.no_early_stop' depends on axioms: [propext, Quot.sound]
+
+Gate42.lean
+'Gate42.csrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate42.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate42.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate42.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate42.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Numerical.lean
+'Published.file_matches' does not depend on any axioms
+'literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Equivalence.lean
+'Equivalence.generated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Transfer.lean
+'Published.file_matches' does not depend on any axioms
+'Equivalence.generated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.reduced_halts_iff_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.reduced_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PureH.lean
+'CompactCS.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FullH.lean
+'CompactCS.calibration' depends on axioms: [propext, choice, Quot.sound]
+'CompactCS.blank_halts_iff_nfcs_refutes' depends on axioms: [propext, choice, Quot.sound]
+
+Standard.lean
+'NFCS.compact_halts_iff_nfcs_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.compact_nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Fast147.lean
+'NFCS.exact_nfcs_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+NFCS.fast147_checked :
+  render Binary.compact = sourceText ∧
+    Binary.compact.states = 147 ∧
+      validRows Binary.compact = true ∧
+        haltEdges Binary.compact = 1 ∧
+          (∀ q ≤ Binary.compact.states, Accessible Binary.compact q) ∧
+            Binary.compact.fetch 44 0 = { write := false, move := Move.left, next := 147 } ∧
+              (∀ k ≤ 429674, (run Binary.compact k { q := 0, left := 0, right := 0 }).q ≠ Binary.compact.states) ∧
+                (Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗔 ⊢ ⊥) ∧
+                  (¬Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ Entailment.Consistent 𝗡𝗙𝗔)
+'NFCS.fast147_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker File147 passed
+leanchecker Audit147 passed
+leanchecker PureH passed
+leanchecker FullH passed
+leanchecker Standard passed
+leanchecker Fast147 passed
