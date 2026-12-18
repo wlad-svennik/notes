@@ -18,8 +18,10 @@ listed theory proves a contradiction. All counts exclude the halt state.
 | Theory and release | Working states | Verification |
 | --- | ---: | --- |
 | [Pure NF](nf-bb130/) | [130](nf-bb130/Pure_NF_130.tm) | The [full Lean replay](nf-efa-bounds-20261214/formal/reports/nf130-full-theory-build.log) passed, including `PureMachine.checked_machine`. |
-| [NF + full Rosser Axiom of Counting (AxCount)](nf-axcount-bb138/) | [138](nf-axcount-bb138/NF_AxCount_138_Optimized.tm) | [Lean and Nanoda](nf-axcount-bb138/checks/replay.log) checked the proof certificate. |
+| [NF + full Rosser Axiom of Counting (AxCount)](nf-axcount-bb137/) | [137](nf-axcount-bb137/machine.tm) | [Lean 4.35.0 and leanchecker](nf-axcount-bb137/replay.log) verified the blank-tape equivalence. |
 | [NF + full Cantorian Sets (CS)](nf-cs-bb147/) | [147](nf-cs-bb147/NFCS147_Fast.tm) | Lean verified the [finite Mahlo transfer](nf-cs-bb147/README.md#finite-mahlo-transfer) for the fast table and the [earlier table](nf-cs-bb147/NFCS147.tm). |
+
+The earlier [138-state Counting machine](nf-axcount-bb138/) includes a Lean and Nanoda certificate.
 
 Both 147-state machines halt exactly when, for some natural number *n*,
 ZFC plus the existence of an *n*-Mahlo cardinal proves a contradiction.

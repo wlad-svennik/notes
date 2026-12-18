@@ -1,0 +1,23 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking 355 Lean modules for EndToEnd
+25/355 (16 s)
+50/355 (25 s)
+75/355 (40 s)
+100/355 (60 s)
+125/355 (65 s)
+150/355 (72 s)
+175/355 (93 s)
+200/355 (151 s)
+225/355 (311 s)
+250/355 (351 s)
+275/355 (380 s)
+300/355 (410 s)
+325/355 (432 s)
+350/355 (473 s)
+355/355 (484 s)
+'CompactCount.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.
