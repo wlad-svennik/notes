@@ -4,7 +4,7 @@ R. Gutin · 18 December 2026
 
 **There are no propositional connectives and no propositional constants in this calculus.**
 Every proposition is an equation. The calculus has no quantifiers either.
-Its only inference rule is **premise elimination**.
+Its only inference rule is **Pop Premise When Affirmed**.
 
 Consider the axiom schema X.
 
@@ -74,17 +74,17 @@ Here $H(c)$ is a term and $w=w(b,c)$ is the witness term used in L.
 Their exact codes are given below. K, G and L have no premises. F
 and D have one each. Only X has two.
 
-## Premise elimination
+## Pop Premise When Affirmed
 
-If the **first premise** of a sequent has been proved unconditionally,
-we may delete it.
+A proof of $\vdash P$ **affirms** $P$ unconditionally. If $P$ is the
+**first premise** of another sequent, we may **pop** it from the list.
 
 $$
 \frac{\vdash P\qquad P,\Gamma\vdash Q}{\Gamma\vdash Q}
-\qquad\text{(premise elimination)}
+\qquad\text{(Pop Premise When Affirmed)}
 $$
 
-The rule removes one occurrence of $P$ and leaves the remaining
+Each pop removes one occurrence of $P$ and leaves the remaining
 premises in order. As no step adds a premise, every sequent in a
 derivation has at most two premises.
 
@@ -103,11 +103,11 @@ $$
 }{\vdash x=x}.
 $$
 
-Each application of premise elimination removes one copy of $t=x$.
+Each pop removes one copy of $t=x$.
 We use the same K instance twice. No step contracts two
 premises into one. At code zero reflexivity is already the initial sequent.
 
-For positive $x,y$, use $\vdash x=x$ to eliminate the first premise of
+For positive $x,y$, use $\vdash x=x$ to pop the first premise of
 the X instance $x=x,\ x=y\vdash x=y$. This gives the identity sequent
 $x=y\vdash x=y$.
 Reflexivity of the relation and identity for a sequent are different
@@ -123,9 +123,9 @@ suppose we have original proofs of every entry of $\Gamma$ with empty
 antecedent. We claim we can produce an original proof of $\vdash Q$.
 
 Proceed by induction on the extended proof. At an axiom, use the
-supplied proofs to eliminate the premises from left to right. In the
-premise elimination case, the first induction hypothesis supplies a
-proof of the missing first premise.
+supplied proofs to pop the premises from left to right. If the last
+step is a pop, the first induction hypothesis supplies a proof of the
+missing first premise.
 Prepend it to the list of supplied proofs and apply the second
 induction hypothesis. At weakening discard the extra supplied proof,
 at exchange reorder the supplied proofs, and at contraction use one
@@ -173,8 +173,8 @@ requires no implication symbol at all.
 
 For example, take $x=1$ in the proof of reflexivity. Then $H(1)=3$,
 $0\,H(1)$ has code $12$ and $t$ has code $180$. Write
-$p=I(180,1)=33302$ and $q=I(1,1)=8$. Applying premise elimination
-twice to the code of X uses the same proved equation of code $p$ each time.
+$p=I(180,1)=33302$ and $q=I(1,1)=8$. Both pops use the same proof
+of the equation with code $p$.
 
 $$
 E(p,E(p,q))\quad\longmapsto\quad E(p,q)\quad\longmapsto\quad q
@@ -185,7 +185,7 @@ $$
 
 **Proof.** Code $0=I(0,0)$ represents the initial sequent. Substituting
 the definitions into the six schemata gives the six numerical rows
-with the same restrictions. Premise elimination takes the codes $p$
+with the same restrictions. A pop takes the codes $p$
 and $E(p,r)$ to $r$, exactly the numerical detachment step. This proves
 one inclusion by induction on sequent proofs.
 
@@ -197,7 +197,7 @@ sequent has a first premise, uniquely coded by $p$, and the remaining
 sequent has code $r$. In particular $p$ is even. The other induction
 hypothesis gives a derivable sequent of code $p$, which must therefore
 have empty antecedent and conclude that exact first premise.
-Premise elimination now gives the sequent of code $r$.
+We can now pop that premise to obtain the sequent of code $r$.
 
 In particular $C(\vdash 0=1)=I(0,1)=2$. The [Lean archive](Pure_NF_130.zip)
 defines the numerical system in `proof/Gate42.lean`. The theorems
