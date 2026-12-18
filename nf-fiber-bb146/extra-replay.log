@@ -1,0 +1,34 @@
+'CompactCS.one_sided_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_model_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction146.exact_reference' does not depend on any axioms
+'Reduction146.counts' does not depend on any axioms
+'Reduction146.changed_transition' does not depend on any axioms
+'Reduction146.reduction' depends on axioms: [propext, Quot.sound]
+'Reduction146.old_exact' does not depend on any axioms
+'Reduction146.new_exact' does not depend on any axioms
+'Reduction146.word_edit' does not depend on any axioms
+'Reduction146.startup_state' does not depend on any axioms
+replaying HostTerm
+replaying CantorClauses
+replaying TermAlgK
+replaying CutTermK
+replaying CutFmlK
+replaying HostCantor
+replaying TowerCantor
+replaying TowerCantorSound
+replaying InjectionRule146
+replaying IndexLift
+replaying IndexSpace
+replaying GridTail
+replaying DecodeShift
+replaying ShiftSelector
+replaying AllCovered
+replaying NFCSLower146
+replaying InjectionTower146
+replaying Preimage146
+replaying Verified146
+replaying FiniteLevels146
+replaying FiniteMahlo146
+replaying OneSided146
+replaying Reduction146
+Leanchecker passed for all 23 new and amended modules.

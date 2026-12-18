@@ -4,24 +4,45 @@ import argparse, os, sys, subprocess, hashlib, zipfile, shutil
 root = Path(__file__).resolve().parent
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--jobs', type=int, default=2)
-p.add_argument('--target', choices=['Numerical','EndToEnd'],default='EndToEnd')
+p.add_argument('--target', choices=['Numerical','EndToEnd','NFCSLower146','Verified146','FiniteMahlo146'],default='FiniteMahlo146')
 p.add_argument('--prepared',action='store_true',help='use the Mathlib environment already on LEAN_PATH')
 p.add_argument('--out',type=Path,default=root/'build')
 args = p.parse_args()
 if args.jobs < 1: p.error('jobs must be positive')
+digests={}
 for line in (root/'SHA256SUMS').read_text().splitlines():
     h, name = line.split('  ',1)
+    digests[name]=h
     if hashlib.sha256((root/name).read_bytes()).hexdigest()!=h: sys.exit('Digest mismatch for '+name)
 if (root/'machine.tm').read_bytes()!=(root/'proof/machine.tm').read_bytes():sys.exit('Machine mismatch')
 out=args.out.resolve()
 out.mkdir(parents=True,exist_ok=False)
 with zipfile.ZipFile(root/'NF_CS_Full_Lean.zip') as z: z.extractall(out)
 base = out/'NF_CS_Full_Lean'
+# Verify the original support distribution before applying the injection variant.
+manifest = base/'SHA256SUMS'
+inner={}
+for line in manifest.read_text().splitlines():
+    h,name=line.split('  ',1)
+    if hashlib.sha256((base/name).read_bytes()).hexdigest()!=h:
+        sys.exit('Support archive digest mismatch for '+name)
+    inner[name]=h
+overrides={'HostTerm','HostCantor','TowerCantor','TowerCantorSound',
+           'CantorClauses','TermAlgK','CutTermK','CutFmlK'}
+if {f.stem for f in (root/'tower').glob('*.lean')}!=overrides:
+    sys.exit('Unexpected set of replacement modules')
+for module in sorted(overrides):
+    name=module+'.lean'
+    if 'lean/'+name not in inner:sys.exit('Missing original module '+name)
+    shutil.copyfile(root/'tower'/name,base/'lean'/name)
+    inner['lean/'+name]=digests['tower/'+name]
 for f in (root/'proof').iterdir():
     if f.suffix not in ['.lean','.tm']:continue
     target = base/'lean'/f.name
     if target.exists() and f.read_bytes()!=target.read_bytes():sys.exit('Conflicting path '+f.name)
     shutil.copyfile(f,target)
+    inner['lean/'+f.name]=digests['proof/'+f.name]
+manifest.write_text(''.join(h+'  '+name+'\n' for name,h in sorted(inner.items())))
 cmd=[sys.executable,str(base/'replay.py'),args.target,'--jobs',str(args.jobs)]
 if args.prepared or args.target=='Numerical':
     env=os.environ.copy()

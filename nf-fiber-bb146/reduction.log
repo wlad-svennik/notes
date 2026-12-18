@@ -1,0 +1,9 @@
+'Reduction146.exact_reference' does not depend on any axioms
+'Reduction146.counts' does not depend on any axioms
+'Reduction146.changed_transition' does not depend on any axioms
+'Reduction146.reduction' depends on axioms: [propext, Quot.sound]
+'Reduction146.old_exact' does not depend on any axioms
+'Reduction146.new_exact' does not depend on any axioms
+'Reduction146.word_edit' does not depend on any axioms
+'Reduction146.startup_state' does not depend on any axioms
+replaying Reduction146

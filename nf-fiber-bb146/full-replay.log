@@ -1,0 +1,45 @@
+Checking 485 Lean modules for FiniteMahlo146
+25/485 (21 s)
+50/485 (41 s)
+75/485 (82 s)
+100/485 (88 s)
+125/485 (93 s)
+150/485 (102 s)
+175/485 (252 s)
+200/485 (293 s)
+225/485 (391 s)
+250/485 (440 s)
+275/485 (467 s)
+300/485 (506 s)
+325/485 (532 s)
+350/485 (569 s)
+375/485 (612 s)
+400/485 (709 s)
+425/485 (883 s)
+450/485 (930 s)
+475/485 (1326 s)
+485/485 (1421 s)
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halts_iff_some_mahlo_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_all_mahlo_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.verified146' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.
+'CheckWord.ordered' does not depend on any axioms
+'CheckWord.exact_text' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
