@@ -74,6 +74,82 @@ Here $H(c)$ is a term and $w=w(b,c)$ is the witness term used in L.
 Their exact codes are given below. K, G and L have no premises. F
 and D have one each. Only X has two.
 
+## The equality tester
+
+For a positive term code $b$, write $\tau_b=H(b)$ and abbreviate
+application of this tester by
+
+$$
+a\mathbin{\overset{?}{=}}b := \tau_b\,a.
+$$
+
+The distinction is visible in D, with the variables renamed.
+
+$$
+a=b \ \vdash\ (a\mathbin{\overset{?}{=}}b)\,x=x
+$$
+
+On the left, $a=b$ is a proposition. On the right,
+$a\mathbin{\overset{?}{=}}b$ is a **term** that can be applied to $x$.
+The question mark adds no propositional connective.
+
+### Choosing the identity as the default
+
+Now interpret the terms in the application structure built from a model
+of NF. Write $I$ for the identity function in this section, and $K_t$
+for the constant function with value $t$. Thus $I\,x=x$ and $K_t\,x=t$.
+Schema K supplies $K_t$ as $0\,H(t)$ for positive term codes $t$.
+
+The construction lets us fix any element $n$ as the default. When
+$a\ne b$, the tester returns $K_n$, so $(a\mathbin{\overset{?}{=}}b)\,x=n$
+for every $x$. **Here we choose $n=I$.** The tester therefore satisfies
+
+$$
+a\mathbin{\overset{?}{=}}b =
+\begin{cases}
+I   & \text{if } a=b,\\
+K_I & \text{if } a\ne b.
+\end{cases}
+$$
+
+To select between a then-branch $t$ and an else-branch $e$, supply
+$K_t$ first and $e$ second.
+
+$$
+(a\mathbin{\overset{?}{=}}b)\,K_t\,e =
+\begin{cases}
+I\,K_t\,e=K_t\,e=t & \text{if } a=b,\\
+K_I\,K_t\,e=I\,e=e & \text{if } a\ne b.
+\end{cases}
+$$
+
+This explains why the first argument is $K_t$. Supplying $t$ directly
+would give $t\,e$ on success.
+
+The choice $n=I$ belongs to this interpretation. The calculus has no
+symbol for $n$ and D specifies only the successful case. In the
+[Lean archive](Pure_NF_130.zip), `CompactPure.oldAlgebra` in
+`proof/PureNF.lean` takes $n$ as a parameter. The proof of
+`CompactPure.upper` leaves its value arbitrary.
+
+### Reading L in this model
+
+Rename the functions being compared to $a,b$ and write
+$\delta(a,b)=w(a,b)$ for their witness. The same witness is used
+for every $f$. With the restriction $b>0$ on the code, L reads
+
+$$
+\vdash
+\big(a\,\delta(a,b)\mathbin{\overset{?}{=}}b\,\delta(a,b)\big)(f\,a)
+= \big(a\mathbin{\overset{?}{=}}b\big)(f\,b).
+$$
+
+If $a=b$, both tests succeed and the two sides give $f\,a=f\,b$.
+If $a\ne b$, extensionality lets us choose $\delta(a,b)$ externally
+so that $a\,\delta(a,b)\ne b\,\delta(a,b)$. Both tests then fail.
+Each side has supplied just one argument to $K_I$, so both sides
+give $I$.
+
 ## Pop Off a Premise When It's Proven
 
 Once we have proved $P$ unconditionally ($\vdash P$), we may **pop** it
