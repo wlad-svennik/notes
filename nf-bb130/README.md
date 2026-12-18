@@ -4,6 +4,7 @@ R. Gutin · 13 December 2026
 
 This two-symbol Turing machine starts from an entirely zero two-way infinite tape, in state 0 at cell 0. It halts if and only if Quine's pure New Foundations (NF) proves a contradiction, according to the accompanying Lean verification from the original construction package. No AxCount or CS axiom is added to the target theory.
 
+- [The calculus of atomic sequents](SEQUENTS.md) gives the six axiom schemata, the single inference rule and the connection to Paul Hertz's work in the 1920s.
 - [Literal transition table](Pure_NF_130.tm): 130 working states (0–129), 260 transitions, terminal label 130.
 - Unique halt action: `44 0 0 L 130`.
 - All 130 working states are accessible in the transition graph (allowing either read symbol).
@@ -16,7 +17,7 @@ The reduction from 131 states changes the witness from E(c,b) to E(I(b,c), I(b,c
 
 The original full verification package identifies the literal table via `Published.file_matches` and proves the count, validity, unique halt edge, graph accessibility and blank-tape halting equivalence in `PureMachine.checked_machine` (in `proof/EndToEnd.lean`). The reported verification uses Lean 4.35.0 and leanchecker. This is an ambient-metatheory halting equivalence, not a separately established internal arithmetic transfer or a proof of minimality or consistency.
 
-The standalone table published here has been checked against the original archive's table byte-for-byte. The structural checks have been repeated; the full Lean proof was not replayed during this upload. The original PDF (`Pure_NF_130.pdf`) and full Lean archive (`Pure_NF_130.zip`) are not yet included in this GitHub folder; their hashes are recorded so that the original artifacts can be added unchanged. The log is not a substitute for the full proof sources.
+The [construction note](Pure_NF_130.pdf), [full Lean archive](Pure_NF_130.zip) and standalone table are included here. The table matches the one in the archive byte for byte. The [full theory replay log](../nf-efa-bounds-20261214/formal/reports/nf130-full-theory-build.log) records the subsequent check of the Lean development.
 
 ## Attribution
 
