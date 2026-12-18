@@ -4,7 +4,7 @@ R. Gutin · 18 December 2026
 
 **There are no propositional connectives and no propositional constants in this calculus.**
 Every proposition is an equation. The calculus has no quantifiers either.
-Its only inference rule is **Pop Premise When Affirmed**.
+Its only inference rule is **Pop a Premise When Affirmed** (PAPWA).
 
 Consider the axiom schema X.
 
@@ -74,14 +74,14 @@ Here $H(c)$ is a term and $w=w(b,c)$ is the witness term used in L.
 Their exact codes are given below. K, G and L have no premises. F
 and D have one each. Only X has two.
 
-## Pop Premise When Affirmed
+## Pop a Premise When Affirmed
 
 A proof of $\vdash P$ **affirms** $P$ unconditionally. If $P$ is the
 **first premise** of another sequent, we may **pop** it from the list.
 
 $$
 \frac{\vdash P\qquad P,\Gamma\vdash Q}{\Gamma\vdash Q}
-\qquad\text{(Pop Premise When Affirmed)}
+\qquad\text{(PAPWA)}
 $$
 
 Each pop removes one occurrence of $P$ and leaves the remaining
