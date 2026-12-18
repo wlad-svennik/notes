@@ -34,4 +34,9 @@ else:
 
 # This comparison needs only the binary and numerical modules.
 env=dict(os.environ,LEAN_PATH=str(base/'build'))
+if args.target=='Numerical':
+    # The short dependency closure omits the independent serializer.
+    src=base/'lean'
+    subprocess.run(['lean','-j1','-DElab.async=false','-o',str(base/'build/Serialize.olean'),str(src/'Serialize.lean')],env=env,cwd=src,check=True)
+    subprocess.run(['leanchecker','Serialize'],env=env,cwd=src,check=True)
 subprocess.run(['lean','-j1','-DElab.async=false',str(root/'CheckWord.lean')],env=env,cwd=root,check=True)
