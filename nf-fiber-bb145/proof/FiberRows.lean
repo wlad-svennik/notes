@@ -1,0 +1,182 @@
+import Gate42
+namespace Gate42
+open CountUp (I E Letter stack inst F)
+open Weak (Raw finite)
+open Loose (Model real reject bigl bigr termB Pos sig)
+open Tiny (ev atom arrow)
+set_option maxRecDepth 8192
+set_option maxHeartbeats 3000000
+def wit (c : Nat) := E (I c c) (I c c)
+def sample (c : Nat) := E (E 0 c) (E 0 c)
+def argD (c : Nat) := I c (sample c)
+def trial (c x : Nat) := I c (Fresh.tag (I c x))
+def guard (c x : Nat) := Fresh.tst (argD c) (trial c x)
+def left (c x : Nat) := I (guard c x) (I c x)
+def right (c x : Nat) := I (wit c) (Fresh.tag x)
+
+open Cascade (fst snd smaller unI unE)
+
+/- Diagonal separators are dispensable. Even diagonal indices name readers
+   and odd ones name samples. The second projection recovers the selector. -/
+def oddTerm (back : Bool) (u v x y : Nat) : Nat :=
+ if u = 0 then E 0 y
+ else if back then (if v = 0 then E x x else E (snd y) (fst y))
+ else if u = v then E (snd x) (x%2) else E 1 (I y x)
+
+def recode (back : Bool) (n : Nat) : Nat :=
+ if _p : 0<n then
+   if n%2=0 then I (recode back (fst n)) (recode back (snd n))
+   else oddTerm back (fst n) (snd n) (recode back (fst n)) (recode back (snd n))
+ else 0
+termination_by n
+decreasing_by all_goals first | exact (smaller n _p).1 | exact (smaller n _p).2
+
+theorem recode_zero (back) : recode back 0 = 0 := by rw [recode];rfl
+
+theorem recode_I (back x y) :
+    recode back (I x y) = I (recode back x) (recode back y) := by
+ have ⟨p,q,e⟩ := unI x y
+ by_cases z : I x y = 0
+ · have g := CountUp.le_left x y
+   have f := CountUp.le_right x y
+   obtain ⟨rfl,rfl⟩ : x=0 ∧ y=0 := by omega
+   simp only [show I 0 0=0 by rfl,recode_zero]
+ · rw [recode,dite_eq_left (by omega),ite_eq_left e,p,q]
+
+theorem recode_E (back x y) :
+    recode back (E x y) = oddTerm back x y (recode back x) (recode back y) := by
+ have ⟨p,q,e⟩ := unE x y
+ rw [recode,dite_eq_left (by unfold E;omega),ite_eq_right (by omega),p,q]
+
+theorem recode_pos (back n) (p : 0<n) : 0 < recode back n := by
+ rw [recode,dite_eq_left p]
+ split
+ · by_cases a : 0<fst n
+   · exact Nat.zero_lt_of_lt (Tiny.left _ (recode_pos back _ a))
+   by_cases b : 0<snd n
+   · exact Nat.zero_lt_of_lt (Tiny.right _ (recode_pos back _ b))
+   have eq : CountUp.pair (snd n) (fst n) = n/2 := CountUp.pair_unpair _
+   rw [Nat.eq_zero_of_not_pos a,Nat.eq_zero_of_not_pos b] at eq
+   change 0 = n/2 at eq
+   omega
+ · unfold oddTerm
+   split <;> try split
+   all_goals try split
+   all_goals exact Nat.succ_pos _
+termination_by n
+decreasing_by all_goals first | exact (smaller n p).1 | exact (smaller n p).2
+
+theorem recode_tag (back x) : recode back (E 0 x) = E 0 (recode back x) := by
+ rw [recode_E,recode_zero,oddTerm,ite_eq_left rfl]
+
+theorem recode_one (back) : recode back 1 = 1 := by
+ change recode back (E 0 0) = E 0 0
+ rw [recode_tag,recode_zero]
+
+def encode (n : Nat) := if n ≤ 1 then n else recode false n
+theorem encoded (n) : encode n = recode false n := by
+ unfold encode
+ split
+ · rename_i h
+   rcases (show n=0 ∨ n=1 from by omega) with rfl|rfl
+   · exact (recode_zero _).symm
+   · exact (recode_one _).symm
+ · rfl
+
+
+theorem forward (x y) (p : 0<x) (h : x ≠ y) :
+ recode false (E x y) = E 1 (I (recode false y) (recode false x)) := by
+ simp only [recode_E,oddTerm,ite_eq_right (Nat.ne_of_gt p),Bool.false_eq_true,ite_false,ite_eq_right h]
+
+theorem readerCode (x) (p : 0<x) :
+ recode false (wit x) = E (recode false x) 0 := by
+ have e := Nat.ne_of_gt (Nat.zero_lt_of_lt (Tiny.left x p))
+ simp only [wit,recode_E,oddTerm,ite_eq_right e,Bool.false_eq_true,ite_false,ite_true,recode_I,
+    (unI _ _).2.1,(unI _ _).2.2]
+
+theorem sampleCode (x) :
+ recode false (sample x) = E (recode false x) 1 := by
+ have e : E 0 x ≠ 0 := Nat.ne_of_gt (Nat.succ_pos _)
+ unfold sample
+ rw [recode_E,recode_tag]
+ simp only [oddTerm,ite_eq_right e,Bool.false_eq_true,ite_false,ite_true,(unE _ _).2.1,(unE _ _).2.2]
+
+def rel (x y) := Generated (I (encode x) (encode y))
+theorem get (a b c n) (p : 0<c) (q : n ∈ chunk a b c) : Generated n := by
+ apply Generated.row a b c _ p
+ unfold kept
+ split
+ · exact q
+ · exact List.mem_cons_of_mem _ q
+
+private def r0 (x y) := Generated (I x y)
+
+private theorem exchange (x y z) (p : 0<z) (f : r0 x z) (g : r0 x y) : r0 y z :=
+ Generated.det (Generated.det (get x y z (rX x y z) p (by simp [chunk])) g) f
+
+private theorem identity0 (x) (p : 0<x) : r0 x x := by
+ have q : r0 (I (I 0 (E 0 x)) 1) x := get 1 0 x (rK 1 0 x) p (by simp [chunk])
+ exact exchange _ _ _ p q q
+
+private theorem testBack (x u) (p : 0<x) : r0 u (I (Fresh.tst x x) u) := by
+ have q : r0 (I (Fresh.tst x x) u) u :=
+   Generated.det (get u x x (rD u x x) p (by simp [chunk])) (identity0 x p)
+ have t : 0 < I (Fresh.tst x x) u :=
+   Nat.zero_lt_of_lt (Tiny.left _ (Nat.zero_lt_of_lt (Tiny.left x (show 0<Fresh.tag x from Nat.succ_pos _))))
+ exact exchange _ _ _ t (identity0 _ t) q
+
+private theorem selfLens (x t u) (p : 0<x) :
+    r0 (I (Fresh.tst x x) u) (I (Fresh.tst (I x t) (I x t)) u) := by
+ have q := Nat.zero_lt_of_lt (Tiny.left t p)
+ have d : 0 < I (Fresh.tst (I x t) (I x t)) u :=
+   Nat.zero_lt_of_lt (Tiny.left _ (Nat.zero_lt_of_lt (Tiny.left _ (show 0<Fresh.tag (I x t) from Nat.succ_pos _))))
+ exact exchange _ _ _ d (testBack _ _ q) (testBack _ _ p)
+
+theorem rows : Raw rel := by
+ constructor
+ · intro x u p q
+   simp only [Loose.edge,rel,Fresh.constF,Fresh.tag,Fresh.wh,encoded,recode_I,recode_tag,recode_zero]
+   exact Or.inl (get (recode false u) 0 (recode false x) (rK (recode false u) 0 (recode false x)) (recode_pos _ _ p) (by simp [chunk]))
+ · intro x y u p q t
+   by_cases h : x=y
+   · subst y
+     refine Or.inl (Or.inl ?_)
+     simp only [rel,Fresh.deep,Fresh.tst,Fresh.tag,Fresh.wh,encoded,recode_I,recode_tag]
+     exact selfLens _ _ _ (recode_pos _ _ p)
+   simp only [Loose.fork,Loose.edge,rel,Fresh.tst,Fresh.deep,Fresh.tag,Fresh.wh,
+     encoded,recode_I,recode_tag,forward x y p h]
+   exact Or.inl (Or.inr (get (recode false u) (recode false y) (recode false x) (rL (recode false u) (recode false y) (recode false x))
+     (recode_pos _ _ p) (by simp [chunk])))
+ · intro x d e p q
+   simp only [Loose.edge,rel,Fresh.tag,Fresh.wh,encoded,recode_I,recode_tag,recode_one]
+   exact Or.inr (get (recode false e) (recode false d) (recode false x) (rG (recode false e) (recode false d) (recode false x))
+     (recode_pos _ _ p) (by simp [chunk]))
+ · intro x y u p q f g
+   simp only [rel,Fresh.tst,Fresh.tag,Fresh.wh,encoded,recode_I,recode_tag] at f ⊢
+   exact Generated.det (get (recode false u) (recode false y) (recode false x)
+     (rD (recode false u) (recode false y) (recode false x)) (recode_pos _ _ p) (by simp [chunk])) f
+ · intro x y u _ q f _
+   simp only [Loose.edge,rel,encoded,recode_I] at f ⊢
+   exact Or.inl (Generated.det (get (recode false x) (recode false y) (recode false u)
+     (rF (recode false x) (recode false y) (recode false u)) (recode_pos _ _ q) (by simp [chunk])) f)
+ · intro x y u p q f g
+   simp only [rel,encoded] at f g ⊢
+   exact Generated.det (Generated.det (get (recode false x) (recode false y) (recode false u)
+      (rX (recode false x) (recode false y) (recode false u)) (recode_pos _ _ q)
+      (by simp [chunk])) g) f
+theorem complete (no : ¬Generated 2) (l : List (Pos × Pos)) :
+ ∃ U, Rising.Cong sig U ∧ Rising.Laws sig U ∧
+  ¬U (Rising.eye sig) (Rising.K sig (Rising.eye sig)) ∧
+  ∀ a ∈ l, Rising.Split sig U a.1 a.2 :=
+ finite rows no l
+
+theorem csrow (x c : Nat) (p : 0<x) (pc : 0<c) : rel (left c x) (right c x) := by
+ simp only [rel,left,right,guard,trial,argD,Fresh.tst,Fresh.tag,Fresh.wh,
+    encoded,recode_I,recode_tag,readerCode c pc,sampleCode]
+ exact Generated.row (recode false c) 0 (recode false x) (rS (recode false c) 0 (recode false x))
+   (recode_pos _ _ p) (by simp [kept,Nat.ne_of_gt (recode_pos false _ pc)])
+#print axioms csrow
+#print axioms rows
+#print axioms literal
+#print axioms complete
+end Gate42
