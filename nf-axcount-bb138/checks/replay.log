@@ -1,0 +1,85 @@
+Machine SHA-256 424aea7979e6a7f486dce6462011095a13db30d083f1963823646a4a9f52e822
+Export SHA-256 baea6adb71bc789dc94387fcf53d93fb6e4dd7b10d477cd3ebd835ec3c9e5185
+{
+  "lean": {
+    "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "version": "4.35.0"
+  },
+  "exporter": {
+    "name": "lean4export",
+    "version": "3.1.0"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "theorems": [
+    "AxCount138.checked",
+    "AxCount138.consistency",
+    "CountingMachine.blank_halts_iff_counting_refutes",
+    "CountingMachine.blank_nonhalting_iff_consistent",
+    "CountingMachine.checked_machine"
+  ]
+}
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking the export in an empty Lean environment
+Lean default kernel accepts the solution
+Lean kernel replay passed.
+Checking the export with Nanoda
+theorem CountingMachine.checked_machine :
+  And (Eq (NFCS.Binary.Table.states NFCS.Binary.compact) (OfNat.ofNat 138))
+    (And (Eq (NFCS.Binary.validRows NFCS.Binary.compact) Bool.true)
+      (And (Eq (NFCS.Binary.haltEdges NFCS.Binary.compact) (OfNat.ofNat 1))
+        (And
+          (forall (q : Nat),
+          LE.le q (NFCS.Binary.Table.states NFCS.Binary.compact) → NFCS.Binary.Accessible NFCS.Binary.compact q)
+          (Iff
+            (NFCS.Binary.Halts NFCS.Binary.compact
+              (NFCS.Binary.Config.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0)))
+            (FFL.Entailment.Entails FFL.FirstOrder.SetTheory.NFCounting Bot.bot))))) :=
+  _
+
+theorem CountingMachine.blank_halts_iff_counting_refutes :
+  Iff (NFCS.Binary.Halts NFCS.Binary.compact (NFCS.Binary.Config.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0)))
+    (FFL.Entailment.Entails FFL.FirstOrder.SetTheory.NFCounting Bot.bot) :=
+  _
+
+theorem CountingMachine.blank_nonhalting_iff_consistent :
+  Iff
+    (Not
+      (NFCS.Binary.Halts NFCS.Binary.compact (NFCS.Binary.Config.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0))))
+    (FFL.Entailment.Consistent FFL.FirstOrder.SetTheory.NFCounting) :=
+  _
+
+theorem AxCount138.checked :
+  And (Eq (NFCS.Binary.Table.states AxCount138.literal) (OfNat.ofNat 138))
+    (And (Eq (NFCS.Binary.validRows AxCount138.literal) Bool.true)
+      (And (Eq (NFCS.Binary.haltEdges AxCount138.literal) (OfNat.ofNat 1))
+        (And
+          (forall (q : Nat),
+          LE.le q (NFCS.Binary.Table.states AxCount138.literal) → NFCS.Binary.Accessible AxCount138.literal q)
+          (Iff
+            (NFCS.Binary.Halts AxCount138.literal
+              (NFCS.Binary.Config.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0)))
+            (FFL.Entailment.Entails
+              (Union.union FFL.FirstOrder.SetTheory.NewFoundations
+                (Singleton.singleton FFL.FirstOrder.SetTheory.Axiom.counting)) Bot.bot))))) :=
+  _
+
+theorem AxCount138.consistency :
+  Iff
+    (Not (NFCS.Binary.Halts AxCount138.literal (NFCS.Binary.Config.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0))))
+    (FFL.Entailment.Consistent
+      (Union.union FFL.FirstOrder.SetTheory.NewFoundations
+        (Singleton.singleton FFL.FirstOrder.SetTheory.Axiom.counting))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 27577 declarations with no errors
+Nanoda replay passed.

@@ -1,0 +1,83 @@
+{
+  "working_states": 138,
+  "graph_reachable": 138,
+  "halt_state": 138,
+  "machine_sha256": "424aea7979e6a7f486dce6462011095a13db30d083f1963823646a4a9f52e822",
+  "word_sha256": "af6b8de242637a65b91bc2ee689142c94a9d5e63db315d63328e88586191e936",
+  "letters": 130,
+  "row_lengths": [
+    46,
+    12,
+    10,
+    15,
+    20,
+    13,
+    14
+  ],
+  "startup": {
+    "steps": 434088,
+    "state": 127,
+    "head": -10,
+    "address": 598,
+    "ones": 579
+  },
+  "controller": {
+    "phases": 2736,
+    "gates": 2766,
+    "return_25": 1861,
+    "return_26": 874,
+    "longest_phase": 333,
+    "dummy_L": 26,
+    "dummy_C": 2,
+    "dummy_O": 3,
+    "halt_routes": 1,
+    "instructions": 1861
+  },
+  "short_paths": 10,
+  "test_cases": {
+    "ordinary": 768,
+    "install": 600,
+    "invalid_borrow": 1
+  },
+  "algebra": {
+    "header": 931,
+    "raw_minimum": 931,
+    "observed": 70,
+    "last": 6
+  },
+  "lean_data_checked": [
+    "Literal.lean",
+    "Published.lean",
+    "Gate42.lean",
+    "Image.lean"
+  ]
+}
+Checking 352 Lean modules for EndToEnd
+25/352 (19 s)
+50/352 (52 s)
+75/352 (61 s)
+100/352 (70 s)
+125/352 (112 s)
+150/352 (122 s)
+175/352 (140 s)
+200/352 (220 s)
+225/352 (330 s)
+250/352 (379 s)
+275/352 (468 s)
+300/352 (725 s)
+325/352 (759 s)
+350/352 (804 s)
+352/352 (810 s)
+/tmp/ax138/clean/NF_CS_Full_Lean/lean/EndToEnd.lean:25:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.

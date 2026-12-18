@@ -1,0 +1,29 @@
+lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean -j1 -DElab.async=false -o /tmp/ax138/audit/Literal138.olean Literal138.lean
+'AxCount138.identical' does not depend on any axioms
+'AxCount138.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Literal138
+replaying Literal138
+lean -j1 -DElab.async=false -o /tmp/ax138/audit/Audit138.olean Audit138.lean
+AxCount138.checked :
+  literal.states = 138 ∧
+    validRows literal = true ∧
+      haltEdges literal = 1 ∧
+        (∀ q ≤ literal.states, Accessible literal q) ∧
+          (Halts literal { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙 ∪ {Axiom.counting} ⊢ ⊥)
+AxCount138.consistency :
+  ¬Halts literal { q := 0, left := 0, right := 0 } ↔ Entailment.Consistent (𝗡𝗙 ∪ {Axiom.counting})
+'AxCount138.identical' does not depend on any axioms
+'AxCount138.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCount138.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.blank_halts_iff_counting_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Audit138
+replaying Audit138
+leanexport Audit138 -- CountingMachine.checked_machine CountingMachine.blank_halts_iff_counting_refutes CountingMachine.blank_nonhalting_iff_consistent AxCount138.checked AxCount138.consistency
+Export bytes 211088687
+Export SHA-256 baea6adb71bc789dc94387fcf53d93fb6e4dd7b10d477cd3ebd835ec3c9e5185
+{'lean': {'githash': 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc', 'version': '4.35.0'}, 'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'axioms': ['Classical.choice', 'Quot.sound', 'propext'], 'theorems': ['AxCount138.checked', 'AxCount138.consistency', 'CountingMachine.blank_halts_iff_counting_refutes', 'CountingMachine.blank_nonhalting_iff_consistent', 'CountingMachine.checked_machine']}
+Supplemental Lean proofs and export passed.

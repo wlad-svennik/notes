@@ -1,0 +1,4 @@
+NF131 - 38 + 58 - 13 = 138 working states
+Checked 130 program leaves and 9 auxiliary paths.
+Reconstruction matches machine.tm byte for byte.
+SHA-256 424aea7979e6a7f486dce6462011095a13db30d083f1963823646a4a9f52e822

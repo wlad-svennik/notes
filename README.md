@@ -4,13 +4,18 @@ Research notes and computational projects in geometry, linear algebra, automatic
 
 ## NF-family machines
 
-**R. Gutin · NF+CS results updated 18 December 2026**
+**R. Gutin · NF+AxCount and NF+CS results updated 18 December 2026**
 
 | Theory | Blank-tape states | Prepared-tape states | Cells initially set to 1 on the prepared tape |
 | --- | ---: | ---: | --- |
 | NF | [159](nf-machines-159-170-181/fast-starts/NF_159.tm) | [158](nf-machines-159-170-181/prepared/NF_158_One_Mark_6.tm) | +6 |
-| NF + full Rosser Axiom of Counting | [170](nf-machines-159-170-181/fast-starts/NF_AxCount_170.tm) | [169](nf-machines-159-170-181/prepared/NF_AxCount_169_One_Mark.tm) | +1 |
+| NF + full Rosser Axiom of Counting | [138](nf-axcount-bb138/NF_AxCount_138_Optimized.tm) | [169](nf-machines-159-170-181/prepared/NF_AxCount_169_One_Mark.tm) | +1 |
 | NF + full Cantorian Sets | [147](nf-cs-bb147/NFCS147_Fast.tm) | [171](nf-cs-bb172/NF_CS_171_one_mark.tm) | −1 |
+
+The [138-state NF + Counting release](nf-axcount-bb138/) includes the exact
+table, Lean sources and a proof certificate checked by Lean and Nanoda.
+It halts on the blank tape exactly when NF with full Rosser Counting proves
+a contradiction.
 
 The [147-state NF + Cantorian Sets release](nf-cs-bb147/) includes both
 blank-tape tables, the full Lean verification and the finite Mahlo transfer.
