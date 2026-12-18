@@ -25,68 +25,72 @@ to the machine's calculus. NF itself is expressed in first-order logic.
 
 ## Propositions and sequents
 
-Write application by juxtaposition, associating to the left, so that
-$abc=(ab)c$. Every natural number can serve as a term code. The letters
-$a,b,c,f,g,x$ are metavariables for these codes. The machine instantiates
-them when it generates an axiom. There is no separate substitution rule.
+The two **term constants** are $J$ and $A$. Both can occur in function
+position. We write application by juxtaposition, associating to the left,
+so that $a b c=(a b)c$. The letters $a,b,c,f,g,x$ in the schemata stand
+for terms. The machine instantiates them when it generates an axiom.
+There is no separate substitution rule.
 
-A proposition has the form $s=t$. We use the equality sign for the
-single binary relation the machine generates. For example, reflexivity
-requires a proof. There is no built-in rule for replacing equals in
-arbitrary terms.
+Every natural number can serve as a term code. The schemata restrict
+which codes can occur in particular positions. We give the exact
+[encoding](#why-the-same-machine-works) below.
 
-A sequent consists of a finite ordered list of propositions and one
-conclusion. We write $\Gamma\vdash Q$, or just $\vdash Q$ when the list
-is empty. A proof of the latter establishes $Q$ outright.
+A proposition has the form $s=t$. Even reflexivity requires a proof.
+There is no built-in rule for replacing equals in arbitrary terms.
+
+A sequent consists of a finite ordered list of premises and **one**
+conclusion. We write $\Gamma\vdash Q$, or just $\vdash Q$ when the
+list is empty. A proof of the latter establishes $Q$ outright.
 
 Two sequents have special roles.
 
 $$
-\underbrace{\vdash 0=0}_{\text{initial sequent}}
+\underbrace{\vdash J=J}_{\text{initial sequent}}
 \qquad\qquad
-\underbrace{\vdash 0=1}_{\text{halting target}}
+\underbrace{\vdash J=A}_{\text{halting target}}
 $$
 
-The symbols $0$ and $1$ are **term constants**. They can occur in
-function position, as in K and G below. Neither is a proposition.
-The language has no $\top$ or $\bot$. The machine starts with a
-particular equation and searches for another. The significance of
-finding it comes from the theorem relating this search to NF.
+Neither $J$ nor $A$ is a proposition. The language has no $\top$ or
+$\bot$. The machine starts with one equation and searches for another.
+The significance of finding it comes from the theorem relating this
+search to NF.
 
-## Testers and witnesses
+## The equality tester and the separator
 
-For a positive term code $b$, let $\tau_b$ be the equality tester for $b$.
-We write its application to $a$ as
+For a term $b$ of positive code, write $\delta_b$ for the equality
+tester centred at $b$. We write its application to $a$ as
 
 $$
-a\mathbin{\overset{?}{=}}b := \tau_b\,a.
+a\mathbin{\overset{?}{=}}b := \delta_b\ a
 $$
 
 The equation $a=b$ is a **proposition**. The test
-$a\mathbin{\overset{?}{=}}b$ is a **term**. For example, we can apply it
-to $x$ to form $(a\mathbin{\overset{?}{=}}b)\,x$. The question mark
-adds no propositional connective.
+$a\mathbin{\overset{?}{=}}b$ is a **term**. We can apply it to $x$
+to form $(a\mathbin{\overset{?}{=}}b)\ x$. The question mark adds no
+propositional connective.
 
-For $b>0$, the witness term $\delta(a,b)$ supplies a common argument
-for $a$ and $b$ in L. In the NF interpretation, if $a$ and $b$ differ,
-$\delta(a,b)$ is an input on which they disagree.
+For $b$ of positive code, the **separator** $\sigma(a, b)$ supplies
+an input common to $a$ and $b$.
+If $a$ and $b$ are distinct functions in the NF interpretation,
+$\sigma(a, b)$ is an input on which they disagree.
 
 ## The six sequent schemata
 
 In addition to the initial sequent, take all instances of the six rows
 below. The metavariables are local to each row. K, G, L, F and D require
-$b>0$. X requires $a>0$ and $c>0$. All other term codes may be zero.
+$b$ to have positive code. X requires both $a$ and $c$ to have positive
+code. All other parameters are unrestricted.
 
 $$
 \begin{aligned}
-\mathrm K &\qquad & &\vdash 0\,\tau_b\,x=b \\
-\mathrm G & & &\vdash 1\,f\,g\,b=f\,\tau_b\,(g\,b) \\
+\mathrm K &\qquad & &\vdash J\ \delta_b\ x=b \\
+\mathrm G & & &\vdash A\ f\ g\ b=f\ \delta_b\ (g\ b) \\
 \mathrm L & & &\vdash
-  \big(a\,\delta(a,b)\mathbin{\overset{?}{=}}b\,\delta(a,b)\big)(f\,a)
-  =\big(a\mathbin{\overset{?}{=}}b\big)(f\,b) \\
-\mathrm F & & f=g &\vdash f\,b=g\,b \\
-\mathrm D & & a=b &\vdash (a\mathbin{\overset{?}{=}}b)\,x=x \\
-\mathrm X & & a=b,\ a=c &\vdash b=c
+  \big(a\ \sigma(a, b)\mathbin{\overset{?}{=}}b\ \sigma(a, b)\big)(f\ a)
+  =\big(a\mathbin{\overset{?}{=}}b\big)(f\ b) \\
+\mathrm F & & f=g &\vdash f\ b=g\ b \\
+\mathrm D & & a=b &\vdash (a\mathbin{\overset{?}{=}}b)\ x=x \\
+\mathrm X & & a=b,\quad a=c &\vdash b=c
 \end{aligned}
 $$
 
@@ -94,24 +98,30 @@ K, G and L have no premises. F and D have one each. Only X has two.
 In D, proving the equation $a=b$ lets us conclude that the test
 $a\mathbin{\overset{?}{=}}b$ returns its argument $x$.
 
-## Interpreting the tester and witness in NF
+## Interpreting the tester and separator in NF
 
 ### Choosing the identity as the default
 
-Now interpret the terms in the application structure built from a model
-of NF. Write $I$ for the identity function in this section, and $K_t$
-for the constant function with value $t$. Thus $I\,x=x$ and $K_t\,x=t$.
-Schema K supplies $K_t$ as $0\,\tau_t$ for positive term codes $t$.
+In the application structure built from a model of NF, write $I$ for
+the identity function and $K_t$ for the constant function with value
+$t$. Thus $I x=x$ and $K_t x=t$. Schema K says that $J$ converts a
+tester into a constant function. In the model this gives
+
+$$
+J\ \delta_t=K_t
+$$
 
 The construction lets us fix any element $n$ as the default. When
-$a\ne b$, the tester returns $K_n$, so $(a\mathbin{\overset{?}{=}}b)\,x=n$
-for every $x$. **Here we choose $n=I$.** The tester therefore satisfies
+$a\ne b$, the tester returns $K_n$, so $(a\mathbin{\overset{?}{=}}b)\ x=n$
+for every $x$. **Here we choose $n=I$.** The analogy with the Kronecker
+delta is that $\delta_b$ singles out $b$. Its two values here are
+functions.
 
 $$
 a\mathbin{\overset{?}{=}}b =
 \begin{cases}
-I   & \text{if } a=b,\\
-K_I & \text{if } a\ne b.
+I   & \text{if } a=b \\
+K_I & \text{if } a\ne b
 \end{cases}
 $$
 
@@ -119,15 +129,15 @@ To select between a then-branch $t$ and an else-branch $e$, supply
 $K_t$ first and $e$ second.
 
 $$
-(a\mathbin{\overset{?}{=}}b)\,K_t\,e =
+(a\mathbin{\overset{?}{=}}b)\ K_t\ e =
 \begin{cases}
-I\,K_t\,e=K_t\,e=t & \text{if } a=b,\\
-K_I\,K_t\,e=I\,e=e & \text{if } a\ne b.
+I\ K_t\ e=K_t\ e=t & \text{if } a=b \\
+K_I\ K_t\ e=I\ e=e & \text{if } a\ne b
 \end{cases}
 $$
 
 This explains why the first argument is $K_t$. Supplying $t$ directly
-would give $t\,e$ on success.
+would give $t e$ on success.
 
 The choice $n=I$ belongs to this interpretation. The calculus has no
 symbol for $n$ and D specifies only the successful case. In the
@@ -137,22 +147,23 @@ symbol for $n$ and D specifies only the successful case. In the
 
 ### Reading L in this model
 
-On the left, L tests whether $a$ and $b$ agree at $\delta(a,b)$.
-On the right, it tests whether $a$ and $b$ are equal. The witness
-depends only on $a$ and $b$, so the same one works for every $f$.
+The left side tests whether $a$ and $b$ agree at the separator
+$\sigma(a, b)$. The right side tests whether $a$ and $b$ are equal.
+The separator depends only on $a$ and $b$, so the same input works
+for every $f$.
 
 $$
 \vdash
-\big(a\,\delta(a,b)\mathbin{\overset{?}{=}}b\,\delta(a,b)\big)(f\,a)
-= \big(a\mathbin{\overset{?}{=}}b\big)(f\,b).
+\big(a\ \sigma(a, b)\mathbin{\overset{?}{=}}b\ \sigma(a, b)\big)(f\ a)
+=\big(a\mathbin{\overset{?}{=}}b\big)(f\ b)
 $$
 
-If $a=b$, both tests return $I$. The two sides reduce to $f\,a$
-and $f\,b$, which are equal.
+If $a=b$, both tests return $I$. The two sides reduce to $f a$
+and $f b$, which are equal.
 
-If $a\ne b$, extensionality lets us choose $\delta(a,b)$ externally
-so that $a\,\delta(a,b)\ne b\,\delta(a,b)$. Both tests return $K_I$.
-Applying $K_I$ to either $f\,a$ or $f\,b$ gives $I$.
+If $a\ne b$, extensionality lets us choose $\sigma(a, b)$ externally
+so that $a\ \sigma(a, b)\ne b\ \sigma(a, b)$. Both tests return $K_I$.
+Applying $K_I$ to either $f a$ or $f b$ gives $I$.
 
 ## Pop Off a Premise When It's Proven
 
@@ -170,25 +181,26 @@ derivation has at most two premises.
 
 ### An example with two identical premises
 
-We can derive $\vdash x=x$ for every positive code $x$.
-Put $t=0\,\tau_x\,0$. K gives $\vdash t=x$. Since $t$ is positive,
-we may take $a=t$ and $b=c=x$ in X. The resulting proof is
+We can derive $\vdash x=x$ for every term $x$ of positive code.
+Put $t=J\ \delta_x\ J$. Applying K with argument $J$ gives
+$\vdash t=x$. Since $t$ also has positive code, we may take $a=t$
+and $b=c=x$ in X. The resulting proof is
 
 $$
 \frac{
   \vdash t=x
   \qquad
-  \dfrac{\vdash t=x\qquad t=x,\ t=x\vdash x=x}
+  \dfrac{\vdash t=x\qquad t=x,\quad t=x\vdash x=x}
         {t=x\vdash x=x}
-}{\vdash x=x}.
+}{\vdash x=x}
 $$
 
 Each pop removes one copy of $t=x$.
 We use the same K instance twice. No step contracts two
-premises into one. At code zero reflexivity is already the initial sequent.
+premises into one. For $J$ we already have the initial sequent $\vdash J=J$.
 
-For positive $x,y$, use $\vdash x=x$ to pop the first premise of
-the X instance $x=x,\ x=y\vdash x=y$. This gives the identity sequent
+For terms $x$ and $y$ of positive code, use $\vdash x=x$ to pop the first premise of
+the X instance $x=x,\quad x=y\vdash x=y$. This gives the identity sequent
 $x=y\vdash x=y$.
 Reflexivity of the relation and identity for a sequent are different
 statements.
@@ -219,67 +231,98 @@ can never generate.
 
 ## Why the same machine works
 
-Use the two numerical operations from the [construction note](Pure_NF_130.pdf).
-
-$$
-I(x,y)=(x+y)(x+y+1)+2x,\qquad E(x,y)=I(x,y)+1.
-$$
-
-In **term position** the codes are
+Write $\lvert t\rvert$ for the numerical code of a term $t$.
+The [construction note](Pure_NF_130.pdf) uses two numerical operations.
+Here we print them as $\mathsf I$ and $\mathsf E$ to distinguish the
+pairing operation $\mathsf I$ from the identity function $I$.
 
 $$
 \begin{aligned}
-a\,b & = I(a,b),\\
-\tau_b & = E(0,b),\\
-a\mathbin{\overset{?}{=}}b & = I(\tau_b,a)=I(E(0,b),a),\\
-\delta(a,b) & = E(I(a,b),I(a,b)).
+\mathsf I(m,n)&=(m+n)(m+n+1)+2m\\
+\mathsf E(m,n)&=\mathsf I(m,n)+1
 \end{aligned}
 $$
 
-The order in $I(\tau_b,a)$ matters because the tester is applied to $a$.
-The condition $b>0$ keeps $\tau_b$ distinct from the reserved code
-$E(0,0)=1$. It also makes $I(a,b)>0$, so the witness code is distinct
-from every tester code. Since $I(0,0)=0$, applying $0$ to itself
-already gives code $0$.
-
-In **proposition position** write $[s=t]=I(s,t)$. Encode a sequent
-by starting at its conclusion and adding the premises from right to left.
+For the **term codes** below, put $m=\lvert a\rvert$ and
+$n=\lvert b\rvert$. The last three rows assume $n>0$.
 
 $$
 \begin{aligned}
-C(\vdash Q)&=[Q],\\
-C(P,\Gamma\vdash Q)&=E([P],C(\Gamma\vdash Q)).
+\lvert J\rvert &=0\\
+\lvert A\rvert &=1\\
+\lvert a b\rvert &=\mathsf I(m,n)\\
+\lvert\delta_b\rvert &=\mathsf E(0,n)\\
+\lvert a\mathbin{\overset{?}{=}}b\rvert &=\mathsf I(\mathsf E(0,n),m)\\
+\lvert\sigma(a, b)\rvert &=\mathsf E(\mathsf I(m,n),\mathsf I(m,n))
 \end{aligned}
 $$
 
-Thus X has code $E(I(a,b),E(I(a,c),I(b,c)))$. The two occurrences
-of $E$ record two entries in a list. The original description reads
-this number as a right-associated implication. The sequent reading
-requires no implication symbol at all.
+The tester goes first in the code of the test because the application
+is $\delta_b\ a$. When $n>0$, the code of $\delta_b$ differs from the
+reserved code $\mathsf E(0,0)=1$ of $A$. Also $\mathsf I(m,n)>0$,
+so the code of $\sigma(a, b)$ differs from every tester code.
+Since $\mathsf I(0,0)=0$, $J J$ has the same code as $J$.
 
-For example, take $x=1$ in the proof of reflexivity. Then $\tau_1=3$,
-$0\,\tau_1$ has code $12$ and $t$ has code $180$. Write
-$p=I(180,1)=33302$ and $q=I(1,1)=8$. Both pops use the same proof
-of the equation with code $p$.
+For a **proposition**, put $[s=t]=\mathsf I(\lvert s\rvert,\lvert t\rvert)$.
+Encode a **sequent** by starting at its conclusion and adding premises
+from right to left.
 
 $$
-E(p,E(p,q))\quad\longmapsto\quad E(p,q)\quad\longmapsto\quad q
+\begin{aligned}
+C(\vdash Q)&=[Q]\\
+C(P,\Gamma\vdash Q)&=\mathsf E([P],C(\Gamma\vdash Q))
+\end{aligned}
 $$
 
-**Exact correspondence.** The set of numbers generated by
+For example, the code of an instance of X is
+
+$$
+\mathsf E([a=b],\mathsf E([a=c],[b=c]))
+$$
+
+The two occurrences of $\mathsf E$ record two entries in the premise
+list. The original description reads this number as a right-associated
+implication. The sequent reading requires no implication symbol at all.
+
+### The reflexivity example in numbers
+
+Take $x=A$ in the earlier proof. Then $t=J\ \delta_A\ J$.
+The successive codes are
+
+$$
+\begin{aligned}
+\lvert\delta_A\rvert &=\mathsf E(0,1)=3\\
+\lvert J\ \delta_A\rvert &=\mathsf I(0,3)=12\\
+\lvert t\rvert &=\mathsf I(12,0)=180
+\end{aligned}
+$$
+
+Write $p=[t=A]=\mathsf I(180,1)=33302$ and
+$q=[A=A]=\mathsf I(1,1)=8$. Both pops use the same proof of
+$\vdash t=A$.
+
+$$
+\mathsf E(p,\mathsf E(p,q))\quad\longmapsto\quad
+\mathsf E(p,q)\quad\longmapsto\quad q
+$$
+
+### Exact correspondence
+
+**Proposition.** The set of numbers generated by
 `Gate42.Generated` is precisely the set of codes of derivable sequents.
 
-**Proof.** Code $0=I(0,0)$ represents the initial sequent. Substituting
-the term codes into the six schemata gives the six numerical rows.
-For example, L uses the arguments $(f,a,b)$ of `Gate42.rL`, with $b>0$.
-Both occurrences of $\delta(a,b)$ have code $E(I(a,b),I(a,b))$.
-A pop takes the codes $p$
-and $E(p,r)$ to $r$, exactly the numerical detachment step. This proves
-one inclusion by induction on sequent proofs.
+**Proof.** The initial sequent $\vdash J=J$ has code $\mathsf I(0,0)=0$.
+Substituting the term codes into the six schemata gives the six
+numerical rows with exactly the same restrictions. For example, L
+uses the codes of $f$, $a$ and $b$ in that order as the arguments of `Gate42.rL`.
+Both occurrences of $\sigma(a, b)$ have the same code.
+A pop takes the codes $p$ and $\mathsf E(p,r)$ to $r$, exactly
+as in the numerical detachment step. Induction on sequent proofs
+now gives one inclusion.
 
 Conversely, induct on numerical generation. The seed and rows have
 already been accounted for. At detachment the induction hypothesis
-gives a derivable sequent of code $E(p,r)$. Since $I$ and $E$ are
+gives a derivable sequent of code $\mathsf E(p,r)$. Since $\mathsf I$ and $\mathsf E$ are
 injective pairings onto the even and odd numbers respectively, this
 sequent has a first premise, uniquely coded by $p$, and the remaining
 sequent has code $r$. In particular $p$ is even. The other induction
@@ -287,15 +330,16 @@ hypothesis gives a derivable sequent of code $p$, which must therefore
 have empty antecedent and conclude that exact first premise.
 We can now pop that premise to obtain the sequent of code $r$.
 
-In particular $C(\vdash 0=1)=I(0,1)=2$. The [Lean archive](Pure_NF_130.zip)
-defines the numerical system in `proof/Gate42.lean`. The theorems
+The halting target $\vdash J=A$ has code $\mathsf I(0,1)=2$.
+The [Lean archive](Pure_NF_130.zip) defines the numerical system in
+`proof/Gate42.lean`. The theorems
 `PureMachine.table_checked` and `CompactPure.calibration` connect
 generation of 2 to blank-tape halting and to a first-order refutation
 of NF respectively. Combining those results with the correspondence
 above gives
 
 $$
-\boxed{\text{The calculus derives }\vdash 0=1
+\boxed{\text{The calculus derives }\vdash J=A
 \quad\Longleftrightarrow\quad
 \text{NF proves a contradiction.}}
 $$
@@ -318,21 +362,26 @@ In [1929](https://doi.org/10.1007/BF01454856) Hertz distinguished
 *Makrosätze*, containing variables, from *Mikrosätze*, containing
 constants. An example from the historical account by
 [Schroeder-Heister, §6](https://doi.org/10.2178/bsl/1182353872),
-written with our turnstile, illustrates the distinction.
+written with our turnstile and an infix relation $R$, illustrates
+the distinction.
 
 $$
 \begin{aligned}
-R(x,y),\ R(y,z)&\vdash R(x,z)\\
-R(a,b),\ R(b,c)&\vdash R(a,c)
+x\mathrel R y,\quad y\mathrel R z&\vdash x\mathrel R z\\
+a\mathrel R b,\quad b\mathrel R c&\vdash a\mathrel R c
 \end{aligned}
 $$
 
 Here the second line uses particular constants. Compare X with the
-instance $180=1,\ 180=1\vdash 1=1$ from the example above, where the
-numerals stand for term codes. The machine enumerates such instances
-directly. The analogy concerns the passage from schema to instance.
-Hertz's own system imposed further restrictions on the use of
-variables and constants.
+instance used in our numerical example. With $t=J\ \delta_A\ J$ we have
+
+$$
+t=A,\quad t=A\vdash A=A
+$$
+
+The machine enumerates such instances directly. The analogy concerns
+the passage from schema to instance. Hertz's own system imposed further
+restrictions on the use of variables and constants.
 
 The systems differ in how they compose sequents. Hertz treated the
 antecedent as a set. His *Syllogismus* could discharge several premises
@@ -354,5 +403,5 @@ equation is treated as an atom.
 - Samuel R. Buss, [*An Introduction to Proof Theory*](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/handbookI/ChapterI.pdf#page=25),
   §1.3.5, on resolution for Horn clauses.
 - The [earlier numerical calculus](https://github.com/elliotglazer/busy-beaver/blob/0a48d27d6ff5535919a567d3fdd8f3d33e9c9f1b/research-notes/nf132-20261210/predecessor/transfer.md#arithmetic-formulas-and-terms)
-  gives the six rows in implication notation. The witness $\delta(a,b)$ in L
+  gives the six rows in implication notation. The separator $\sigma(a, b)$ in L
   uses the revised 130-state encoding.
