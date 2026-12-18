@@ -1,0 +1,7 @@
+Checking StrongFiber
+'FFL.FirstOrder.FNF.selector_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiberCover
+'FFL.FirstOrder.FNF.of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Interpretation
+'Fiber.interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Supplement and leanchecker passed.

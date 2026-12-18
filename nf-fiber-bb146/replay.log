@@ -1,0 +1,21 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking 291 Lean modules for EndToEnd
+25/291 (4 s)
+50/291 (11 s)
+75/291 (16 s)
+100/291 (18 s)
+125/291 (23 s)
+150/291 (50 s)
+175/291 (56 s)
+200/291 (78 s)
+225/291 (115 s)
+250/291 (149 s)
+275/291 (307 s)
+291/291 (331 s)
+'Fiber.nonhalting_of_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'Fiber.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.

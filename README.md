@@ -32,6 +32,12 @@ covers NF 130, NF+AxCount 141 and NF+CS 149. Its [Lean supplement](nf-efa-bounds
 verifies elementary bounds on proof certificates extracted from halting runs.
 The full EFA argument also relies on written proofs of the arithmetic translations.
 
+### A new combinatory logic
+
+The [146-state machine](nf-fiber-bb146/) runs forever exactly when the seven-rule fiber theory has a model.
+Lean also verifies that nonhalting implies consistency of pure NF and follows from a model of NF with the one-sided surjection principle.
+The comparison with full NF+CS remains open.
+
 ### Historical prepared-tape machines
 
 These earlier machines start with the head at cell 0 and a single 1 on
