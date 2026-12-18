@@ -6,23 +6,6 @@ R. Gutin · 18 December 2026
 Every proposition is an equation. The calculus has no quantifiers either.
 Its only inference rule is **Pop Off a Premise When It's Proven** (POPWIP).
 
-Consider the axiom schema X.
-
-$$
-a=b,\quad a=c\ \vdash\ b=c
-$$
-
-There are three equations here. The comma separates the two premises.
-The turnstile separates the premises from the conclusion. Neither symbol
-forms a new proposition. We can therefore write $P,Q\vdash R$, but
-$P\vdash(Q\vdash R)$ is ill-formed. Only a proposition can be the
-conclusion, and a sequent is a different kind of expression.
-
-This reading gives exactly the proof search performed by the
-[130-state machine](README.md) for Quine's New Foundations (NF).
-It leaves every transition unchanged. The restriction to equations applies
-to the machine's calculus. NF itself is expressed in first-order logic.
-
 ## Propositions and sequents
 
 The two **term constants** are $J$ and $A$. Both can occur in function
