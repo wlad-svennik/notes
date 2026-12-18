@@ -1,0 +1,15 @@
+Checking 120 Lean modules for Numerical
+25/120 (8 s)
+50/120 (21 s)
+75/120 (52 s)
+100/120 (72 s)
+120/120 (120 s)
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CheckWord.ordered' does not depend on any axioms
+'CheckWord.exact_text' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]

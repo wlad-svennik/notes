@@ -1,0 +1,99 @@
+Full 144-state proof with unchanged dependencies from the 146-state build.
+Recheck each module with new source, changed imports or a new machine file.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+machine.tm SHA-256 e242fe85ed6a2062bd5ac965b8497e34029fe165c8ada285b5096c608b2ace2c
+Compiling RisingQuot
+'Rising.Cong.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Chain145
+'Rising145.Stage.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Covers
+Compiling FiberRows
+'Gate42.csrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate42.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate42.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate42.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiberLogic
+'Fiber.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling ArgZero
+'Gate42.jj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiberModel
+'Fiber.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling StrongFiber
+'FFL.FirstOrder.FNF.selector_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Surjection
+Compiling ShiftSelector
+Compiling FiberCover
+'FFL.FirstOrder.FNF.of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Preimage146
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Marked
+Compiling AllCovered
+'FFL.FirstOrder.FNF.FiberShift.all_injecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Filter
+Compiling FromSurjection
+'CompactCS.constructs' depends on axioms: [propext, choice, Quot.sound]
+Compiling EndToEnd
+'Fiber.nonhalting_of_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'Fiber.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Interpretation
+'Fiber.interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling NFCSLower144
+'Fiber.injection_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nfcs_refutation_implies_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Verified144
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling FiniteMahlo144
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halts_iff_some_mahlo_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_all_mahlo_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.verified144' depends on axioms: [propext, Classical.choice, Quot.sound]
+Closure 484 modules. Fresh numerical build 121 additional modules 21 unchanged cached modules 342
+leanchecker FiberRows
+replaying FiberRows
+leanchecker FiberLogic
+replaying FiberLogic
+leanchecker FiberModel
+replaying FiberModel
+leanchecker StrongFiber
+replaying StrongFiber
+leanchecker FromSurjection
+replaying FromSurjection
+leanchecker Verified144
+replaying Verified144
+leanchecker FiniteMahlo144
+replaying FiniteMahlo144
+Verification passed.
