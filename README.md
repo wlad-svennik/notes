@@ -4,32 +4,41 @@ Research notes and computational projects in geometry, linear algebra, automatic
 
 ## NF-family machines
 
-**R. Gutin · NF+AxCount and NF+CS results updated 18 December 2026**
+**Machines and reductions by R. Gutin · Updated 18 December 2026**
 
-| Theory | Blank-tape states | Prepared-tape states | Cells initially set to 1 on the prepared tape |
-| --- | ---: | ---: | --- |
-| NF | [159](nf-machines-159-170-181/fast-starts/NF_159.tm) | [158](nf-machines-159-170-181/prepared/NF_158_One_Mark_6.tm) | +6 |
-| NF + full Rosser Axiom of Counting | [138](nf-axcount-bb138/NF_AxCount_138_Optimized.tm) | [169](nf-machines-159-170-181/prepared/NF_AxCount_169_One_Mark.tm) | +1 |
-| NF + full Cantorian Sets | [147](nf-cs-bb147/NFCS147_Fast.tm) | [171](nf-cs-bb172/NF_CS_171_one_mark.tm) | −1 |
+The companion paper, *Choice and Consistency Strength in NF and NFU*,
+is by R. Gutin and E. Glazer.
 
-The [138-state NF + Counting release](nf-axcount-bb138/) includes the exact
-table, Lean sources and a proof certificate checked by Lean and Nanoda.
-It halts on the blank tape exactly when NF with full Rosser Counting proves
-a contradiction.
+### Current blank-tape machines
 
-The [147-state NF + Cantorian Sets release](nf-cs-bb147/) includes both
-blank-tape tables, the full Lean verification and the finite Mahlo transfer.
-Each machine halts exactly when NF+CS proves a contradiction, equivalently
-when ZFC plus the existence of an n-Mahlo cardinal proves a contradiction
-for some natural number n.
+Each binary machine starts in state 0 at cell 0 on an all-zero, two-way
+infinite tape. Lean verifies that each machine halts if and only if the
+listed theory proves a contradiction. All counts exclude the halt state.
 
-The head starts at cell 0. All counts exclude the halt state.
-The [earlier NF and Counting tables](nf-machines-159-170-181/) and the
-[earlier NF+CS release](nf-cs-bb172/) document the prepared-tape variants
-and their starting conditions.
+| Theory and release | Working states | Verification |
+| --- | ---: | --- |
+| [Pure NF](nf-bb130/) | [130](nf-bb130/Pure_NF_130.tm) | The [full Lean replay](nf-efa-bounds-20261214/formal/reports/nf130-full-theory-build.log) passed, including `PureMachine.checked_machine`. |
+| [NF + full Rosser Axiom of Counting (AxCount)](nf-axcount-bb138/) | [138](nf-axcount-bb138/NF_AxCount_138_Optimized.tm) | [Lean and Nanoda](nf-axcount-bb138/checks/replay.log) checked the proof certificate. |
+| [NF + full Cantorian Sets (CS)](nf-cs-bb147/) | [147](nf-cs-bb147/NFCS147_Fast.tm) | Lean verified the [finite Mahlo transfer](nf-cs-bb147/README.md#finite-mahlo-transfer) for the fast table and the [earlier table](nf-cs-bb147/NFCS147.tm). |
 
-R. Gutin is the author of these machines and reductions. The results PDF,
-*Choice and Consistency Strength in NF and NFU*, is by R. Gutin and E. Glazer.
+Both 147-state machines halt exactly when, for some natural number *n*,
+ZFC plus the existence of an *n*-Mahlo cardinal proves a contradiction.
+
+The [14 December numerical transfer paper](nf-efa-bounds-20261214/NF_EFA_numerical_bounds.md)
+covers NF 130, NF+AxCount 141 and NF+CS 149. Its [Lean supplement](nf-efa-bounds-20261214/formal/)
+verifies elementary bounds on proof certificates extracted from halting runs.
+The full EFA argument also relies on written proofs of the arithmetic translations.
+
+### Historical prepared-tape machines
+
+These earlier machines start with the head at cell 0 and a single 1 on
+an otherwise blank tape.
+
+| Theory | Working states | Start state | Cell set to 1 |
+| --- | ---: | ---: | ---: |
+| [NF](nf-machines-159-170-181/) | [158](nf-machines-159-170-181/prepared/NF_158_One_Mark_6.tm) | 0 | +6 |
+| [NF+AxCount](nf-machines-159-170-181/) | [169](nf-machines-159-170-181/prepared/NF_AxCount_169_One_Mark.tm) | 78 | +1 |
+| [NF+CS](nf-cs-bb172/) | [171](nf-cs-bb172/NF_CS_171_one_mark.tm) | 0 | −1 |
 
 [Proposed edits to the Busy Beaver wiki page Logical independence](wiki/).
 
