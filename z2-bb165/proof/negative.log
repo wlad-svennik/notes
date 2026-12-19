@@ -1,0 +1,2 @@
+machine.tm: b'0 0 1 R 38' changed to b'0 0 0 R 38'. Lean rejected the change in Published.
+word.txt: b'BZ*' changed to b'AZ*'. Lean rejected the change in Verify165.

@@ -52,15 +52,15 @@ an otherwise blank tape.
 
 ## Second-order arithmetic
 
-R. Gutin’s [179-state binary machine](z2-bb179/Z2_179.tm) halts on a blank tape
+R. Gutin’s [165-state binary machine](z2-bb165/Z2_165.tm) halts on a blank tape
 if and only if full second-order arithmetic (Z₂) has a finite refutation.
-The [end-to-end Lean theorem](z2-bb179/proof/source/Verify179.lean) connects the exact
-transition table to an executable refutation checker. All 153 modules passed
-[kernel replay](z2-bb179/proof/verification.log) with Lean 4.35.0.
+The [end-to-end Lean theorem](z2-bb165/proof/source/Verify165.lean) connects all
+330 transitions to an executable refutation checker. All 150 modules passed
+[kernel replay](z2-bb165/proof/verification.log) with Lean 4.35.0.
 
-[Mathematical argument](z2-bb179/Z2_179.pdf) · [Tape simulation](z2-bb179/Tape.md) ·
-[Proof and build instructions](z2-bb179/proof/) · [Lean archive](z2-bb179/Z2_179_EndToEnd_Lean.zip) ·
-[Original verification archive](z2-bb179/Z2_179_Verification.zip)
+[How the machine was reduced](z2-bb165/) · [Twelve rules and proof](z2-bb165/proof/) ·
+[Decoder and finite checks](z2-bb165/proof/decoder/) · [Lean archive](z2-bb165/Z2_165_Lean.zip) ·
+[Earlier 179-state machine, paper and proof](z2-bb179/)
 
 ## Earlier NF machines and interpretation proofs
 
