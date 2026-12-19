@@ -1,0 +1,4 @@
+sha256 5fe6ab12ecd8864b61a9fce2d045caa01ae05f60a1268ffd3491b5b2e059ad34
+blank boot 432108 engine 13 data {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+phases {'phases': 4695, 'gates': 4753, 'return_25': 3199, 'return_26': 1495, 'longest_phase': 333, 'dummy_L': 54, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 3199}
+states 179 symbols 247 [('project', 1), ('collapse', 3), ('right', 1), ('leftproj', 3), ('fixed', 1), ('fork', 0), ('X', 0), ('diag', 2), ('prefix', 1), ('witness', 0), ('assoc', 2), ('code', 2), ('forall', 2), ('off', 3), ('rightproj', 1), ('first', 0)]

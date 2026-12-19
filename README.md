@@ -50,6 +50,16 @@ an otherwise blank tape.
 
 [Proposed edits to the Busy Beaver wiki page Logical independence](wiki/).
 
+## Second-order arithmetic
+
+R. Gutin’s [179-state binary machine](z2-bb179/Z2_179.tm) starts on a blank tape.
+The [16-rule calculus](z2-bb179/Z2_179.pdf) and [tape argument](z2-bb179/Tape.md)
+give the equivalence between halting and inconsistency of full second-order arithmetic (Z₂).
+The [verification package](z2-bb179/) includes the finite controller replay and Lean proofs
+of selected algebraic and comprehension results. The full equivalence still uses written proofs.
+
+[Download the verification archive](z2-bb179/Z2_179_Verification.zip).
+
 ## Earlier NF machines and interpretation proofs
 
 [Browse the interpretability and equiconsistency proofs](nf-bb192/interpretations/) for NF, FunctionNF, CombNF, M, MAC, M+H and NFU + Infinity. The [theorem index](nf-bb192/SET-THEORY-PROOFS.md) identifies the statements and their formal scope.

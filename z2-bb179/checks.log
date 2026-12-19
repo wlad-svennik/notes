@@ -1,0 +1,21 @@
+Exact arithmetic schemata and artifact checks passed.
+sha256 5fe6ab12ecd8864b61a9fce2d045caa01ae05f60a1268ffd3491b5b2e059ad34
+blank boot 432108 engine 13 data {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+phases {'phases': 4695, 'gates': 4753, 'return_25': 3199, 'return_26': 1495, 'longest_phase': 333, 'dummy_L': 54, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 3199}
+mode 30 working states 179 rows 16 symbols 247
+Exact table and row comparison passed.
+best symbols 247 fork occurrences plus header 249
+Distinct subtrees 103 distinct (state,subtree) pairs 103
+States at forks 86 auxiliary only 0 total 86
+States with multiple subtrees 17 crossing lengths [(1, 354), (3, 93), (5, 36), (7, 14), (9, 1)]
+Distinct forks 103 1-only 46 0-only 51 edges 30
+Matching size 17 cover size 17 restricted floor 86
+Cover ((((*+)(**))Z)(Z+)) (((*+)(**))(B(C*))) (((ZA)((Z(*+))(*+)))(C*)) ((*(CA))(*+)) ((*+)A) ((B*)((C(B(*+)))*)) ((B*)A) ((Z(*+))A) ((Z(C*))(*(Z+))) ((Z(C*))+) (*A) (B*) (Z((C(B(*+)))*)) (Z((Z+)((*(*+))((C(B(*+)))*)))) (Z(*+)) (Z(C*)) (ZA)
+Explored 1 partial, 0 blocked and 0 potentially better.
+Optimal in the fixed-tree acyclic relay model at 86 decoder states.
+86 12 [29] [67]
+sha256 5fe6ab12ecd8864b61a9fce2d045caa01ae05f60a1268ffd3491b5b2e059ad34
+blank boot 432108 engine 13 data {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+phases {'phases': 4695, 'gates': 4753, 'return_25': 3199, 'return_26': 1495, 'longest_phase': 333, 'dummy_L': 54, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 3199}
+Matched saved table at 179 working states.
+All finite checks passed.

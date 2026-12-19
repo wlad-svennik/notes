@@ -1,0 +1,152 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{blueink}{HTML}{174767}
+\definecolor{teal}{HTML}{006B65}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A 179-state machine for second-order arithmetic},pdfauthor={R. Gutin}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blueink} R. Gutin \quad / \quad Second-order arithmetic}
+\fancyhead[R]{\small\color{blueink}19 December 2026}
+\fancyfoot[L]{\small\color{teal}Research notes \quad $\cdot$ \quad 179 working states}
+\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\headline}[1]{{\LARGE\bfseries\color{blueink}#1\par}\smallskip}
+\newcommand{\parthead}[1]{\par\medskip{\large\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\NF}{\mathrm{NF}}
+\newcommand{\pr}[2]{\langle #1,#2\rangle}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\It}{\mathsf T}
+\newcommand{\cov}{\mathrm{Cov}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\headline{A 179-state machine for $Z_2$}
+\textbf{Claim.} On a blank two-way binary tape, \file{Z2\_179.tm} halts if and only if full second-order arithmetic is syntactically inconsistent. Here $Z_2$ is the two-sorted theory with induction and full impredicative comprehension. Its models may be nonstandard. This is an external mathematical equivalence. No optimality or internal formalization of the entire equivalence is claimed.
+
+The main saving comes from using one name $\Q(a)$ in two ways. Applied as a function it tests all possible inputs. Used as data it records the values of $a$ on a smaller domain. We only require congruence in the argument of an application.
+
+\parthead{The numerical calculus}
+Put $P(x,y)=(x+y)(x+y+1)/2+y$, $I(x,y)=2P(y,x)$ and $E(x,y)=I(x,y)+1$. In term position write $xy=I(x,y)$, associating left, and $[x,y]=E(x,y)$. Thus $00=0$ and $[0,0]=1$ as numerical names. Use the abbreviations
+\[
+\begin{aligned}
+ Hx&=0x,&d(x,y,t)&=1[[x,y],t],& K(c)&=[0,c0],\\
+ \Q(a)&=[0,[a,0]],& W(a,c)&=[0,ac], & (L,R)&=([0,01],[0,11]) .
+\end{aligned}
+\]
+In formula position $u\sim v$ has code $I(u,v)$ and a premise $p$ followed by a conclusion $q$ has code $E(p,q)$. Start with $0$ and all instances below. The sole inference detaches $q$ from $E(p,q)$ and $p$. Two premises are curried in the displayed order. The target $2=I(0,1)$ says $0\sim1$.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Role & Schema, with $c>0$ and $a,b\ge0$ unless indicated\\
+\midrule
+Common source & $c\sim a,\ c\sim b\ \vdash\ a\sim b$\\
+Application & $a\sim c\ \vdash\ ba\sim bc$\\
+Composition & $(ab)c\sim a(bc)$\\
+Prefix & $K(c)a\sim[c,a]$\\
+Left projection & $L[c,a]\sim c$\\
+Right projection & $R[c,a]\sim a$\\
+Pointwise pairs & $[c,a]b\sim[cb,ab]$\\
+Diagonal & $d(c,c,a)\sim a$\\
+Identification & $d(c,a,bc)\sim d(c,a,ba)$\\
+Zero & $d(c,a,0)\sim0$\\
+Witness & $\Q(a)c\sim H(a[c,W(a,c)])$\\
+Universal test & $d(\Q(a)c,0,a[c,b])\sim0$\\
+Pair preservation & $H[c,a]\sim[Hc,Ha]$\\
+Fixed point & $H1\sim1$\\
+Reading & $1[\Q(a),Hc]\sim a(Hc)$\\
+First coordinate & $c\sim a\ \vdash\ [c,b]\sim[a,b]\quad (a>0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Some unconditional equations appear reversed on tape. The right projection always points to $a$. The next page justifies the other reversals. The even part of the generated set is precisely the least relation satisfying these Horn rules. Every generated odd formula is a row with premises still to discharge, by induction and the unique decoding of $E$.
+\newpage
+\headline{From non-generation to equality}
+Suppose $2$ is absent. Interpret $\sim$ literally by generation of the even code. Every name $x$ has a positive proxy $e(x)=R[1,x]$ with $e(x)\sim x$. Applying the common-source rule to this premise repeated gives $x\sim x$. On positive names the rule now gives symmetry and transitivity. In particular it permits either orientation of an equation between positive names.
+
+If $x\sim y$ and $y>0$, application gives $K(1)x\sim K(1)y$. By the prefix row, all four names involved are positive and $[1,x]\sim[1,y]$. Apply $R$ to get $e(x)\sim e(y)$. If $y=0$ and $x>0$, use $x\sim0$ and $x\sim x$ to infer $0\sim x$, then use the preceding argument and positive symmetry. The case $x=y=0$ is immediate. Thus
+\[
+                         x\sim y\quad\Longleftrightarrow\quad e(x)\sim e(y).
+\]
+For the reverse implication take $e(x)$ as common source to get $e(y)\sim x$, then $e(y)$ as common source to get $x\sim y$. This proves equivalence globally. Application in the argument now preserves equivalence even with a zero right endpoint, by symmetry or reflexivity. We can use either orientation of every unconditional equality.
+
+\parthead{Points and maps}
+Take the quotient $V$ of names by this relation. Write $\bar a$ for a point and $m_a(\bar b)=\overline{ab}$ for the map of a raw name $a$. The two points $\bar0,\bar1$ differ. Define pairing on positive representatives by $[\bar c,\bar a]=\overline{[c,a]}$. The prefix row gives congruence in the second coordinate, allowing zero there too. The final rule gives congruence in the first coordinate.
+Both projections work, so pairing is injective. The first coordinate of a numerical pair must be positive when we interpret it as a pair. In particular the numerical name $[0,0]=1$ need not denote the pair of the two zero points.
+
+Composition gives $m_{ab}=m_a\circ m_b$ by testing on positive representatives. The maps of $LK(c)$ and $RK(c)$ are the constant $\bar c$ and the identity. Every map therefore has a positive name by composition with this identity. Pointwise pairing holds for a positive first name since $cb$ is then positive. Consequently the family of maps is closed under pairing and composition. We never infer $m_a=m_b$ merely from $\bar a=\bar b$.
+
+\parthead{A quotient giving exact tests}
+Take a maximal congruence for pairing and all these maps that keeps $\bar0,\bar1$ apart. It exists by unions of chains, starting from equality. Equivalently, enumerate all pairs of points and at each step enlarge the congruence to identify that pair if possible while preserving separation. Call the resulting quotient $D$ and write $0,1$ for its distinguished points. The equations on points descend. In particular $H=m_0$ satisfies $H0=0$ and $H^2=H$, from $00=0$ and composition.
+\newpage
+\headline{How the calculus gets comprehension}
+Write $d(x,y,t)=m_1([[x,y],t])$ on points, and $j(x)=[x,0]$. We claim
+\[
+           B(x,y)=d(j(x),j(y),1)=
+           \begin{cases}1&x=y,\\0&x\ne y.\end{cases}
+\]
+The diagonal rule gives the first case. Fix distinct $x,y$ and let $g(t)=d(j(x),j(y),t)$. Put $u\approx v$ when $g(F(u))=g(F(v))$ for every unary term context $F$ built from the input, arbitrary point constants, pairing and our maps. This is a congruence. Precompose the contexts for maps and each argument of pairing in turn.
+
+For every such $F$ the map $F\circ L$ is represented, by structural induction starting with the left projection. Apply identification at $j(x),j(y)$ with this map. It gives $g(F(x))=g(F(y))$, hence $x\approx y$. By maximality the new congruence must identify $0,1$, since otherwise its pullback would be strictly larger and still separate them. Use the identity context to get $g(1)=g(0)=0$. This completes the claim. We require no law for arbitrary off-diagonal outputs of the gate.
+
+\parthead{The role of the witness}
+For every map $f=m_a$ we have
+\[
+       m_{\Q(a)}(x)=0\quad\Longleftrightarrow\quad
+       \forall y\in D\ \ f([x,y])=0 .
+\]
+For the forward direction use the universal-test row and the diagonal rule. For the converse take any positive representative $c$ of $x$. The witness row gives the left side by taking $y$ to be the point of $W(a,c)$ and using $H0=0$. The witness may depend on the representative.
+
+\parthead{Compiling point formulas}
+Use zero for success. A term can be evaluated whenever its variables are supplied by represented maps of the environment. Equality of $u,v$ is tested by $B(B(u,v),0)$. Negation of a test $t$ is $B(t,0)$, and conjunction compares the pair of results with the pair of zeros for equality. To bind one more variable, change the environment from $x$ to $[x,y]$. Compose the old variable maps with $L$ and use $R$ for $y$. The displayed equivalence implements universal quantification. This proves the compilation assertion for all first-order formulas in the point language, including arbitrary point parameters and fixed map symbols.
+
+Use the definable domain $S=\{[Hu,Hv]:u,v\in D\}$. It is closed under pairing since $H$ is idempotent and distributes over pairs. On $S$ the free input is recovered by the map $[L,R]$. Put
+\[
+                       E_0(k,x)\ \Longleftrightarrow\ m_1([k,x])=0 .
+\]
+Every point-definable subclass of $S$ has a code. Compile a test $m_a$ for it. For $x\in S$ we have $Hx=x$, so reading at the point $k$ of $\Q(a)$ yields $m_a(x)$. The same holds for relations on finite tuples from $S$ using nested pairs. Injective pairing makes the tuple encoding unambiguous.
+\newpage
+\headline{Recovering arithmetic and building a model}
+Use $z=[0,0]$ and $s(x)=[1,x]$ on $S$. Both constructions land in $S$ since $H0=0$ and $H1=1$. The projections give injectivity of $s$ and exclusion of $z$ from its range. Let $N$ be the intersection of the coded subclasses of $S$ that contain $z$ and are closed under $s$. This is a point formula, quantifying over codes in $D$. It gives induction on $N$ for every point formula by the coding result.
+
+For $x\in N$, obtain the graph of $n\mapsto x+n$ as the intersection of all coded relations on $N^2$ containing $(z,x)$ and closed under $(n,u)\mapsto(s(n),s(u))$. This intersection $G$ is itself definable and coded. The seed together with the image of $G$ under the step is a closed subrelation, hence equals $G$. Induction gives existence and uniqueness at each $n$. Repeat with seed $(z,z)$ and step $(n,u)\mapsto(s(n),u+x)$ to define multiplication. These are the recursion equations of arithmetic. Induction supplies the predecessor property as well.
+
+Use as sets the actual traces $\{x\in N:E_0(k,x)\}$ for all $k\in D$. Translate set equality extensionally and set quantification by quantification over codes. Every two-sorted formula thus translates to a point formula invariant under equal traces. Coding its truth set on $N$ proves full comprehension, even with bound set variables. We have obtained a model of $Z_2$.
+
+\parthead{Conversely, start with any model of $Z_2$}
+Work internally with its finite binary trees having leaves $0$, $1$ or a tagged set of numbers. Each tree has a canonical single-set description, using a numerical shape with leaf tags and separate numerical columns for the set leaves, with unused columns empty. The shape may be nonstandard. Pure trees, with only the first two kinds of leaf, have numerical indices. Pairing forms a node. Projections return zero at leaves. Define $H$ by changing each set leaf to $1$. It preserves pairs, is idempotent, and $Hu=0$ exactly when $u=0$.
+
+Define the single operation $m_1$ on $[p,t]$. If $p=[x,y]$, return $t$ when $x=y$ and zero otherwise. If $p$ is a set leaf and $t$ is pure, read column $\operatorname{index}(t)$ of that set as a tree description, returning the tree when valid. Return zero in all remaining cases. The two branches have disjoint tags.
+
+Every fixed parameter-definable total map $f$ has a table $k_f$ on pure inputs. By comprehension put $(i,j)$ in the set exactly when bit $j$ of the canonical description of $f$ at pure index $i$ is present. This uses a separate instance for each fixed definition. It requires no internal truth predicate.
+\newpage
+\headline{The two uses of a name}
+For each fixed $f$, define $q_f(x)$ as the least-indexed nonzero value among $H(f([x,y]))$ as $y$ varies, or zero if there is none. This map is definable by the least-number principle in the model. For each actual use of a witness choose externally some $y$ realizing this value. In the zero case any $y$ works. We have selected a numerical \emph{output} uniformly, so there is no appeal to an internal operation choosing a set witness.
+
+Assign to each external numerical name $n$ a point $v_n$ and a definable map $m_n$ by recursion. The points at $0,1$ are the corresponding leaves, and their maps are $H$ and the reader above. For $I(a,b)>0$ use $v_{ab}=m_a(v_b)$ and $m_{ab}=m_a\circ m_b$. The exceptional $00=0$ is compatible because $H0=0$ and $H^2=H$. For $[c,a]$ with $c>0$ use the pair of points and pointwise pair of maps.
+
+Among the remaining names, $L,R$ act by projection. The map of $K(c)$ sends $x$ to $[v_c,x]$.  The name $\Q(a)$ has point the set leaf $k_{m_a}$ and map $q_{m_a}$. The point at $W(a,c)$ is the external witness just described at $v_c$. Unspecified points and maps may default to zero. The positive second argument in $ac$ separates witness labels from $K(c)$, and odd inner codes distinguish $\Q$. Projection labels can also be witness labels since they specify different components. All recursive dependencies use smaller names. Thus every row holds for equality of points. In particular identification is automatic when the compared points coincide and otherwise returns zero on both sides. Detachment preserves truth, and the two leaves differ. Therefore $2$ is absent. First-order completeness for the two-sorted axioms finishes the calibration.
+
+\parthead{Exact postfix program}
+\small
+The register program reads the rows below in order. The letters \file{A,B,C,Z} push $a,b,c,0$. A star combines the previous and current terms by $I$ and a plus increments the current term. The last row excludes $a=0$. The accompanying tape proof accounts for that restriction.
+\begin{center}\footnotesize
+\begin{tabular}{@{}rl@{\qquad}rl@{}}
+\toprule
+1&\texttt{ZCB*+*ZC*ZB**+*}&9&\texttt{ZCZ**+B*CB*+*}\\
+2&\texttt{Z+CB*+AB**+*Z+CB*+AC**+**}&10&\texttt{ZAZ*+*+C*ZACZAC**+*+***}\\
+3&\texttt{BC*AB*AC***+}&11&\texttt{ABC**AB*C**}\\
+4&\texttt{CZZZ+**+CB*+**}&12&\texttt{AZC**Z+ZAZ*+*+ZC**+**}\\
+5&\texttt{Z+ZZ+**}&13&\texttt{ZZ+ZAZ*+*+C*Z*+ACB*+**+**}\\
+6&\texttt{CA*+B*CB*AB**+*}&14&\texttt{ZZ+CB*+Z*+**}\\
+7&\texttt{CA*CB*AB**+*+}&15&\texttt{ZZ+Z+**+CB*+*B*}\\
+8&\texttt{AZ+CC*+A*+**}&16&\texttt{CA*CB*+AB*+**+}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Verification.} The archive contains the derivation from the blank tape, executable finite checks and Lean proofs of selected algebraic steps. The model constructions and composition of the entire argument remain mathematical proofs on paper.
+\end{document}

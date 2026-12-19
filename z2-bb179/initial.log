@@ -1,0 +1,2 @@
+'Z2Initial.Raw.equivalence' depends on axioms: [propext, Quot.sound]
+'Z2Initial.Raw.action' depends on axioms: [propext, Quot.sound]

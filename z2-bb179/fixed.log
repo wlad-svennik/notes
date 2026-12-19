@@ -1,0 +1,7 @@
+'Z2Fixed.Data.counted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z2Fixed.Data.universal' does not depend on any axioms
+'Z2Fixed.Data.normalized' does not depend on any axioms
+'Z2Fixed.Formula.respects' does not depend on any axioms
+'Z2Fixed.Formula.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z2Fixed.Formula.comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z2Fixed.fixed_comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
