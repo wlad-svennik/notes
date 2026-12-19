@@ -52,19 +52,14 @@ an otherwise blank tape.
 
 ## Second-order arithmetic
 
-R. Gutin’s [158-state candidate](z2-bb158/) reaches its checkpoint from blank tape.
-Lean verifies [the exact machine against its calculus](z2-bb158/proof/source/Numerical.lean)
-and [halting implies a finite Z₂ refutation](z2-bb158/proof/logic/Transfer.lean).
-The [converse](z2-bb158/proof/Transfer.md) has a written argument and partial Lean verification.
-
-R. Gutin’s [159-state binary machine](z2-bb159/Z2_159.tm) halts on a blank tape
+R. Gutin’s [158-state binary machine](z2-bb158/Z2_158.tm) halts on a blank tape
 if and only if full two-sorted second-order arithmetic (Z₂) has a finite refutation.
-The [end-to-end Lean theorem](z2-bb159/proof/source/Verify159.lean) connects all
-318 transitions to an executable refutation checker. All 147 modules passed
-[kernel replay](z2-bb159/proof/verification.log) with Lean 4.35.0.
+The [end-to-end Lean theorem](z2-bb158/proof/source/Verify158.lean) connects the
+exact 316 transitions to an executable refutation checker. All 147 modules passed
+[kernel replay](z2-bb158/proof/verification.log) with Lean 4.35.0.
 
-[How the machine was reduced](z2-bb159/) · [Ten rules and proof](z2-bb159/proof/) ·
-[Lean archive](z2-bb159/Z2_159_Lean.zip) · [Why a different 158-state trial failed](z2-bb159/proof/search/) ·
+[Ten rules and proof](z2-bb158/proof/) · [Proof of the converse](z2-bb158/proof/Transfer.md) ·
+[Lean archive](z2-bb158/Z2_158_Lean.zip) · [159 states](z2-bb159/) ·
 [160 states](z2-bb160/) · [165 states](z2-bb165/) · [179 states, paper and proof](z2-bb179/)
 
 ## Earlier NF machines and interpretation proofs

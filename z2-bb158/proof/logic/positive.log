@@ -1,4 +1,0 @@
-'Positive158.act' depends on axioms: [propext, Quot.sound]
-'Positive158.zero_unique' depends on axioms: [propext, Quot.sound]
-'Positive158.separated' depends on axioms: [propext, Quot.sound]
-replaying Positive

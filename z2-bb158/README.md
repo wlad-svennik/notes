@@ -1,7 +1,9 @@
-# Z₂ in 158 states — candidate
+# Z₂ in 158 states
 
 R. Gutin · 19 December 2026
 
-[Machine](Z2_158.tm) · [Rules and verification](proof/) · [Lean archive](Z2_158_Lean.zip) · [Written converse](proof/Transfer.md)
+The [158-state binary machine](Z2_158.tm) halts on a blank tape if and only if full two-sorted second-order arithmetic has a finite refutation.
 
-The 158-state machine reaches its checkpoint after 430,128 steps from blank tape. Lean proves that it halts exactly when its ten rules generate 2. Lean also proves that halting implies a finite refutation of second-order arithmetic. The converse has a written argument with some Lean lemmas. The [159-state version](../z2-bb159/) retains the complete end-to-end Lean proof.
+[Z158.end_to_end](proof/source/Verify158.lean) connects the literal text of all 316 transitions to an [executable refutation checker](proof/source/Certificate158.lean). The machine and its 177-symbol program are unchanged from the candidate. The [new proof](proof/Transfer.md) supplies the missing direction from refutation to halting.
+
+[Ten rules and reproduction instructions](proof/) · [Lean archive](Z2_158_Lean.zip) · [Kernel replay](proof/verification.log) · [Mutation tests](proof/negative.log) · [Previous 159-state machine](../z2-bb159/)

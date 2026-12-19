@@ -1,4 +1,4 @@
-"""Clean build of the 158-state trial to its numerical calculus with Lean 4.35.0."""
+"""Clean build of the complete Z2_158 verification with Lean 4.35.0."""
 import concurrent.futures as futures
 import graphlib
 import hashlib
@@ -36,7 +36,7 @@ def inputs():
         print(file, "SHA-256", digest, flush=True)
     modules = {f.stem: f.read_text(encoding="utf-8") for f in SRC.glob("*.lean")}
     graph = {}
-    todo = ["Numerical"]
+    todo = ["Verify158"]
     while todo:
         name = todo.pop()
         if name in graph:
@@ -87,11 +87,17 @@ def build(graph):
 
 
 def audit():
-    text = (OUT / "Numerical.log").read_text()
-    print(text, flush=True)
-    if "sorryAx" in text or "'Z158.table_checked'" not in text:
-        raise SystemExit("Unexpected theorem dependencies")
+    text = (OUT / "Verify158.log").read_text(encoding="utf-8")
+    print(text, end="", flush=True)
+    for name in EXPECTED:
+        expected = f"'Z158.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        if expected not in text.splitlines():
+            raise SystemExit(f"Unexpected dependencies for {name}")
+    for name in ("roundtrip", "word_matches"):
+        if f"'Z158.{name}' does not depend on any axioms" not in text.splitlines():
+            raise SystemExit(f"Unexpected dependencies for {name}")
     print("Axiom audit passed.", flush=True)
+
 
 def replay(graph):
     # Limit peak memory by releasing imported environments between batches.
