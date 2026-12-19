@@ -52,14 +52,14 @@ an otherwise blank tape.
 
 ## Second-order arithmetic
 
-R. Gutin’s [158-state binary machine](z2-bb158/Z2_158.tm) halts on a blank tape
+R. Gutin’s [155-state binary machine](z2-bb155/Z2_155.tm) halts on a blank tape
 if and only if full two-sorted second-order arithmetic (Z₂) has a finite refutation.
-The [end-to-end Lean theorem](z2-bb158/proof/source/Verify158.lean) connects the
-exact 316 transitions to an executable refutation checker. All 147 modules passed
-[kernel replay](z2-bb158/proof/verification.log) with Lean 4.35.0.
+The [end-to-end Lean theorem](z2-bb155/proof/source/Verify155.lean) connects the
+exact 310 transitions to an executable refutation checker. All 147 modules passed
+[kernel replay](z2-bb155/proof/verification.log) with Lean 4.35.0.
 
-[Ten rules and proof](z2-bb158/proof/) · [Proof of the converse](z2-bb158/proof/Transfer.md) ·
-[Lean archive](z2-bb158/Z2_158_Lean.zip) · [159 states](z2-bb159/) ·
+[Ten rules and proof](z2-bb155/proof/) · [Proof of the converse](z2-bb155/proof/Transfer.md) ·
+[Lean archive](z2-bb155/Z2_155_Lean.zip) · [158 states](z2-bb158/) · [159 states](z2-bb159/) ·
 [160 states](z2-bb160/) · [165 states](z2-bb165/) · [179 states, paper and proof](z2-bb179/)
 
 ## Earlier NF machines and interpretation proofs
