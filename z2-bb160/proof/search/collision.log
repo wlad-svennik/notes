@@ -1,0 +1,5 @@
+'Z160.World.shared_tag' does not depend on any axioms
+'Z160.World.trial_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.World.range_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.World.projection_ne_quantifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Collision

@@ -1,0 +1,17 @@
+Exact word and table match, 160 states, 320 transitions.
+SHA-256 7012875c40604c4b4542cbf606999463498bbd88043a3e142bee52df26f123bd
+Startup {'steps': 431118, 'state': 127, 'head': -10, 'address': 598, 'ones': 579}
+Register tests 13 {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 3481, 'gates': 3520, 'return_25': 2372, 'return_26': 1108, 'longest_phase': 351, 'dummy_L': 35, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2372}
+selected symbols 179 fork occurrences plus header 181
+Reset uses existing fork 7 ((Z+)*)
+One separate comparison state required by the template.
+Distinct subtrees 81 distinct (state,subtree) pairs 81
+States at forks 66 auxiliary only 1 total 67
+States with multiple subtrees 15 crossing lengths [(1, 267), (3, 58), (5, 28), (7, 9)]
+Distinct forks 81 1-only 36 0-only 40 edges 23
+Matching size 15 cover size 15 restricted floor 66
+Cover (((+(*+))(Z*))((*(B(C*)))A)) (((+(*+))(Z*))(Z*)) ((*(B(C*)))+) ((C(*+))A) ((CA)(*(B(C*)))) ((CA)*) ((CA)+) ((Z(C*))+) (+(*+)) (C(*+)) (CA) (Z(((Z+)*)(((CA)+)(+((Z(*+))(**)))))) (Z(*+)) (Z(C*)) (Z+)
+Explored 1 partial, 0 blocked and 0 potentially better.
+Optimal in the fixed-tree acyclic relay model at 67 decoder states.
+Replay passed.

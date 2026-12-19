@@ -1,0 +1,13 @@
+Rejected trial. Physical layout only, 159 states.
+CZ+*A*BC*+Z+*AZ*+Z*+*+Z**
+BC*ABC*+*+Z*A**+
+BA*BC*+*+Z*CA*BC*+*+Z**
+BC*+A*ZZ+*CAZ*+Z*+**+*+Z*Z*
+CB*CA*BA**+*+
+BA*BC**+BAC*+**
+CAC*+Z+Z*+Z*+**
+BCA**BC*A**
+CA*Z*+C*+A*Z+*CAZ*+Z*+**
+CA*BA*+BZC****+
+Startup {'steps': 431118, 'state': 127, 'head': -10, 'address': 598, 'ones': 579}
+Controller {'phases': 3600, 'gates': 3640, 'return_25': 2452, 'return_26': 1147, 'longest_phase': 351, 'dummy_L': 36, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2452}

@@ -1,0 +1,312 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+machine.tm SHA-256 08ea4e774b3698030ed8755ee6b96b5e80fe7504a192954b174c47fc8106c571
+word.txt SHA-256 a804f77a2207380672ebe28f797695877eb4ea8216c4ed6d557e5541933c5c54
+1/147  0.3s  Literal
+2/147  0.7s  Boot
+3/147  0.9s  BinaryTM
+4/147  1.0s  Compose
+5/147  1.4s  Unary
+6/147  2.1s  Local
+7/147  2.7s  Blocks
+8/147  3.4s  Route
+9/147  3.9s  Progress
+10/147  4.4s  File
+11/147  4.9s  Trail00
+12/147  5.1s  Scanner
+13/147  5.9s  Graph
+14/147  6.6s  Trace
+15/147  7.3s  Image
+16/147  7.8s  Seed
+17/147  8.5s  Short
+18/147  9.5s  Trail01
+19/147  9.5s  Install
+20/147  10.0s  Range
+21/147  14.0s  Trail02
+22/147  19.3s  Slice00
+23/147  23.4s  Slice01
+24/147  27.8s  Slice02
+25/147  31.3s  Slice03
+26/147  36.8s  Slice04
+27/147  40.2s  Slice05
+28/147  44.6s  Slice06
+29/147  49.2s  Slice07
+30/147  52.9s  Slice08
+31/147  57.2s  Slice09
+32/147  61.1s  Slice10
+33/147  65.0s  Slice11
+34/147  68.9s  Slice12
+35/147  73.7s  Slice13
+36/147  77.1s  Slice14
+37/147  81.6s  Slice15
+38/147  85.0s  Slice16
+39/147  88.8s  Slice18
+40/147  88.9s  Slice17
+41/147  89.5s  Closed
+42/147  90.0s  Transit
+43/147  92.9s  Trail03
+44/147  94.3s  Trail04
+45/147  97.0s  Trail05
+46/147  98.7s  Trail06
+47/147  101.0s  Trail07
+48/147  102.9s  Trail08
+49/147  104.9s  Trail09
+50/147  106.6s  Trail10
+51/147  108.9s  Trail11
+52/147  110.2s  Trail12
+53/147  112.6s  Trail13
+54/147  113.7s  Trail14
+55/147  116.3s  Trail15
+56/147  117.4s  Trail16
+57/147  120.3s  Trail17
+58/147  121.2s  Trail18
+59/147  124.7s  Trail19
+60/147  125.4s  Trail20
+61/147  127.5s  Trail22
+62/147  128.2s  Published
+63/147  128.6s  Trail21
+64/147  128.9s  Startup
+65/147  129.4s  Origin
+66/147  129.8s  Physical
+67/147  130.5s  Language
+68/147  131.2s  Rising
+69/147  132.6s  Words
+70/147  133.1s  Correct
+71/147  134.0s  Cursor
+72/147  135.0s  Micro
+73/147  135.4s  Move
+74/147  136.1s  Reentry
+75/147  136.5s  Duple
+76/147  137.1s  Unpair
+77/147  137.7s  Pair
+78/147  138.2s  Ops
+79/147  138.9s  Observe
+80/147  139.4s  Reset
+81/147  139.9s  Count
+82/147  140.3s  MicroShort
+83/147  142.3s  Ground
+84/147  143.1s  Compact160
+85/147  144.5s  Sound160
+86/147  145.3s  Complete160
+87/147  146.2s  Define160
+88/147  146.9s  Pair160
+89/147  147.6s  Points160
+90/147  148.3s  Read160
+91/147  148.8s  Letters
+92/147  149.7s  Emitter
+93/147  150.4s  Tiles
+94/147  150.5s  Classic
+95/147  150.9s  Compare
+96/147  151.7s  Projection
+97/147  151.7s  Cascade
+98/147  152.2s  Fresh
+99/147  152.6s  Quartic
+100/147  152.6s  Retrieve
+101/147  153.2s  Bridge
+102/147  153.4s  CascadeWord
+103/147  154.3s  Z2Fixed
+104/147  154.4s  CascadeProof
+105/147  154.7s  Z2Initial
+106/147  155.1s  CascadeCanon
+107/147  155.7s  CascadeSelector
+108/147  156.5s  Raw
+109/147  157.1s  Formula
+110/147  157.1s  Loose
+111/147  157.7s  LooseRetrieve
+112/147  158.3s  LooseBridge
+113/147  158.9s  LooseRaw
+114/147  159.8s  Weak143
+115/147  160.6s  Gate42
+116/147  161.2s  Port133
+117/147  161.5s  FromRows
+118/147  162.5s  Universe160
+119/147  163.2s  Arithmetic160
+120/147  164.0s  Batch
+121/147  164.1s  Lower
+122/147  164.7s  Commands
+123/147  165.2s  Dispatch
+124/147  165.6s  Realize160
+125/147  165.7s  Clock
+126/147  166.2s  Quant160
+127/147  166.4s  Prefix
+128/147  167.0s  Start133
+129/147  167.4s  Actions133
+130/147  167.6s  Launch
+131/147  168.2s  March133
+132/147  168.2s  Correspondence
+133/147  169.1s  Bands133
+134/147  169.5s  Compile133
+135/147  169.7s  Carry133
+136/147  170.1s  Join133
+137/147  170.2s  Store133
+138/147  170.7s  Late133
+139/147  171.5s  Ready133
+140/147  172.1s  Numerical
+141/147  172.6s  Backward
+142/147  173.2s  EndToEnd
+143/147  173.8s  Standard160
+144/147  174.2s  Certificate160
+145/147  174.7s  Conventional160
+146/147  186.1s  Literal160
+147/147  187.0s  Verify160
+All project modules compiled.
+'Z160.word_matches' does not depend on any axioms
+'Z160.roundtrip' does not depend on any axioms
+'Z160.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.halts_of_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.refutation_of_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.halts_iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.nonhalting_iff_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.nonhalting_iff_extensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.never_reaches_160' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed.
+Replaying all project modules with leanchecker.
+replaying Letters
+replaying Bridge
+replaying Compose
+replaying Unary
+replaying Published
+replaying Cursor
+replaying Retrieve
+replaying Boot
+replaying Correct
+replaying Fresh
+replaying Literal
+replaying BinaryTM
+replaying Language
+replaying Rising
+replaying Words
+replaying Cascade
+replaying Z2Fixed
+replaying Z2Initial
+replaying Trail09
+replaying Trail10
+replaying Trail11
+replaying Trail12
+replaying Trail13
+replaying Trail14
+replaying Trail15
+replaying Trail16
+replaying Trail17
+replaying Trail18
+replaying Trail19
+replaying Trail20
+replaying Trail21
+replaying Trail22
+replaying Local
+replaying Classic
+replaying Micro
+replaying Ground
+replaying Complete160
+replaying Projection
+replaying CascadeWord
+replaying Startup
+replaying Blocks
+replaying Move
+replaying Compact160
+replaying Sound160
+replaying Emitter
+replaying Trail00
+replaying Trail01
+replaying Trail02
+replaying Trail03
+replaying Trail04
+replaying Trail05
+replaying Trail06
+replaying Trail07
+replaying Trail08
+replaying Raw
+replaying Graph
+replaying Points160
+replaying CascadeSelector
+replaying File
+replaying Scanner
+replaying Pair160
+replaying CascadeCanon
+replaying Progress
+replaying Tiles
+replaying Define160
+replaying Quartic
+replaying CascadeProof
+replaying Route
+replaying Reentry
+replaying Duple
+replaying Unpair
+replaying Pair
+replaying Slice10
+replaying Slice11
+replaying Slice12
+replaying Slice13
+replaying Slice14
+replaying Slice15
+replaying Slice16
+replaying Slice17
+replaying Slice18
+replaying LooseRetrieve
+replaying Seed
+replaying Ops
+replaying Range
+replaying Loose
+replaying Formula
+replaying Trace
+replaying Image
+replaying Read160
+replaying Closed
+replaying LooseBridge
+replaying Origin
+replaying Short
+replaying Compare
+replaying Observe
+replaying Reset
+replaying Count
+replaying Slice00
+replaying Slice01
+replaying Slice02
+replaying Slice03
+replaying Slice04
+replaying Slice05
+replaying Slice06
+replaying Slice07
+replaying Slice08
+replaying Slice09
+replaying Compile133
+replaying Arithmetic160
+replaying Quant160
+replaying Batch
+replaying Start133
+replaying Actions133
+replaying Join133
+replaying Universe160
+replaying Realize160
+replaying Port133
+replaying FromRows
+replaying Gate42
+replaying Physical
+replaying Weak143
+replaying Transit
+replaying LooseRaw
+replaying Install
+replaying MicroShort
+replaying Standard160
+replaying Conventional160
+replaying EndToEnd
+replaying Backward
+replaying Numerical
+replaying Correspondence
+replaying Ready133
+replaying Launch
+replaying Late133
+replaying Prefix
+replaying Store133
+replaying Clock
+replaying Carry133
+replaying Dispatch
+replaying Bands133
+replaying Lower
+replaying Commands
+replaying March133
+replaying Verify160
+replaying Literal160
+replaying Certificate160
+Kernel replay passed.

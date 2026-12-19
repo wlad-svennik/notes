@@ -1,0 +1,4 @@
+38 left slots, 48 right slots, 33 eligible pairs
+20 disjoint pairs in the layout, 20 vertices covering every edge
+66 tree states plus 1 comparison state gives 67 decoder states.
+Cover on side 1 ((((CA)*)(BA))(*+)) (((+(*+))(Z*))((*(B(C*)))A)) (((+(*+))(Z*))(Z*)) (((CA)*)(BA)) ((*(B(C*)))+) ((*+)(((*+)(BA))(*(B(C*))))) ((C(*+))A) ((CA)*) ((CA)+) ((Z(C*))+) ((Z+)*) (*(B(C*))) (*+) (+(*+)) (B(C*)) (C(*+)) (Z(((Z+)*)(((CA)+)(+((Z(*+))(**)))))) (Z(*+)) (Z(C*)) (Z+)
