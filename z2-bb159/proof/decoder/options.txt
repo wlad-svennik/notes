@@ -1,0 +1,10 @@
+CA*CB*AB**+*+ CB*CA*BA**+*+
+BCA**BC*A** ACB**AC*B** BC*A*BCA*** AC*B*ACB***
+BC*+Z+*+Z*C* AC*+Z+*+Z*C* CBC*+Z+*+Z** CAC*+Z+*+Z** BC*+Z++*+Z*C* AC*+Z++*+Z*C* CBC*+Z++*+Z** CAC*+Z++*+Z** AC*+Z+*+Z*C* BC*+Z+*+Z*C* CAC*+Z+*+Z** CBC*+Z+*+Z**
+BAC*+*BA*BC**+* ABC*+*AB*AC**+* BA*BC**+BAC*+** AB*AC**+ABC*+**
+BC*ABC*+*+Z*A**+ AC*BAC*+*+Z*B**+
+BA*BC*+*+Z*CA*BC*+*+Z** AB*AC*+*+Z*CB*AC*+*+Z** CA*BC*+*+Z*BA*BC*+*+Z** CB*AC*+*+Z*AB*AC*+*+Z**
+CA+Z*+*CA*Z*+C*+A*Z+** CB+Z*+*CB*Z*+C*+B*Z+** CA*Z*+C*+A*Z+*CA+Z*+** CB*Z*+C*+B*Z+*CB+Z*+**
+BC*+A*ZZ+*CA+Z*+**+*+Z*Z* AC*+B*ZZ+*CB+Z*+**+*+Z*Z* ZBC*+A*ZZ+*CA+Z*+**+*+Z** ZAC*+B*ZZ+*CB+Z*+**+*+Z** BC*+A*Z++CA+Z*+**+*+Z*Z* AC*+B*Z++CB+Z*+**+*+Z*Z* ZBC*+A*Z++CA+Z*+**+*+Z** ZAC*+B*Z++CB+Z*+**+*+Z**
+BC*+Z+*AZ*+Z*+*+Z*CZ+*A** AC*+Z+*BZ*+Z*+*+Z*CZ+*B** CZ+*A*BC*+Z+*AZ*+Z*+*+Z** CZ+*B*AC*+Z+*BZ*+Z*+*+Z** BC*+Z+*ZC*Z*+*+Z*BZ+*C** AC*+Z+*ZC*Z*+*+Z*AZ+*C** BZ+*C*BC*+Z+*ZC*Z*+*+Z** AZ+*C*AC*+Z+*ZC*Z*+*+Z** BC*+Z+*ZA*+Z*+*+Z*CZ+*A** AC*+Z+*ZB*+Z*+*+Z*CZ+*B** CZ+*A*BC*+Z+*ZA*+Z*+*+Z** CZ+*B*AC*+Z+*ZB*+Z*+*+Z** BC*+Z+*AA*+Z*+*+Z*CZ+*A** AC*+Z+*BB*+Z*+*+Z*CZ+*B** CZ+*A*BC*+Z+*AA*+Z*+*+Z** CZ+*B*AC*+Z+*BB*+Z*+*+Z** BC*+Z+*CZ*+Z*+*+Z*BZ+*C** AC*+Z+*CZ*+Z*+*+Z*AZ+*C** BZ+*C*BC*+Z+*CZ*+Z*+*+Z** AZ+*C*AC*+Z+*CZ*+Z*+*+Z** BC*+Z+*ZC*+Z*+*+Z*BZ+*C** AC*+Z+*ZC*+Z*+*+Z*AZ+*C** BZ+*C*BC*+Z+*ZC*+Z*+*+Z** AZ+*C*AC*+Z+*ZC*+Z*+*+Z** BC*+Z+*CC*+Z*+*+Z*BZ+*C** AC*+Z+*CC*+Z*+*+Z*AZ+*C** BZ+*C*BC*+Z+*CC*+Z*+*+Z** AZ+*C*AC*+Z+*CC*+Z*+*+Z** BC*+Z+*ZA+*Z*+*+Z*CZ+*A** AC*+Z+*ZB+*Z*+*+Z*CZ+*B** CZ+*A*BC*+Z+*ZA+*Z*+*+Z** CZ+*B*AC*+Z+*ZB+*Z*+*+Z** BC*+Z+*ZC+*Z*+*+Z*BZ+*C** AC*+Z+*ZC+*Z*+*+Z*AZ+*C** BZ+*C*BC*+Z+*ZC+*Z*+*+Z** AZ+*C*AC*+Z+*ZC+*Z*+*+Z**
+CA*BA*+BZC****+ CA*BZC**BA*+**+ CA*BC*+BZA****+ CA*BZA**BC*+**+ AC*BA*+BZC****+ AC*BZC**BA*+**+ AC*BC*+BZA****+ AC*BZA**BC*+**+

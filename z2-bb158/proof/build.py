@@ -1,0 +1,113 @@
+"""Clean build of the 158-state trial to its numerical calculus with Lean 4.35.0."""
+import concurrent.futures as futures
+import graphlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "source"
+OUT = Path(os.environ.get("ZOUT", ROOT / "build")).resolve()
+ENV = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=str(OUT))
+JOBS = int(os.environ.get("NJ", "1"))
+HASHES = {
+    "machine.tm": "e64118fdc3561363c737daa6e2f7b305f931463bf9480594c87d058637ec2882",
+    "word.txt": "db6fecd7845d30185b09f170329838dd7a35fc27a05296712565ce3cf1eade62",
+}
+IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)", re.M)
+EXPECTED = (
+    "table_checked", "halts_of_refutation", "refutation_of_halts", "checked_machine",
+    "halts_iff_certificate", "nonhalting_iff_model", "nonhalting_iff_extensional",
+    "end_to_end", "never_reaches_158",
+)
+
+
+def inputs():
+    version = subprocess.check_output(["lean", "--version"], cwd=ROOT, text=True).strip()
+    print(version, flush=True)
+    for file, expected in HASHES.items():
+        digest = hashlib.sha256((SRC / file).read_bytes()).hexdigest()
+        if digest != expected:
+            raise SystemExit(f"Input mismatch in {file}")
+        print(file, "SHA-256", digest, flush=True)
+    modules = {f.stem: f.read_text(encoding="utf-8") for f in SRC.glob("*.lean")}
+    graph = {}
+    todo = ["Numerical"]
+    while todo:
+        name = todo.pop()
+        if name in graph:
+            continue
+        graph[name] = [i for i in IMPORT.findall(modules[name]) if i in modules]
+        todo.extend(graph[name])
+    if set(modules) != set(graph):
+        raise SystemExit(f"Unreferenced files: {sorted(set(modules)-set(graph))}")
+    return graph
+
+
+def compile_module(name):
+    # Every project module is always elaborated anew, including the three
+    # input-file readers. No .olean is supplied in the distribution.
+    log = OUT / f"{name}.log"
+    with log.open("w", encoding="utf-8") as stream:
+        process = subprocess.run(
+            ["lean", "-j1", "-DElab.async=false", "-o", str(OUT / f"{name}.olean"),
+             str(SRC / f"{name}.lean")],
+            cwd=SRC, env=ENV, stdout=stream, stderr=subprocess.STDOUT,
+        )
+    text = log.read_text(encoding="utf-8")
+    if process.returncode or "sorryAx" in text or "declaration uses `sorry`" in text:
+        raise SystemExit(f"{name} failed ({process.returncode})\n{text[-2000:]}")
+
+
+def build(graph):
+    order = graphlib.TopologicalSorter(graph)
+    order.prepare()
+    waiting = []
+    running = {}
+    count = 0
+    start = time.monotonic()
+    with futures.ThreadPoolExecutor(JOBS) as pool:
+        while order.is_active():
+            waiting.extend(order.get_ready())
+            while waiting and len(running) < JOBS:
+                name = waiting.pop()
+                running[pool.submit(compile_module, name)] = name
+            finished, _ = futures.wait(running, return_when=futures.FIRST_COMPLETED)
+            for task in finished:
+                name = running.pop(task)
+                task.result()
+                count += 1
+                order.done(name)
+                print(f"{count}/{len(graph)}  {time.monotonic()-start:.1f}s  {name}", flush=True)
+    print("All project modules compiled.", flush=True)
+
+
+def audit():
+    text = (OUT / "Numerical.log").read_text()
+    print(text, flush=True)
+    if "sorryAx" in text or "'Z158.table_checked'" not in text:
+        raise SystemExit("Unexpected theorem dependencies")
+    print("Axiom audit passed.", flush=True)
+
+def replay(graph):
+    # Limit peak memory by releasing imported environments between batches.
+    modules = list(graphlib.TopologicalSorter(graph).static_order())
+    print("Replaying all project modules with leanchecker.", flush=True)
+    for start in range(0, len(modules), 18):
+        batch = modules[start:start + 18]
+        subprocess.run(["leanchecker", "--verbose", *batch], cwd=SRC, env=ENV, check=True)
+    print("Kernel replay passed.", flush=True)
+
+
+if __name__ == "__main__":
+    graph = inputs()
+    OUT.mkdir(exist_ok=True, parents=True)
+    (OUT / "dependencies.json").write_text(json.dumps(graph, indent=2))
+    build(graph)
+    audit()
+    if os.environ.get("REPLAY", "1") == "1":
+        replay(graph)

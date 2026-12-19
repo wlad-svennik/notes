@@ -1,0 +1,16 @@
+Exact word and table match, 159 states, 318 transitions.
+SHA-256 452444fe3805de29a40f3868eb0b655d5890efa6e958ac0f96054851eea077db
+Startup {'steps': 431118, 'state': 127, 'head': -10, 'address': 598, 'ones': 579}
+Register tests 13 {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 3480, 'gates': 3520, 'return_25': 2371, 'return_26': 1108, 'longest_phase': 351, 'dummy_L': 36, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2371}
+selected symbols 178 fork occurrences plus header 180
+Reset uses existing fork 7 ((Z+)*)
+One separate comparison state required by the template.
+Distinct subtrees 79 distinct (state,subtree) pairs 79
+States at forks 65 auxiliary only 1 total 66
+States with multiple subtrees 14 crossing lengths [(1, 270), (3, 77), (5, 16)]
+42 left slots, 42 right slots, 25 eligible pairs
+19 disjoint pairs in the layout, 19 vertices covering every edge
+65 tree states plus 1 comparison state gives 66 decoder states.
+Cover on side 1 ((((*+)(BA))(*(B(C*))))(+((*+)(Z*)))) ((((CA)*)(BA))(*+)) ((*(B(C*)))+) ((CA)*) ((CA)+) ((Z(*+))((*+)(Z*))) ((Z(C*))+) (*(B(C*))) (*+) (+((*+)(Z*))) (B(C*)) (B*) (C(((Z+)*)A)) (C(*+)) (CA) (Z(((Z+)*)(((CA)+)((Z(*+))(**))))) (Z(*+)) (Z(C*)) (Z+)
+Replay passed.

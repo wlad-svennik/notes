@@ -1,0 +1,6 @@
+Initialized controller {'phases': 3480, 'gates': 3520, 'return_25': 2371, 'return_26': 1108, 'longest_phase': 333, 'dummy_L': 36, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2371}
+Register tests 13 {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+After 49 steps, state 127 at -13 with every cell at or left of the head blank.
+After 22 more steps, the same invariant holds ten cells to the left.
+No cell right of the starting head position is read in the block.
+The trial never leaves this repeating sequence to begin the proof search.

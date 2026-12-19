@@ -1,0 +1,6 @@
+Exact word and table match, 158 states, 316 transitions.
+SHA-256 e64118fdc3561363c737daa6e2f7b305f931463bf9480594c87d058637ec2882
+Startup {'steps': 430128, 'state': 127, 'head': -10, 'address': 598, 'ones': 579}
+Register tests 13 {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 3441, 'gates': 3484, 'return_25': 2345, 'return_26': 1095, 'longest_phase': 333, 'dummy_L': 39, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2345}
+Replay passed.
