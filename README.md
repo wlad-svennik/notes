@@ -52,13 +52,15 @@ an otherwise blank tape.
 
 ## Second-order arithmetic
 
-R. Gutin’s [179-state binary machine](z2-bb179/Z2_179.tm) starts on a blank tape.
-The [16-rule calculus](z2-bb179/Z2_179.pdf) and [tape argument](z2-bb179/Tape.md)
-give the equivalence between halting and inconsistency of full second-order arithmetic (Z₂).
-The [verification package](z2-bb179/) includes the finite controller replay and Lean proofs
-of selected algebraic and comprehension results. The full equivalence still uses written proofs.
+R. Gutin’s [179-state binary machine](z2-bb179/Z2_179.tm) halts on a blank tape
+if and only if full second-order arithmetic (Z₂) has a finite refutation.
+The [end-to-end Lean theorem](z2-bb179/proof/source/Verify179.lean) connects the exact
+transition table to an executable refutation checker. All 153 modules passed
+[kernel replay](z2-bb179/proof/verification.log) with Lean 4.35.0.
 
-[Download the verification archive](z2-bb179/Z2_179_Verification.zip).
+[Mathematical argument](z2-bb179/Z2_179.pdf) · [Tape simulation](z2-bb179/Tape.md) ·
+[Proof and build instructions](z2-bb179/proof/) · [Lean archive](z2-bb179/Z2_179_EndToEnd_Lean.zip) ·
+[Original verification archive](z2-bb179/Z2_179_Verification.zip)
 
 ## Earlier NF machines and interpretation proofs
 

@@ -2,7 +2,25 @@
 
 R. Gutin · 19 December 2026
 
-Start Z2_179.tm in state 0 on the all-zero two-way infinite binary tape. Each line gives state, scanned bit, written bit, move and next state. The working labels are 0 through 178. The unique transition into halt is `44 0 0 L 179`. The machine is designed to halt exactly if the recursively axiomatized two-sorted theory of full second-order arithmetic has a formal refutation.
+The [179-state machine](Z2_179.tm) halts on a blank two-way binary tape if and only if full second-order arithmetic (Z₂) has a finite refutation. Start in state 0. Each line gives the current state, scanned bit, written bit, direction and next state. The working labels run from 0 through 178. The only transition into halt is `44 0 0 L 179`.
+
+## End-to-end Lean verification
+
+[**Z179.end_to_end**](proof/source/Verify179.lean) relates all 358 transitions to an [executable checker for finite refutations](proof/source/Certificate179.lean). The proof covers arbitrary run lengths. The [two implications](proof/source/EndToEnd.lean) use a two-sorted presentation with induction and full impredicative comprehension. The [extensional formulation](proof/source/Conventional179.lean) also treats equality of sets and nested arithmetic terms.
+
+A [separate corollary](proof/source/Standard179.lean) uses the standard model in Lean to prove that the machine never reaches state 179. The equivalence is external to Z₂. Its proof is independent of that corollary.
+
+[Browse the proof](proof/) · [Download the Lean archive](Z2_179_EndToEnd_Lean.zip) · [Read the verification log](proof/verification.log)
+
+From this directory, with Python 3.9 or later, Lean 4.35.0 and the matching `leanchecker`, run
+
+```sh
+cd proof
+python3 build.py
+python3 negative.py
+```
+
+All 153 Lean modules passed kernel replay. The theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The optional [negative tests](proof/negative.log) check that Lean rejects an altered transition and an altered program letter.
 
 ## Read the argument
 
@@ -10,9 +28,9 @@ Start Z2_179.tm in state 0 on the all-zero two-way infinite binary tape. Each li
 2. Tape.md derives the equivalence of generation of 2 and blank-tape halting. It includes the unbounded register argument, command schedule and exceptional startup.
 3. decoder/Decoder.md documents the physical construction and its restricted optimality. The word has 103 distinct forks in this tree, and 17 pairs share states. A vertex cover proves that 17 is the maximum here. This gives 86 decoder states plus 93 inherited states. The total is an upper bound with no global minimality assertion.
 
-## Reproduce the checks
+## Construction and finite checks
 
-With Python 3.11 or later, run from the extracted directory
+With Python 3.11 or later, run from `z2-bb179/` or the extracted [original verification archive](Z2_179_Verification.zip)
 
     python3 -B verify.py
 
@@ -20,12 +38,7 @@ The script independently constructs the oriented numerical rows and checks the c
 
 The startup simulation takes 432,108 steps. There are 3,199 nonterminal register instructions, 4,695 controller phases, 13 short transition identities, 768 ordinary register tests and 600 installation tests. The sample tests supplement the general induction in Tape.md.
 
-For the two independent Lean 4.35.0 files use
-
-    lean Z2Initial.lean
-    lean Z2Fixed.lean
-
-Z2Initial proves the positive-anchor equivalence and application argument given the row hypotheses. Z2Fixed proves the maximal congruence construction, the equality test, the quantified test, compilation and a comprehension theorem for the small domain given the specified algebraic inputs. The logs show the dependencies of selected theorems. No end-to-end Lean theorem about this Turing table is asserted. The links between the pieces, arithmetic interpretation, converse tree model, scheduler and unbounded tape simulation use written mathematical arguments. The Python checks alone cannot certify these steps.
+The original archive includes the standalone lemmas [Z2Initial](Z2Initial.lean) and [Z2Fixed](Z2Fixed.lean). The [Lean archive](Z2_179_EndToEnd_Lean.zip) contains the full proof, including the unbounded simulation, both model constructions and their connection to the finite calculus.
 
 ## Comparison and provenance
 
