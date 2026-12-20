@@ -1,0 +1,16 @@
+'MeasuredMachine.machine_iff_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upper.Realization.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.machine_to_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z160.word_matches' does not depend on any axioms
+'MeasuredMachine.consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.no_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.no_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.skolem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointModel.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof dependency audit passed.

@@ -39,13 +39,14 @@ Lean proves that this is equivalent to consistency of full NF+CS. The [new reade
 
 ### NF + SO + LO candidate
 
-The [175-state machine](nf-so-lo-bb175/NF_SO_LO_175.tm) runs forever on the blank tape
-exactly when its [twelve-rule witness calculus](nf-so-lo-bb175/proof/Rows.md) has a
-point-and-map model. [Lean proves this equivalence](nf-so-lo-bb175/proof/source/Conclusion.lean).
-The [comparison with NF + Small Ordinals + Large Ordinals](nf-so-lo-bb175/)
+The [173-state machine](nf-so-lo-bb173/NF_SO_LO_173.tm) runs forever on the blank tape
+exactly when its [twelve-rule witness calculus](nf-so-lo-bb173/proof/Rows.md) has a
+point-and-map model. [Lean proves this equivalence](nf-so-lo-bb173/proof/source/Conclusion.lean).
+Exchanging the two payloads in the last rule saves two decoder states.
+The [comparison with NF + Small Ordinals + Large Ordinals](nf-so-lo-bb173/)
 uses two written arguments through the measured theory $T_U$.
 
-[Research note](nf-so-lo-bb175/proof/NF_SO_LO_175.pdf) · [Lean archive](nf-so-lo-bb175/NF_SO_LO_175_Lean.zip)
+[Research note](nf-so-lo-bb173/proof/NF_SO_LO_173.pdf) · [Lean archive](nf-so-lo-bb173/NF_SO_LO_173_Lean.zip) · [Previous 175-state machine](nf-so-lo-bb175/)
 
 ### Historical prepared-tape machines
 
