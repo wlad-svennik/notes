@@ -1,0 +1,16 @@
+options.txt 12 293 D G F K T M R S L E P B
+cost 92 n 106 lower 83
+cost 83 n 106 lower 83
+round 0 iterations 1513 lower 83 best 83 errors 0
+round 1 iterations 5750 lower 83 best 83 errors 0
+round 2 iterations 9964 lower 83 best 83 errors 0
+round 50 iterations 213356 lower 83 best 83 errors 0
+round 100 iterations 424713 lower 83 best 83 errors 0
+round 150 iterations 636130 lower 83 best 83 errors 0
+round 200 iterations 848392 lower 83 best 83 errors 0
+round 250 iterations 1062039 lower 83 best 83 errors 0
+round 300 iterations 1274730 lower 83 best 83 errors 0
+cost 82 n 103 lower 81
+round 350 iterations 1490585 lower 81 best 82 errors 0
+best 82 moves 1490585
+Reproduced the saved layout.

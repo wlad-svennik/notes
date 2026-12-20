@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[cmex10]{amsmath}
+\usepackage{fontspec,xcolor,geometry,booktabs}
+\geometry{left=24mm,right=24mm,top=26mm,bottom=25mm}
+\setmainfont{P052}
+\setsansfont{Lato}
+\definecolor{ink}{HTML}{162E43}
+\definecolor{muted}{HTML}{485E72}
+\definecolor{teal}{HTML}{056854}
+\definecolor{soft}{HTML}{EAF5F2}
+\definecolor{hair}{HTML}{B6CCCE}
+\DeclareMathSizes{11.7}{11.3}{7}{5}
+\DeclareMathSizes{10.95}{10.7}{7}{5}
+\DeclareMathSizes{10}{10}{7}{5}
+\DeclareFontShape{OML}{cmm}{m}{it}{<->cmmi10}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<->cmr10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<->cmsy10}{}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{22pt}
+\newcommand{\rubric}[1]{{\sffamily\bfseries\color{teal}\fontsize{9.5}{11}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\name}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}\fontsize{13}{15}\selectfont #1\par}\vspace{-2pt}}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\src}[1]{{\sffamily\bfseries\color{muted}#1}}
+\newcommand{\card}[2]{\begin{minipage}[t]{0.235\linewidth}{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{teal}#1\par}\vspace{1pt}{\sffamily\fontsize{10}{12}\selectfont\color{muted}#2}\end{minipage}}
+\begin{document}
+\fontsize{11.7}{15.8}\selectfont\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+\rubric{BINARY TURING MACHINES     /     RESEARCH NOTE}
+\name{A 175-state candidate for NF + SO + LO}
+
+{\sffamily\color{muted}R. Gutin\quad $\cdot$\quad 20 December 2026}\par\vspace{8pt}
+\card{175}{working states}\hfill\card{350}{transitions}\hfill\card{12}{inference rows}\hfill\card{292}{postfix symbols}
+\par\vspace{6pt}
+
+\result{The machine runs forever on the blank tape exactly when a specified algebra of points and unary maps exists. Lean checks this equivalence for the literal table. The comparison of the algebra with NF + SO + LO has two further steps, both in written mathematics.}
+
+\sub{What changed}
+
+The earlier construction had 242 states. The new table saves 67 and is 15 above the target of 160. Its decoder has 82 states. The other 93 implement the inherited control and register operations. The search establishes no minimum size.
+
+A single map now supplies a witness at which an expression is least. Evaluating at that witness makes attainment automatic. The same map selects solutions of arbitrary definable tests, letting us simplify the projection used to code sets.
+
+\sub{Which theory the machine tests}
+
+Let $T_U$ have ZFC without Power Set, with well-ordering, Separation and Collection in the language with a predicate $U$. There is an inaccessible largest cardinal $\mu$, with power sets below it. The predicate gives a uniform normal ultrafilter on the available subsets of $\mu$. No set of \emph{all} subsets of $\mu$ is required.
+
+The proposed comparison is
+\[
+ \text{machine runs forever}\ \longleftrightarrow\
+ 2\notin\mathcal G\ \longleftrightarrow\
+ T_U\text{ has a model}.
+\]
+Here $\mathcal G$ is the numerical closure on page 2. Pages 3--13 give the construction and its converse.
+
+The further comparison with \textbf{NF + Small Ordinals + Large Ordinals} uses R. Gutin and E. Glazer, \emph{Choice and Consistency Strength in NF and NFU}, version 15, Theorem 21.1 and \S{}21.6, including M18--M24. That manuscript claims both the comparison with $T_U$ for NF + CS + SO + LO and elimination of CS for consistency strength. Those are written claims awaiting independent verification. The machine searches the displayed closure system.
+
+\newpage
+
+\rubric{01     /     THE PROGRAM}
+\name{Twelve rows and one target}
+
+Let $I(x,y)=(x+y)(x+y+1)+2x$ and $E(x,y)=I(x,y)+1$. Write $x\sim y$ for $I(x,y)$ and $p\Rightarrow q$ for $E(p,q)$. Start $\mathcal G$ with zero and all row instances. From $p$ and $E(p,q)$ infer $q$. The target is $2=I(0,1)$. Every row uses $c>0$. The last also requires $a>0$.
+
+$$
+  f x=I(x,f),\qquad [x,y]=E(y,x),\quad u=1,\quad r=0,
+  \qquad r_s(x)=0[x,s],\qquad H(x)=r_1(x).
+$$
+
+Use $D(i,j,t)=1[[j,i],t]$. The four reserved names are
+
+$$
+  Q(b)=[0,b+1],\quad K(b)=(b+1)\,0,\quad
+  T(c)=[0,E(0,c)],\quad L(b)=[0,I(b,1)].
+$$
+
+In the table $h=H(c)$, $v=r_h(c)$, $q=b[c,Q(b)c]$ and $e=b[c,a]$. The rows appear in program order. Labels in the second column are used in the proof.
+
+{\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{7pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll l@{}}
+\toprule
+\src{Lean} & \src{Row} & \src{Formula} \\
+\midrule
+\src{rA} & L & $r_h(ah)\sim r_h(L(a))$ \\
+\src{rB} & D & $1[r_b(1),[c,a]]\sim c$ \\
+\src{rC} & M & $q\sim D(q,e,e)$ \\
+\src{rD} & S & $H(c)\sim r_{H(T(c))}(c)$ \\
+\src{rE} & G & $(c\sim a)\Rightarrow((b\sim a)\Rightarrow(b\sim c))$ \\
+\src{rF} & R & $[r_b(c),r_b(ac)]\sim r_b([c,ac])$ \\
+\src{rG} & T & $(b\sim c)\Rightarrow(a\sim D(b,c,a))$ \\
+\src{rH} & K & $(ac)b\sim a(cb)$ \\
+\src{rI} & P & $(b\sim c)\Rightarrow(K(b)a\sim[c,a])$ \\
+\src{rJ} & E & $v\sim D(v,h,b)$ \\
+\src{rY} & F & $[c,a]b\sim[cb,ab]$ \\
+\src{rP} & B & $D(a,c,ba)\sim D(c,a,bc)$ \\
+\bottomrule
+\end{tabular*}}
+
+The program is regenerated independently in \src{decoder/rules.py}. Its postfix alphabet is A, B, C, Z, star and plus for $a,b,c,0,I$ and successor. For example $ac$ is CA followed by a star. The row labelled K expresses composition, while $K(b)$ in P is a raw prefix name.
+
+\newpage
+
+\rubric{02     /     FROM NUMBERS TO POINTS}
+\name{Positive names and projections}
+
+Write $f x$ for the application name, $[x,y]$ for the pairing name, $u$ for the reader and $r$ for the evaluation map. The same raw name has a point interpretation and a map interpretation. No extensionality rule identifies maps when their points agree. Use
+
+Assume $2\notin\mathcal G$. On positive names write $v\sim w$ when their equality atom belongs to $\mathcal G$. For every positive $c$, D gives $t\sim c$ for a positive $t$. Apply G to the same premise twice to get $t\sim t$. With that comparison, T gives $v\sim D(t,t,v)$ for any raw $v$. Apply G twice to this premise when $v$ is positive to get $v\sim v$. G now yields symmetry and transitivity on positives. If all positive names agreed, T with payload zero and a reflexive comparison would give $0\sim D(1,1,0)$. Using $1\sim D(1,1,0)$ in G then gives $0\sim1$, contrary to the hypothesis.
+
+For positive equivalent $c,a$, both orders of the comparison in T pass their payload. B thus makes every raw map $b$ respect equivalence of positive arguments. Application to a positive argument always gives a positive name. P shows that the pair respects equivalence in the first field by using the same prefix in two applications of P. It respects equivalence in the second field by applying this prefix map. This constructs a nontrivial point algebra with all the raw unary maps.
+
+\sub{Recovering the two projections}
+
+D gives a represented left projection $l([v,w])=v$. Fix any positive tag in D and prefix it using P, then apply the reader. The projection also shows that $u$ is onto. T gives $u[[v,v],w]=w$. This supplies an identity map by prefixing $[v,v]$. Composition K uses a positive inner name, so composing with this identity supplies a positive name for any raw map. F now gives pointwise pairing of arbitrary represented maps. Prefixing a point and projecting left yields every constant map.
+
+Use the injective ordered pair
+
+$$
+  \langle v,w\rangle=[[v,v],w].
+$$
+
+Its two projections are $ll$ and $u$. Only this derived pair needs to be injective in both arguments. In R the second component $a c$ ranges over all points at each fixed positive $c$ by the constant maps. Thus R holds for all triples of points. The projection tags supplied by D give
+
+$$
+ r_s(1)\ne [r_s(1),r_s(1)]
+$$
+
+for every $s$. Equality would give $[v,w]=v$ for all $v,w$ by the two reader laws, contradicting the two projections of the derived ordered pair. Thus each index can store a bit.
+
+\newpage
+
+\rubric{03     /     THE SIMPLE QUOTIENT}
+\name{Constructing an equality test}
+
+Pass to a maximal proper congruence for pairing and all raw unary maps. To see existence, fix $c=1$ in E. Identifying the two compared points makes T and E identify every payload with the same point. Thus a chain of proper congruences has a proper union, and Zorn's lemma applies. Equivalently, enumerate the pairs of positive names and at each step extend the relation to include the next pair whenever possible while keeping the distinguished pair apart. The Lean proof uses this countable construction. All equations already obtained on the point algebra pass to the quotient, including the witnesses from M and S and every ordinary substitution of R, L and E. We use no claim that an arbitrary Horn implication is preserved by quotients.
+
+In the resulting simple algebra B applied to constants makes $D$ symmetric in its first two arguments. For $v\ne w$, relate $i,j$ if
+
+$$
+ D(v,w,f(i))=D(v,w,f(j))
+$$
+
+for every represented unary map $f$. This is a congruence by composition, including composition with pairing on either side of a fixed parameter. It contains $v,w$ by B and symmetry. Simplicity makes it universal. Taking the identity shows that off the diagonal the output is independent of the payload.
+
+\sub{Branching between arbitrary outputs}
+
+Set $p=r_{H(1)}(1)$ and $h=H(1)$. Row E gives $p\ne h$ and $D(p,h,t)=p$ for all $t$. The point $p$ is itself a projection tag. Consequently
+
+$$
+ B_0(v,w,z)=D(D(v,w,p),D(v,w,h),z)
+$$
+
+returns $p$ for $v=w$ and $z$ otherwise. To branch between arbitrary outputs $i,j$, put $d=[i,i]$, $e=[j,j]$ and take
+
+$$
+ l\Big(u\big(u[B_0(v,w,[p,p]),[[d,d],e]]\big)\Big).
+$$
+
+In the equality case the first field is $p$, so the inner reader gives $[d,d]$, the outer reader gives $d$ and the result is $i$. In the inequality case the first field is $[p,p]$, so the corresponding values are $[[d,d],e]$, $e$ and $j$. All of these expressions use represented maps. This construction saves a separate row for a greatest element.
+
+\newpage
+
+\rubric{04     /     WITNESS SELECTION}
+\name{Minima and definable choice}
+
+Write $v\leq w$ if $D(v,w,w)=v$. This is reflexive and antisymmetric by the preceding facts. M says that $Q(b)c$ is a witness at which $b[c,t]$ takes a least value as $t$ varies. In fact $q=D(q,e,e)$ expresses $q\leq e$ directly. Take $c=[k,k]$ to quantify in the last field of the derived pair. Any two or three specified points can be made the range of a represented unary map using the conditional and distinct parameters. There are infinitely many points externally, since the algebra is nontrivial and contains an injection of its square. Least values on pairs give totality. A failure of transitivity would give three distinct points forming a strict cycle with no least value. Thus this is a linear order.
+
+In what follows \emph{definable} allows point parameters and first-order formulas using pairing and the represented unary maps. Tuples use the derived pair. Every definable relation has a represented two-valued characteristic function. Atomic formulas and Boolean connectives use the conditional. Choose the lesser of two fixed values for truth, so the least-value operation implements existential quantification. The construction is induction on each ordinary formula. Every nonempty definable class of points has a least member, by outputting the input on the class and a fixed member otherwise, then minimizing. This includes classes of codes. 
+
+The witness operation gives definable choice. For any definable $P(x,y)$ let a represented map return the lesser value when $P(x,y)$ holds and the greater one otherwise. Apply its witness map to $[x,x]$. If any $y$ satisfies the predicate the selected witness must satisfy it, by antisymmetry. In particular every total single-valued definable graph is represented by a unary map. This is the reason we can use just one evaluation in the projection tag. It lets us choose preimages even when they lie above every sampling index.
+
+\sub{Recovering a zero point}
+
+In the quotient take $w$ to be the class of raw 1. Choose $z=H(w)$. The strict comparison in E at $w$ gives $z\ne w$. This $z$ is a projection tag by D. No tag lies in the range of pairing. A diagonal pair used as a tag would force $[x,y]=x$ for every $x,y$. An off-diagonal pair used as a tag would make the first projection constant, by independence of the payload. Either conclusion contradicts nontriviality and the projections of the derived ordered pair.
+
+Modify the raw evaluator at $z$ to fix $z$, using the represented conditional. No evaluation on a pair changes. This yields the distinguished zero required in the reverse direction, even though the quotient itself used only positive names. See \src{Equivalence.lean}.
+
+
+\newpage
+
+\rubric{05     /     CODING SETS}
+\name{A definable ultrafilter}
+
+Let $S=H[V]$, with $V$ the simple point algebra. The image is closed under pairing by R at index 1. For each point $t$ put
+
+$$
+ A_t=\{s\in S\mid r_s(t)=H(t)\}.
+$$
+
+S gives a member of every $A_t$. R and injectivity of the derived pair give $A_{\langle t,v\rangle}=A_t\cap A_v$. The family therefore generates a proper filter $\mathcal U$ on the definable subsets of $S$. Membership of a definable class $C$ in this filter means $\exists t\, A_t\subseteq C$. In particular this is itself a first-order test, also for families.
+
+\sub{Coding a predicate by one point}
+
+Row L supplies a point $k$ with
+
+$$
+ r_s(k)=r_s(f(s))\quad(s\in S)
+$$
+
+for every represented $f$. For a definable predicate on $S$ let $f$ output the marker $m$ on its truth set and $[m,m]$ elsewhere, using $m=1$. At every $s$, including the evaluating index 1, the two images differ by D and R. Thus the predicate is coded by the single point $k$, with decoding $r_s(k)=r_s(m)$. On the nonempty intersection $A_k\cap A_m\cap A_{[m,m]}$ the predicate has a constant truth value. This proves the ultrafilter assertion. Row E excludes a principal ultrafilter since $H(c)$ is missing from $A_c$. Consequently $S$ is infinite.
+
+\sub{Concentration}
+
+There are two uses of L here. Besides coding every definable subset, it gives the following concentration property for each represented $f$.
+
+$$
+ r_s(f(s))=H(k)\quad\text{for }\mathcal U\text{-almost every }s.
+$$
+
+In fact all values $r_s(t)$ lie strictly below $s$ for $s\in S$. To see this, write $s=H(c)$ and use the represented function equal to $t$ at $s$ and $c$ elsewhere. The corresponding $k$ has $H(k)=H(c)$ by concentration and nonprincipality. Hence $r_s(t)=r_s(k)<s$ by E. In particular, for each fixed $v\in S$, almost every $s$ is above $v$, by applying this observation on $A_c$ for a preimage $c$ of $v$.
+
+The ultrafilter at this stage is defined only on the subsets coded inside the point algebra. The next step specifies exactly which sets and functions are available for the completeness argument.
+
+\newpage
+
+\rubric{06     /     THE SET INTERPRETATION}
+\name{Graphs and equality}
+
+Here are details of the set-theoretic interpretation. They are important when the starting structure is externally nonstandard. Sets of indices mean subsets of $S$ \emph{coded by points}. Quantifying over such sets means quantifying over points with the preceding decoding. Every definable relation on any fixed finite power of $S$ has a code, by the derived tuple operation and definable comprehension just proved. Relations can be defined with parameters and with quantifiers over other codes. Equality of coded subsets means agreement at every index.
+
+Use accessible rooted graphs with nodes in $S$, edges directed toward children, and the internal well-foundedness test that every coded nonempty subset of the nodes has a member with no child in that subset. Accessibility of nodes from the root can be defined by intersection of all coded successor-closed subsets containing the root. Both tests are first order on codes. Vertices, edges and root can be combined in one point by tuple coding. Allow repeated copies of the same subtree. Two graphs represent the same set when there is a coded bisimulation relating the roots. A bisimulation matches children in both directions. Membership means bisimilarity to the subtree at one of the root's children.
+
+\sub{Bisimulation and internal induction}
+
+Identity, reversal and composition of relations establish that bisimilarity is an equivalence. The union of all coded bisimulations between two fixed graphs is itself coded by comprehension and is a bisimulation. Thus equality is extensional by adjoining a pair of roots whose children match. Restriction to accessible subgraphs is harmless, by restricting the witnessing relation. All these operations are definable.
+
+The graph test implies set induction for every interpreted formula. If a property failed somewhere below a given root, take the coded subset of failing nodes and a minimal failure. This gives Foundation as well. No external well-foundedness assumption is used.
+
+\sub{An ordinal of indices}
+
+The induced order on $S$ is internally a well-order by the least-member property. Represent each index by the subtree of its strict predecessors in this well-order, using a new root over the whole order to represent an ordinal $I$ of all the indices. Distinct initial segments cannot be bisimilar, by induction on the shorter segment. There is room for extra roots and disjoint copies. For example, fix two distinct elements of $S$, prefix the old indices by one of them and use a pair starting with the other for a new root.
+
+\newpage
+
+\rubric{07     /     THE SET INTERPRETATION}
+\name{Families, sets and Collection}
+
+A definable family of graph codes indexed by a coded subset of $S$ gives one set of the represented objects. Use disjoint copies with node names $\langle i,t\rangle$ and one new root. The edge relation, the graph domain and the successors of the root are definable and hence coded. The union passes the well-foundedness test by restricting any nonempty test subset to a component it meets, or using the lone root. This construction also realizes functions between coded index sets as set graphs using the ordinary set-theoretic ordered pair.
+
+Empty Set and Pairing follow immediately. Union takes the family of grandchildren. Separation restricts the children using the translated formula. For Collection, index the requested witnesses by the children of the given root and pick the least point coding any witness for each child. The selection is a definable relation, so the copies construction applies even if there is no point representing the selector as a unary operation. Every set injects into $I$ by choosing the least child representing each member. These are set functions by the copies construction. Thus all sets are well-orderable. $I$ is infinite even internally since the injection of $S^2$ into $S$ gives a proper self-embedding of $I$ with a missed value. Equivalently, one obtains Infinity by taking the inductive closure of an initial index under a fixed injective nonsurjective successor and using its finite initial segments. In the ordinal presentation, if $I$ were finite it could have no such self-embedding, by finite induction. Either $I$ or its first infinite initial segment supplies an inductive set.
+
+\sub{The expanded language}
+
+The subsets of $I$ in the interpretation correspond precisely to the coded subsets of $S$. One direction forms a family of initial segments. The other tests interpreted membership of the initial segment at each index. Interpret $\mathcal U$ on these subsets using the formula above. A global choice order on the interpreted universe is obtained by comparing the least point codes of sets. Every nonempty definable class has a least code. The translations still apply to formulas with both this order and the ultrafilter. In particular Separation and Collection are available in this expanded language.
+
+This gives ZFC without Power Set with a nonprincipal ultrafilter on the ordinal $I$. The identification with indices is used below. It remains to verify a completeness property. An arbitrary nonprincipal ultrafilter alone would give far too little.
+
+\newpage
+
+\rubric{08     /     COUNTABLE COMPLETENESS}
+\name{Ruling out an unbounded counter}
+
+Suppose an interpreted map $n:I\to\omega$ were unbounded modulo $\mathcal U$, so $\{s:n(s)\ge j\}\in\mathcal U$ for each internal natural $j$. Represent the naturals by the first $\omega$ indices in the internal well-order of $S$. Let $C(s,v)$ mean that $s$ is an index and $v$ represents a natural at most $n(s)$. Let $v\prec w$ mean that $w$ represents a natural and either $v$ represents a smaller natural or $v$ is outside this copy of $\omega$. These are definable binary tests on points.
+
+Call $t$ eligible at $s$ if $C(s,H(t))$ and $r_s(t)=H(t)$. It wins if no eligible $u$ has $H(t)\prec H(u)$. Whenever eligible names exist, a winner exists. Indeed the eligible values form a definable, hence coded, nonempty subset of an internally finite interval of naturals. The maximum therefore exists by internal finite induction. The witness operation selects a represented $f$ giving a winner whenever possible. This uses no simultaneous choice of preimages for a nonstandard sequence.
+
+\result{A winner $t$ maximizes $H(t)$ among the successful samples below the current bound. The selected point $f(s)$ therefore satisfies $r_s(f(s))=H(f(s))$ whenever there is at least one eligible name.}
+
+By concentration $r_s(f(s))=v$ on a large set for some $v$. Choose one natural index above $v$ in the extended order, and take any preimage $u$ of that index under $H$. Both $C(s,H(u))$ and $r_s(u)=H(u)$ hold on large sets. Intersect these two sets with the first one. At any resulting $s$, the point $u$ is eligible, so $f(s)$ wins. Its value $H(f(s))=v$ is strictly below $H(u)$, a contradiction. A countable sequence of large sets whose intersection is small would give such an unbounded map by first failure. Internal finite intersections are large by induction in the expanded language. This proves countable completeness there.
+
+\sub{What Lean checks here}
+
+In \src{Counters.lean}, the theorem \src{no\_counter} proves this contradiction for represented binary tests satisfying the maximum and unboundedness hypotheses. Identifying the internal naturals and verifying those hypotheses in the unrolled universe are written arguments.
+
+\newpage
+
+\rubric{09     /     NORMALIZATION}
+\name{Obtaining a measured largest cardinal}
+
+Work henceforth inside that interpretation. There is a least ordinal $\lambda$ admitting an unbounded function modulo $\mathcal U$, where unbounded now means strictly above each fixed ordinal below $\lambda$ on a large set. For existence take the least initial segment of $I$ having measure one. It is a limit by nonprincipality. On it use the identity and extend arbitrarily to $I$. Minimality, cofinal maps and countable completeness make $\lambda$ an uncountable regular cardinal. Every function into a smaller nonzero ordinal is constant almost everywhere. Otherwise the least initial segment capturing almost all of its values would be a smaller limit admitting an unbounded function. First failure now gives closure under intersections of length less than $\lambda$.
+
+Choose a least unbounded $g:I\to\lambda$ modulo the ultrafilter order. This uses no set of all functions. If there were no least one, iterate the definable choice of a strictly smaller unbounded function through $\omega$ using the global order and expanded Collection. Countable completeness gives an index with a descending sequence of ordinals, which is impossible. Push the measure forward by $g$ to obtain $U$ on $\lambda$. It is uniform and $\lambda$-complete. A regressive function on a large subset composed with $g$ is smaller than $g$ almost everywhere. By minimality it is bounded below $\lambda$ on a large set, hence constant there modulo measure. This proves normality.
+
+\sub{Power sets below the cardinal}
+
+For $\alpha<\lambda$ there cannot be an injection from $\lambda$ into the class of subsets of $\alpha$. For each coordinate choose the large side of its membership partition and intersect the $\alpha$ many choices. Uniformity leaves two distinct indices with the same subset. If the subsets had no enumeration of length less than $\lambda$, selecting the first unused subset in the global order by recursion through $\lambda$ would give just such an injection. The recursion is legitimate by Separation and Collection with the choice predicate. Hence the power set exists and has size below $\lambda$.
+
+\sub{The hereditary restriction}
+
+Finally restrict to objects whose transitive closures have size at most $\lambda$. This includes all subsets of $\lambda$, all the power sets just obtained and their size witnesses. Relativized Separation holds. For Collection choose one hereditary-small witness per input by the global order and use ambient Collection to form the range. The union of at most $\lambda$ many transitive closures, each of size at most $\lambda$, still has size at most $\lambda$. The same argument gives the remaining set operations, and well-orderings and cardinal comparisons of these sets remain available. The measure predicate restricts with no loss of subsets of $\lambda$ or relevant functions. Thus the restricted model satisfies $T_U$.
+
+\newpage
+
+\rubric{10     /     THE CONVERSE}
+\name{Preparing a definable well-order}
+
+We give a realization in which the two target points differ. All finite objects and limits in this construction are internal to the model, except for the final ordinary induction on a proposed finite refutation.
+
+One can work in a relative constructible universe for the predicate $U$. Here are details to justify use of a definable well-order without assuming Power Set. Build the set stages of $L[U]$ by definability with the predicate restricted to the previous stage, using expanded Separation for the predicate on each set and Collection for the list of definable subsets and for recursions of set length. The hierarchy is transitive and contains the ordinals. It has its canonical definable stage and definition order. A nonempty definable subclass has a least element, by starting with a witness and looking through its stage.
+
+For each fixed finite list of formulas closed under subformulas, start beyond the parameters. For all tuples at a stage and all the listed existential questions true in the hierarchy, collect bounds on the least stages of witnesses using ambient expanded Collection. Pass above the bounds and iterate through $\omega$. The union reflects the list by the witness criterion. Separation in the hierarchy follows by definability over such a stage, and the same bounds on witnesses to tuples in a proposed domain give Collection there. Pairing, Union, Infinity and well-ordering follow by the ordinary stage construction. This argument uses the expanded language throughout.
+
+The old cardinal $\mu$ remains regular and uncountable. For each $\alpha<\mu$, the constructible subsets of $\alpha$ are bounded in the hierarchy using the ambient power set of $\alpha$ and Collection on the stages of appearance. Separation therefore gives their power set internally. It has cardinal below $\mu$ because otherwise the internal well-order would give an ambient injection of $\mu$ into the ambient power set of $\alpha$. On the subsets present, the original measure restricts to a normal uniform ultrafilter, by applying normality to the same regressive functions in the ambient model. The point construction uses only these facts and expanded Collection. It does not require $\mu$ to stay the largest cardinal in the hierarchy. This justifies using a definable global order for the rest of this direction.
+
+\newpage
+
+\rubric{11     /     THE CONVERSE}
+\name{Trees and a limit operation}
+
+Use finite ordered binary trees over tagged atoms. There are distinct special atoms $b_0$ and $t_1$ for the raw points zero and one, and one ground atom $g_\alpha$ for each $\alpha<\mu$. Denote a binary node by $[v,w]$. Let $S$ be the set of trees entirely over ground atoms. For $s\in S$ let $\rho(s)$ be its largest leaf index. Define
+
+Define $B_s$ to be all trees over ground atoms with labels strictly below $\rho(s)$ when $\rho(s)>0$. For $\rho(s)=0$ take the trees over $b_0$ alone.
+
+Include one additional tagged atom for each available set function $g$ on $S$ with $g(s)\in B_s$. This is a class of atoms. The definition is noncircular since the $B_s$ use none of these additional atoms. Take all finite trees over the resulting class. Order pure $b_0$ trees first, then $S$ by $\rho$, then all remaining trees, putting $t_1$ last. Break ties by the definable global order. Every definable nonempty class has a least element, and $B_s$ lies strictly below $s$.
+
+\sub{Evaluating a tree}
+
+For $s\in S$, send a graph atom $g$ to $g(s)$. Send every other atom to $g_0$ when $\rho(s)>0$ and to $b_0$ otherwise. Extend by pairing to get $r_s$. Its range lies in $B_s$. Transport the given ultrafilter to $S$ along $\alpha\mapsto g_\alpha$. Every available function taking values in $B_s$ is almost everywhere constant with a value in $S$. Indeed on positive atom indices its largest leaf label is regressive. By normality this is constant on a large set. Below a fixed bound there are fewer than $\mu$ finite trees and completeness gives a constant value. Here completeness follows from uniformity and normality by the first-failure argument on a tail of $\mu$.
+
+Define $r_{t_1}(x)=H(x)$ as the unique such limit of $s\mapsto r_s(x)$. Each graph in this definition is a set by expanded Collection and Separation. Intersecting two large sets shows that $H$ commutes with pairing. Every $v\in S$ is a limit by taking the graph equal to $v$ whenever $\rho(s)>\rho(v)$ and the default leaf elsewhere. In particular any large set of successful samples gives a name for a sampling index. For all other indices take the pairing extension of the constant atom assignment $g_0$. These extensions satisfy R everywhere. For any index the image of either special atom or a ground atom is again an atom.
+
+\newpage
+
+\rubric{12     /     THE CONVERSE}
+\name{Interpreting the twelve rows}
+
+Interpret $r$ on a pair $[x,s]$ by $r_s(x)$. On nonpairs use $b_0$. In this paragraph use the order just defined. For the reader put
+
+$$
+ u[[v,w],x]=
+ \begin{cases}
+ x&v=w,\\
+ \min(v,w)&v\ne w,
+ \end{cases}
+ \qquad
+ u[p,[v,w]]=v\quad\text{when }p\text{ is an atom}.
+$$
+
+The domains are disjoint. Use $b_0$ otherwise. For each definable total map $f$ let $Q(f)$ send $x$ to the least witness $y$ at which $f[x,y]$ takes its least value. The definition uses the global order with parameters, even if the range is a proper class.
+
+On these operations the diagonal and collapse rows hold. The minimum is attained and obeys M. Row E holds because the range of $r_{H(c)}$ lies strictly below $H(c)$. For S, choose an atom index $s$ with $r_s(c)=H(c)$ and a graph atom whose limit is $s$. For L use the graph atom of $s\mapsto r_s(f(s))$. All the chosen functions on the set $S$ exist by expanded Collection. The exceptional index $t_1$ is outside $S$. In particular, the storage equation places no demand on the value of $f$ at that special index.
+
+\sub{Returning to the raw names}
+
+Each name has a point and a unary map. They are assigned by recursion on its natural-number code. Pairing and application in the following clauses apply to these components.
+
+Raw 0 has point $z$ and map $r$. Raw 1 has point $w$ and map $u$. The equation $0=0\,0$ is respected since $r(z)=z$. The name $1=[0,0]$ is reserved.
+
+At a positive even name $f x$, the point is the map of $f$ applied to the point of $x$. If $x>0$ the map is composition of the two maps. If $x=0$ then $f=b+1$ for a unique $b$. The map at this slot prefixes the point of $b$. Row K only forces composition for a positive inner name, so it leaves this slot free.
+
+At $[c,a]$ with $c>0$ the point is the pair of points. The map is the pointwise pair of maps.
+
+At $[0,j]$ with $j>0$ the map is the witness map for the map of $j-1$. If $j=I(b,d)$ the point is the storage point for the map of $b$. If $j=E(d,b)$ the point is a sampling point for the point of $b$. For example, $I(0,1)=2$, so $L(0)=[0,2]=Q(1)$. This name carries the stored point for map 0 and the witness map for map 1.
+
+\newpage
+
+\rubric{13     /     VERIFICATION}
+\name{From the algebra to the tape}
+
+Each clause uses smaller raw names. The recursion appears in \src{source/Upper.lean}. The witness operation returns an input at which the value is least. Consequently $q$ is already attained in row M. This removes the separate attainment row used in the 182-state program.
+
+In every occurrence requiring a genuine pair point the first raw field is positive. For example $ac$ in R is positive even for $a=0$. In F, $cb$ is positive even for $b=0$. The value of $ab$ could be zero there, which is harmless because $r(z)=z$. The two guards of B make both compared names positive. In T the guard on $c$ ensures that even a zero payload or a zero $b$ does not invoke a reserved pair in place of a genuine pair.
+
+Interpret an atom $I(x,y)$ as equality of these two points, and a generated implication $E(p,q)$ by ordinary implication. The coding is unambiguous on the Horn expressions. In particular $0=I(0,0)$ is true. The clauses above and in \src{Rows.md} make every instance of each row true. Detachment preserves truth. The points $b_0$ and $t_1$ are distinct, so $2$ cannot be generated. For a nonstandard model one needs only the interpretations of the finitely many standard raw names appearing in a hypothetical refutation, each given by a fixed formula and parameters. No internal satisfaction predicate for the universe is required.
+
+\sub{What is certified}
+
+The binary machine starts in state 0 on a two-way infinite blank tape. State 175 halts. Each line of the transition table gives the state, read bit, write bit, direction and successor. Only state 44 reading 0 leads directly to the halt state.
+
+\src{Verify.lean} checks the spelling of the program and the table and proves that the blank-tape run reaches 175 exactly when $2\in\mathcal G$. \src{Conclusion.lean} combines that result with the model equivalence. The 82-state decoder shares 18 states among distinct subtrees. A separate replay checks 431,502 startup steps and 5,296 controller phases.
+
+\sub{Scope and source}
+
+This establishes the proposed model comparison at the level of the written argument. It does not certify a particular weak base theory in which the new comparison can be formalized. A claim of independence from the target theory under its own consistency hypothesis would require additional internal proof work. The size is an upper bound from one particular construction, with no minimality claim.
+
+
+{\small R. Gutin and E. Glazer, \emph{Choice and Consistency Strength in NF and NFU}, version 15, Theorem 21.1 and \S21.6, pp. 126--130. The 175-state archive contains the full proof sources, raw table, program, decoder and verification instructions.}
+
+\end{document}

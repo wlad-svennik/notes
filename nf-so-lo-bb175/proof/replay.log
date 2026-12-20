@@ -1,0 +1,12 @@
+Exact word and table match, 175 states, 350 transitions.
+SHA-256 5ae1d869a2bd035088100e3a6d1c95aa5aef2d121a8e8f11511c8485b18a6ce4
+Startup {'steps': 431502, 'state': 127, 'head': -10, 'address': 1622, 'ones': 580}
+Register tests 13 {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 5296, 'gates': 5374, 'dummy_O': 4, 'return_25': 3613, 'return_26': 1682, 'longest_phase': 351, 'dummy_L': 73, 'dummy_C': 2, 'halt_routes': 1, 'instructions': 3613}
+selected symbols 292 fork occurrences plus header 294
+Reset uses existing fork 27 ((Z(*+))*)
+Comparison uses its own state, checked in the complete controller trace.
+Distinct subtrees 99 distinct (state,subtree) pairs 99
+States at forks 81 auxiliary only 1 total 82
+States with multiple subtrees 18 crossing lengths [(1, 444), (3, 90), (5, 17), (7, 20), (9, 17)]
+Replay passed.

@@ -4,7 +4,7 @@ Research notes and computational projects in geometry, linear algebra, automatic
 
 ## NF-family machines
 
-**Machines and reductions by R. Gutin · Updated 18 December 2026**
+**Machines and reductions by R. Gutin · Updated 20 December 2026**
 
 The companion paper, *Choice and Consistency Strength in NF and NFU*,
 is by R. Gutin and E. Glazer.
@@ -36,6 +36,16 @@ The full EFA argument also relies on written proofs of the arithmetic translatio
 
 The [144-state machine](nf-fiber-bb144/) runs forever exactly when the seven-rule theory in [FiberLogic.lean](nf-fiber-bb144/proof/FiberLogic.lean) has a model.
 Lean proves that this is equivalent to consistency of full NF+CS. The [new reader rule](nf-fiber-bb144/Proof.md) recovers the value of a constant function. This lets the decoder use 51 states, down from 52.
+
+### NF + SO + LO candidate
+
+The [175-state machine](nf-so-lo-bb175/NF_SO_LO_175.tm) runs forever on the blank tape
+exactly when its [twelve-rule witness calculus](nf-so-lo-bb175/proof/Rows.md) has a
+point-and-map model. [Lean proves this equivalence](nf-so-lo-bb175/proof/source/Conclusion.lean).
+The [comparison with NF + Small Ordinals + Large Ordinals](nf-so-lo-bb175/)
+uses two written arguments through the measured theory $T_U$.
+
+[Research note](nf-so-lo-bb175/proof/NF_SO_LO_175.pdf) · [Lean archive](nf-so-lo-bb175/NF_SO_LO_175_Lean.zip)
 
 ### Historical prepared-tape machines
 

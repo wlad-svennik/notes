@@ -1,0 +1,26 @@
+cost 100 n 113 lower 93
+cost 99 n 113 lower 93
+cost 98 n 113 lower 93
+cost 94 n 113 lower 93
+cost 92 n 113 lower 92
+cost 91 n 110 lower 90
+cost 90 n 110 lower 90
+round 0 iterations 1310 lower 89 best 90 errors 0
+round 1 iterations 7271 lower 88 best 90 errors 0
+round 2 iterations 13295 lower 88 best 90 errors 0
+cost 89 n 111 lower 89
+cost 88 n 109 lower 88
+cost 87 n 107 lower 87
+cost 86 n 105 lower 86
+cost 85 n 105 lower 85
+round 50 iterations 361408 lower 84 best 85 errors 0
+cost 84 n 106 lower 84
+round 100 iterations 672492 lower 83 best 84 errors 0
+cost 83 n 105 lower 83
+round 150 iterations 981920 lower 83 best 83 errors 0
+round 200 iterations 1309102 lower 83 best 83 errors 0
+round 250 iterations 1619548 lower 83 best 83 errors 0
+round 300 iterations 1929676 lower 83 best 83 errors 0
+round 350 iterations 2238388 lower 83 best 83 errors 0
+round 400 iterations 2565211 lower 83 best 83 errors 0
+best 83 moves 2621557
