@@ -2,6 +2,8 @@
 
 R. Gutin · 19 December 2026
 
+The [154-state successor](../z2-bb154/) keeps all ten rules and shares an additional decoder state.
+
 The [155-state binary machine](Z2_155.tm) halts on a blank tape if and only if full two-sorted second-order arithmetic (Z₂) has a finite refutation.
 
 [Z155.end_to_end](proof/source/Verify155.lean) connects the exact text of all 310 transitions to the [Boolean refutation checker](proof/source/Certificate155.lean). The 155 working states are numbered 0 through 154. The separate halt label is 155.

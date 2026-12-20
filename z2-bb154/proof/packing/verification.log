@@ -1,0 +1,6 @@
+DAG, slots and matching reproduced from selected.layout.
+'Packing154.exact_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing154.shape' does not depend on any axioms
+'Packing154.optimum' depends on axioms: [propext, Quot.sound]
+replaying Packing
+Fixed-tree bound replay passed.

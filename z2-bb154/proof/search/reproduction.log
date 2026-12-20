@@ -1,0 +1,14 @@
+cost 70 n 78 lower 62
+cost 62 n 78 lower 62
+round 0 iterations 1542 lower 61 best 62 errors 0
+round 1 iterations 8168 lower 61 best 62 errors 0
+round 2 iterations 14306 lower 61 best 62 errors 0
+round 25 iterations 164227 lower 61 best 62 errors 0
+cost 61 n 80 lower 61
+Reproduced selected.layout byte for byte.
+Exact word and table match, 154 states, 308 transitions.
+SHA-256 fe1399b0c705b7253278e8f452a987858158aa8e68f8ff521cae1d47652b1788
+Startup {'steps': 434494, 'state': 127, 'head': -10, 'address': 342, 'ones': 581}
+Register tests 13 {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 3440, 'gates': 3482, 'return_25': 2344, 'return_26': 1095, 'longest_phase': 333, 'dummy_L': 38, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2344}
+Replay passed.

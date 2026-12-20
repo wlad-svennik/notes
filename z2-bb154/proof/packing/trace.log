@@ -1,0 +1,4 @@
+40 left slots, 40 right slots, 25 direct pairs, 25 with recursive relays
+19 disjoint pairs in the layout, 19 vertices covering every edge
+61 decoder states including comparison and reset.
+Cover on side 1 (((*(*(B(C*))))+)(Z+)) (((*+)(Z*))(+((((*+)(Z*))*)((CA)*)))) (((*+)(Z*))(C*)) (((*+)(Z*))*) (((C(*+))((B*)(Z+)))+) (((C(B+))((Z(*+))*))(B(C*))) ((*(*(B(C*))))+) ((*(*(B(C*))))A) (*(*(B(C*)))) (*+) (B((CA)*)) (B(C(*+))) (B(ZA)) (B*) (BA) (C(*+)) (CA) (Z(*+)) (Z(C(*+)))
