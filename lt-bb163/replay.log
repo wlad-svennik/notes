@@ -1,0 +1,5 @@
+All eleven formulas and 326 transitions match.
+Startup {'steps': 432506, 'state': 127, 'head': -10, 'address': 342, 'ones': 581}
+Counter samples {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 4266, 'gates': 4312, 'return_25': 2904, 'return_26': 1361, 'longest_phase': 333, 'dummy_L': 42, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2904}
+Finite checks passed. The unbounded implications use the written argument.

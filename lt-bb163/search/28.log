@@ -1,0 +1,8 @@
+cost 78 n 89 lower 71
+cost 71 n 89 lower 71
+round 0 iterations 1612 lower 71 best 71 errors 0
+round 1 iterations 10172 lower 71 best 71 errors 0
+round 2 iterations 18760 lower 70 best 71 errors 0
+round 25 iterations 215198 lower 70 best 71 errors 0
+cost 70 n 88 lower 70
+best 70 moves 266724

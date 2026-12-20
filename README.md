@@ -72,6 +72,15 @@ exact 308 transitions to an executable refutation checker. All 148 modules passe
 [Lean archive](z2-bb154/Z2_154_Lean.zip) · [155 states](z2-bb155/) · [158 states](z2-bb158/) · [159 states](z2-bb159/) ·
 [160 states](z2-bb160/) · [165 states](z2-bb165/) · [179 states, paper and proof](z2-bb179/)
 
+## Laver tables
+
+R. Gutin’s [163-state candidate](lt-bb163/LT163.tm) adapts E. Glazer’s LT164
+to the Z₂ decoder search. It targets consistency of IΣ₁ plus unbounded first-row
+periods of the classical Laver tables. The [written argument](lt-bb163/) explains
+the change to rule 1. The [controller replay](lt-bb163/replay.log) and
+[independent checks](lt-bb163/cross-check.log) passed. The unbounded argument
+has no end-to-end formal verification.
+
 ## Earlier NF machines and interpretation proofs
 
 [Browse the interpretability and equiconsistency proofs](nf-bb192/interpretations/) for NF, FunctionNF, CombNF, M, MAC, M+H and NFU + Infinity. The [theorem index](nf-bb192/SET-THEORY-PROOFS.md) identifies the statements and their formal scope.
