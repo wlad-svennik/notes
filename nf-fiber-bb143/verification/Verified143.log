@@ -1,0 +1,18 @@
+Fiber.halt_iff_nfcs_refutation : Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗔 ⊢ ⊥
+Fiber.nonhalting_iff_consistent_nfcs :
+  ¬Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Entailment.Consistent 𝗡𝗙𝗔
+'Fiber.file143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.generated_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]

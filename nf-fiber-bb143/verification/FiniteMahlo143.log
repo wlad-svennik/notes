@@ -1,0 +1,24 @@
+Fiber.halt_iff_nfcs_refutation : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗔 ⊢ ⊥
+Fiber.halt_iff_zfcm_refutation : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗭𝗙𝗖𝗠 ⊢ ⊥
+Fiber.halts_iff_some_mahlo_level : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ n, level n ⊢ ⊥
+Fiber.nonhalting_iff_all_mahlo_levels :
+  ¬Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ ∀ (n : ℕ), Entailment.Consistent (level n)
+'Fiber.halt_iff_zfcm_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halts_iff_some_mahlo_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_all_mahlo_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.verified143' depends on axioms: [propext, Classical.choice, Quot.sound]

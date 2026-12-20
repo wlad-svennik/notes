@@ -1,0 +1,19 @@
+Checking 133 Lean modules for Early143
+25/133 (106 s)
+50/133 (195 s)
+75/133 (381 s)
+100/133 (403 s)
+125/133 (429 s)
+133/133 (439 s)
+leanchecker Numerical
+leanchecker Serialize
+leanchecker FiberLogic
+leanchecker FiberModel
+leanchecker PackReader
+leanchecker Early143
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CompactCS.packReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalt_of_reader_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.system_of_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.

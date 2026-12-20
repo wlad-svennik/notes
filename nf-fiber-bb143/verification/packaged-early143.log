@@ -1,0 +1,17 @@
+Checking 133 Lean modules for Early143
+25/133 (29 s)
+50/133 (96 s)
+75/133 (123 s)
+100/133 (137 s)
+125/133 (148 s)
+133/133 (151 s)
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CompactCS.packReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalt_of_reader_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.system_of_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.
+'CheckWord.ordered' does not depend on any axioms
+'CheckWord.exact_text' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]

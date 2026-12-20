@@ -1,0 +1,127 @@
+start TowerCantorDefs
+210 TowerCantorDefs ok 0
+failed 0 of 105
+start TowerCantorSound
+9 TowerCantorSound ok 0
+start MHPrep
+89 MHPrep ok 0
+start MHCantor
+92 MHCantor ok 0
+start MHArithC
+96 MHArithC ok 0
+start NFUCantorInterp
+102 NFUCantorInterp ok 0
+start InjectionTower146
+105 InjectionTower146 ok 0
+start NFCSModelReadback
+108 NFCSModelReadback ok 0
+start NFCSLower143
+111 NFCSLower143 ok 0
+start Verified143
+114 Verified143 ok 0
+failed 0 of 453
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+leanchecker NFCSModelReadback
+passed NFCSModelReadback
+leanchecker InjectionTower146
+passed InjectionTower146
+leanchecker NFCSLower143
+passed NFCSLower143
+leanchecker Verified143
+passed Verified143
+Fiber.halt_iff_nfcs_refutation : Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗔 ⊢ ⊥
+Fiber.nonhalting_iff_consistent_nfcs :
+  ¬Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Entailment.Consistent 𝗡𝗙𝗔
+'Fiber.file143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.generated_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 453 compiled modules against the distribution for Verified143
+SHA256 d8c652ec52a2a6030987d19c4077db031afb911451ddb32a8503a4edb5c4f745 NF_CS_143.tm
+DIRECT ENDPOINT OK
+start FiniteLevels146
+3 FiniteLevels146 ok 0
+start ZFChoice
+115 ZFChoice ok 0
+start ZFSmall
+207 ZFSmall ok 0
+start ZFClub
+395 ZFClub ok 0
+start ZFTup
+419 ZFTup ok 0
+start ZFPart
+542 ZFPart ok 0
+start ZFFin
+548 ZFFin ok 0
+start ZFIdx
+575 ZFIdx ok 0
+start ZFRank
+588 ZFRank ok 0
+start ZFSkolem
+596 ZFSkolem ok 0
+start ZFTask
+609 ZFTask ok 0
+start ZFWin
+614 ZFWin ok 0
+start ZFHull
+618 ZFHull ok 0
+start ZFHullAut
+624 ZFHullAut ok 0
+start ZFAutData
+627 ZFAutData ok 0
+start NFUAut
+631 NFUAut ok 0
+start NFUAutModel
+650 NFUAutModel ok 0
+start NFUAutCS
+767 NFUAutCS ok 0
+start NFUAutCant
+773 NFUAutCant ok 0
+start NFUIAConsistent
+776 NFUIAConsistent ok 0
+start FiniteMahlo143
+778 FiniteMahlo143 ok 0
+failed 0 of 488
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+leanchecker FiniteLevels146
+passed FiniteLevels146
+leanchecker FiniteMahlo143
+passed FiniteMahlo143
+Fiber.halt_iff_nfcs_refutation : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗔 ⊢ ⊥
+Fiber.halt_iff_zfcm_refutation : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗭𝗙𝗖𝗠 ⊢ ⊥
+Fiber.halts_iff_some_mahlo_level : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ n, level n ⊢ ⊥
+Fiber.nonhalting_iff_all_mahlo_levels :
+  ¬Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ ∀ (n : ℕ), Entailment.Consistent (level n)
+'Fiber.halt_iff_zfcm_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halts_iff_some_mahlo_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_all_mahlo_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.verified143' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 488 compiled modules against the distribution for FiniteMahlo143
+SHA256 d8c652ec52a2a6030987d19c4077db031afb911451ddb32a8503a4edb5c4f745 NF_CS_143.tm
+FULL ENDPOINT OK

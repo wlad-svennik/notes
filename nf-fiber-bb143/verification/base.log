@@ -1,0 +1,15 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+leanchecker Rising
+passed Rising
+leanchecker Retrieve
+passed Retrieve
+leanchecker Fresh
+passed Fresh
+leanchecker Cascade
+passed Cascade
+leanchecker Words
+passed Words
+leanchecker BinaryTM
+passed BinaryTM
+leanchecker RisingQuot
+passed RisingQuot

@@ -19,12 +19,12 @@ listed theory proves a contradiction. All counts exclude the halt state.
 | --- | ---: | --- |
 | [Pure NF](nf-bb130/) | [130](nf-bb130/Pure_NF_130.tm) | The [full Lean replay](nf-efa-bounds-20261214/formal/reports/nf130-full-theory-build.log) passed, including `PureMachine.checked_machine`. |
 | [NF + full Rosser Axiom of Counting (AxCount)](nf-axcount-bb136/) | [136](nf-axcount-bb136/machine.tm) | [Lean 4.35.0 and leanchecker](nf-axcount-bb136/replay.log) verified the blank-tape equivalence. |
-| [NF + full Cantorian Sets (CS)](nf-fiber-bb144/) | [144](nf-fiber-bb144/machine.tm) | Lean verified the [blank-tape equivalence](nf-fiber-bb144/proof/Verified144.lean) and the [finite Mahlo transfer](nf-fiber-bb144/proof/FiniteMahlo144.lean). |
+| [NF + full Cantorian Sets (CS)](nf-fiber-bb143/) | [143](nf-fiber-bb143/machine.tm) | Lean verified the [blank-tape equivalence](nf-fiber-bb143/proof/Verified143.lean) and the [finite Mahlo transfer](nf-fiber-bb143/proof/FiniteMahlo143.lean). |
 
 The [137-state Counting variant](nf-axcount-bb137/) uses a reversed test and a shorter program.
 The earlier [138-state Counting machine](nf-axcount-bb138/) includes a Lean and Nanoda certificate.
 
-The [144-state table](nf-fiber-bb144/), the [145-state table](nf-fiber-bb145/), the [146-state table](nf-fiber-bb146/) and the two earlier [147-state tables](nf-cs-bb147/) halt exactly when, for some natural number *n*,
+The [143-state table](nf-fiber-bb143/), the [144-state table](nf-fiber-bb144/), the [145-state table](nf-fiber-bb145/), the [146-state table](nf-fiber-bb146/) and the two earlier [147-state tables](nf-cs-bb147/) halt exactly when, for some natural number *n*,
 ZFC plus the existence of an *n*-Mahlo cardinal proves a contradiction.
 
 The [14 December numerical transfer paper](nf-efa-bounds-20261214/NF_EFA_numerical_bounds.md)
@@ -34,8 +34,8 @@ The full EFA argument also relies on written proofs of the arithmetic translatio
 
 ### A new combinatory logic
 
-The [144-state machine](nf-fiber-bb144/) runs forever exactly when the seven-rule theory in [FiberLogic.lean](nf-fiber-bb144/proof/FiberLogic.lean) has a model.
-Lean proves that this is equivalent to consistency of full NF+CS. The [new reader rule](nf-fiber-bb144/Proof.md) recovers the value of a constant function. This lets the decoder use 51 states, down from 52.
+The [143-state machine](nf-fiber-bb143/) runs forever exactly when the [seven-rule theory](nf-fiber-bb143/proof/FiberLogic.lean) has a model.
+Lean proves that this is equivalent to consistency of full NF+CS. The [reader rule](nf-fiber-bb143/Proof.md) uses one witness $w$ per selector and stores the sample at $wJ$. The decoder now uses 50 states, down from 51.
 
 ### NF + SO + LO candidate
 

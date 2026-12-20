@@ -1,0 +1,4 @@
+PASS 143 states 140 symbols 2051 instructions 431118 startup 6 False True
+d8c652ec52a2a6030987d19c4077db031afb911451ddb32a8503a4edb5c4f745
+{'phases': 3016, 'gates': 3042, 'return_25': 2051, 'return_26': 964, 'longest_phase': 333, 'dummy_L': 22, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2051}
+PASS word agrees with Lean definitions, table agrees with Lean input

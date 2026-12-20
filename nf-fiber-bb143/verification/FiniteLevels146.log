@@ -1,0 +1,14 @@
+NFCS.FiniteMahlo.models_scheme_iff {V : Type} [SetStructure V] [Nonempty V] :
+  V↓[ℒₛₑₜ] ⊧* 𝗭𝗙𝗖𝗠 ↔ V↓[ℒₛₑₜ] ⊧* 𝗭𝗙𝗖 ∧ ∀ (n : ℕ), ∃ κ, MH.MahloW (fun x => True) n κ
+NFCS.FiniteMahlo.level_zero_iff {V : Type} [SetStructure V] [Nonempty V] :
+  V↓[ℒₛₑₜ] ⊧ Axiom.mahlo 0 ↔ ∃ κ, MH.InaccW (fun x => True) κ
+NFCS.FiniteMahlo.level_mono {i j : ℕ} (hij : i ≤ j) : level i ⪯ level j
+NFCS.FiniteMahlo.provable_iff (φ : Sentence ℒₛₑₜ) : 𝗭𝗙𝗖𝗠 ⊢ φ ↔ ∃ n, level n ⊢ φ
+NFCS.FiniteMahlo.consistent_iff : Entailment.Consistent 𝗭𝗙𝗖𝗠 ↔ ∀ (n : ℕ), Entailment.Consistent (level n)
+'NFCS.FiniteMahlo.exact_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.models_scheme_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.level_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.level_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.consistent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
