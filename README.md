@@ -61,6 +61,15 @@ an otherwise blank tape.
 
 [Proposed edits to the Busy Beaver wiki page Logical independence](wiki/).
 
+## Zermelo–Fraenkel set theory
+
+R. Gutin’s [150-state ZF machine](zf-bb150/) reduces the earlier fused
+construction by seven states. The [written proof](zf-bb150/ZF_Fusion_150.pdf)
+argues that the [binary table](zf-bb150/ZF_Fusion_150.tm) halts on a blank tape
+if and only if ZF is inconsistent. Two independent programs checked the
+[controller](zf-bb150/verification/checks.log). End-to-end Lean verification
+of this version remains open.
+
 ## Second-order arithmetic
 
 R. Gutin’s [154-state binary machine](z2-bb154/Z2_154.tm) halts on a blank tape

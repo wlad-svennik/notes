@@ -1,0 +1,77 @@
+cost 74 n 81 lower 71
+cost 71 n 81 lower 71
+cost 70 n 81 lower 70
+cost 69 n 80 lower 69
+cost 68 n 80 lower 68
+cost 67 n 79 lower 67
+round 0 iterations 1532 lower 67 best 67 errors 0
+cost 66 n 79 lower 66
+cost 65 n 77 lower 65
+round 1 iterations 7441 lower 65 best 65 errors 0
+round 2 iterations 13234 lower 65 best 65 errors 0
+cost 64 n 80 lower 64
+cost 63 n 78 lower 63
+cost 62 n 77 lower 62
+round 25 iterations 148214 lower 62 best 62 errors 0
+round 50 iterations 294054 lower 62 best 62 errors 0
+round 75 iterations 440035 lower 62 best 62 errors 0
+round 100 iterations 584217 lower 62 best 62 errors 0
+round 125 iterations 728966 lower 62 best 62 errors 0
+round 150 iterations 873401 lower 62 best 62 errors 0
+round 175 iterations 1019869 lower 62 best 62 errors 0
+round 200 iterations 1165472 lower 62 best 62 errors 0
+round 225 iterations 1324387 lower 62 best 62 errors 0
+round 250 iterations 1467432 lower 62 best 62 errors 0
+round 275 iterations 1625513 lower 62 best 62 errors 0
+round 300 iterations 1767560 lower 62 best 62 errors 0
+round 325 iterations 1912662 lower 62 best 62 errors 0
+round 350 iterations 2056662 lower 62 best 62 errors 0
+round 375 iterations 2201738 lower 62 best 62 errors 0
+round 400 iterations 2347301 lower 62 best 62 errors 0
+round 425 iterations 2492325 lower 62 best 62 errors 0
+round 450 iterations 2636199 lower 62 best 62 errors 0
+round 475 iterations 2779626 lower 62 best 62 errors 0
+round 500 iterations 2921118 lower 62 best 62 errors 0
+round 525 iterations 3064236 lower 62 best 62 errors 0
+round 550 iterations 3206105 lower 62 best 62 errors 0
+round 575 iterations 3348811 lower 62 best 62 errors 0
+round 600 iterations 3489767 lower 62 best 62 errors 0
+round 625 iterations 3644910 lower 62 best 62 errors 0
+round 650 iterations 3787233 lower 62 best 62 errors 0
+round 675 iterations 3928894 lower 62 best 62 errors 0
+round 700 iterations 4073465 lower 62 best 62 errors 0
+round 725 iterations 4218376 lower 62 best 62 errors 0
+round 750 iterations 4365287 lower 62 best 62 errors 0
+round 775 iterations 4511067 lower 62 best 62 errors 0
+cost 61 n 72 lower 61
+cost 60 n 74 lower 60
+round 800 iterations 4671688 lower 60 best 60 errors 0
+cost 59 n 73 lower 59
+round 825 iterations 4832784 lower 59 best 59 errors 0
+round 850 iterations 4995069 lower 59 best 59 errors 0
+cost 58 n 71 lower 58
+round 875 iterations 5142027 lower 58 best 58 errors 0
+round 900 iterations 5286891 lower 58 best 58 errors 0
+round 925 iterations 5432324 lower 58 best 58 errors 0
+round 950 iterations 5577360 lower 58 best 58 errors 0
+cost 57 n 70 lower 57
+round 975 iterations 5720714 lower 57 best 57 errors 0
+round 1000 iterations 5852315 lower 57 best 57 errors 0
+round 1025 iterations 5981525 lower 57 best 57 errors 0
+round 1050 iterations 6112043 lower 57 best 57 errors 0
+round 1075 iterations 6257118 lower 57 best 57 errors 0
+round 1100 iterations 6388923 lower 57 best 57 errors 0
+round 1125 iterations 6519589 lower 57 best 57 errors 0
+round 1150 iterations 6677801 lower 57 best 57 errors 0
+round 1175 iterations 6809781 lower 57 best 57 errors 0
+round 1200 iterations 6942402 lower 57 best 57 errors 0
+round 1225 iterations 7074917 lower 57 best 57 errors 0
+round 1250 iterations 7207714 lower 57 best 57 errors 0
+round 1275 iterations 7354798 lower 57 best 57 errors 0
+round 1300 iterations 7486834 lower 57 best 57 errors 0
+round 1325 iterations 7621255 lower 57 best 57 errors 0
+round 1350 iterations 7766387 lower 57 best 57 errors 0
+round 1375 iterations 7897782 lower 57 best 57 errors 0
+round 1400 iterations 8029768 lower 57 best 57 errors 0
+round 1425 iterations 8161204 lower 57 best 57 errors 0
+best 57 moves 8286907

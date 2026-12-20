@@ -1,0 +1,36 @@
+Literal table 3da3db7f7fcf4cd0f223ec5fcd0decc2d3c1fa6d22adec6f4f072a1d31607714
+States 150 halt transition (44, 0) (0, -1, 150)
+Startup {'steps': 432506, 'state': 127, 'head': -10, 'address': 342, 'ones': 581}
+Local rewrites 13
+Register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 3242, 'gates': 3278, 'return_25': 2207, 'return_26': 1034, 'longest_phase': 351, 'dummy_L': 32, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2207}
+Both literal inputs regenerated and checked.
+Slots, maximum matching, table cost 35 36 15 56
+0 pairs using recursive relays
+35 left slots, 36 right slots, 18 direct pairs, 18 with recursive relays
+15 disjoint pairs in the layout, 15 vertices covering every edge
+56 decoder states including reset, plus one comparison state.
+Cover 1/(((*+)(Z*))(B((CA)*))) 1/(((*+)(Z*))*) 1/(((*+)(Z*))A) 1/(((BA)((*(B(C*)))(*+)))(*+)) 1/((*(B(C*)))+) 1/((BA)(C(*+))) 1/((BA)(Z(*+))) 1/(*(*(B(C*)))) 1/(*(B(C*))) 1/(*+) 1/(B(C(Z(*+)))) 1/(BA) 1/(CA) 1/(Z(C(*+))) 1/(Z+)
+150 working states, one halt edge, 66 unchanged engine transitions
+432506 steps from blank to exact checkpoint at state 127, head -10
+9 rows, 158 symbols, 90 safe shifted entries
+First cache width 174 bits
+2207 arithmetic instructions, 145996 instruction/support pairs
+3242 controller paths including entry, maximum 351 controller steps
+3278 selector visits, extra zero tests {'C': 2, 'L': 32, 'O': 3}
+Table SHA-256 3da3db7f7fcf4cd0f223ec5fcd0decc2d3c1fa6d22adec6f4f072a1d31607714
+157 states 9 rows 183 symbols 2477 instructions 3637 paths
+150 states 9 rows 158 symbols 2207 instructions 3242 paths
+Startup counts 434494 432506
+Old row 8 to new row 1 symbols 55 to 42
+Old row 6 to new row 6 symbols 26 to 13
+Old row 9 to new row 9 symbols 15 to 16
+Command tests, observe / detach / axiom entry 204 204 96
+Epoch reset tests 270
+engine write at 6/1 rejected (changed engine state 6)
+immediate halt at 0/0 rejected (premature halt during startup)
+controller write at 117/0 rejected (expected +T, saw +B)
+missing last-row guard rejected (last-row guard failed)
+non-atomic premise rejected (non-atomic premise)
+shifted 2 in first batch rejected (false hit before cursor 2)
+different instruction stream rejected (unsafe extra decrement)

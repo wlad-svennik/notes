@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173855}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{muted}{HTML}{4D6175}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Preimages and a 150-state ZF machine},pdfauthor={R. Gutin}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily R. Gutin\quad / \quad The fused calculus for ZF}
+\fancyhead[R]{\small\color{muted}\sffamily 20 December 2026}
+\fancyfoot[L]{\small\color{sea}\sffamily PREIMAGES AND A 150-STATE ZF MACHINE}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\linespread{1.13}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\pagehead}[2]{\newpage{\color{sea}\sffamily\small\bfseries #1\par}\vspace{1mm}{\LARGE\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\tagline}[1]{\vfill\noindent{\small\color{muted}#1\par}}
+\newcommand{\panel}[1]{{\setlength{\fboxsep}{9pt}\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\smallskip}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\pow}{\mathcal P}
+
+\newcommand{\Jv}{\mathsf J_{\mathrm v}}
+\newcommand{\Jf}{\mathsf J_{0}}
+\newcommand{\B}{\mathsf B}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFm}{\mathsf{ZF}^{-}_{\mathrm R}}
+\newcommand{\ZFf}{\mathsf{ZF}^{-}_{\mathrm R}[\mathrm{fin}]}
+\newcommand{\Zo}{Z_{<\omega}}
+\newcommand{\con}{\operatorname{Con}}
+\newcommand{\equic}{\mathrel{\equiv_{\mathrm{Con}}}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\Safe}{\operatorname{Safe}}
+\newcommand{\Pers}{\operatorname{Serial}}
+\newcommand{\Pwr}{\operatorname{Pow}}
+\newcommand{\Has}{\operatorname{HasPow}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\walk}{\operatorname{Walk}}
+\newcommand{\reach}{\operatorname{Reach}}
+\newcommand{\Sc}{\mathsf S}
+\newcommand{\Ic}{\mathsf I}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\slot}[1]{{\color{sea}\boldsymbol{#1}}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\pic}[2]{\langle #1,#2\rangle_*}
+\newcommand{\su}{\mathsf S}
+\newcommand{\bisim}{\mathrel{\simeq}}
+\newcommand{\fg}{\mathsf{Gen}}
+\newcommand{\lz}{\ell}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+{\color{sea}\sffamily\small\bfseries BINARY TURING MACHINES\quad / \quad ZF\par}
+\vspace{3.5mm}
+{\fontsize{25}{30}\selectfont\bfseries Preimages and a 150-state ZF machine\par}
+\medskip
+{\large R. Gutin\par}
+\bigskip
+
+\panel{\textbf{Result.} The binary machine in \file{ZF\_Fusion\_150.tm} has 150 working states. Starting on a blank tape it halts exactly when ZF is inconsistent. The new transition table has been checked by two finite computations. The transfer to ZF is a mathematical argument.}
+
+\sub{A shorter choice equation}
+For a map $c$ and an input $b$, put $u=cb$. Ask for a map $r_c$ such that
+\[
+                         c(r_c(u))=u .
+\]
+We ask for this only when $u$ belongs to the range of $c$. To find a witness to $P(x,y)$, apply the rule to a map taking the pair $[x,y]$ to $[x,P(x,y)]$. A preimage of $[x,\mathrm{true}]$ supplies a witness. The proof also handles inputs outside the range of pairing.
+
+The raw name $c\,0$ supplies $r_c$. Prefixing a pair moves to $Q(c)=[0,c]$. The previous witness equation used 26 postfix symbols. This one uses 13. A second saving comes from applying a pair of maps to one copy of their common argument.
+
+\sub{What changed in the machine}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Earlier fusion & Preimage version\\
+\midrule
+Numerical rows & 9 & 9\\
+Postfix symbols & 183 & 158\\
+Register instructions & 2,477 & 2,207\\
+Fixed states & 93 & 93\\
+Decoder and comparison states & 64 & 57\\
+\midrule
+\textbf{Working states} & \textbf{157} & \textbf{150}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The decoder uses a different order of rows and different shared paths. Shortening the word alone gives no fixed saving in states. The count comes from the literal transition table.
+
+\tagline{The preceding machine is described in R. Gutin, \emph{One equation for collection and power sets}. The new word, assembly, checks and search source accompany this note.}
+
+\pagehead{01 \quad THE PROGRAM}{The nine rows}
+
+For natural numbers let $P(x,y)=(x+y)(x+y+1)/2+y$, $I(x,y)=2P(y,x)$ and $E(x,y)=I(x,y)+1$. Write
+\[
+ \begin{aligned}
+ fx&=I(x,f), & [x,y]&=E(y,x),\\
+ x\sim y&=I(x,y), & u\Rightarrow v&=E(u,v),\\
+ Q(c)&=[0,c], & H(c)&=c\,0,\\
+ U(t)&=1t, & T(x,y)&=0[x,y],\\
+ D(x,y,t)&=T([x,t],y).
+ \end{aligned}
+\]
+Application associates to the left. In numerical arithmetic, $H(c)=I(0,c)=c(c+1)$, with ordinary multiplication on the far right.
+
+The generated set is the least set of natural numbers containing $0$ and the following rows for $a,b\ge0,\ c>0$, closed under inferring $v$ from $u$ and $u\Rightarrow v$. Row 9 alone also requires $a>0$. For row 1 put
+\[
+                d=Q(c),\qquad v=T(d,b),\qquad s=T(Q(H(c)),Q(a)).
+\]
+\[
+\begin{aligned}
+ (1)&\quad (0[c,a])v\sim T(d,[s,b]),\\
+ (2)&\quad(c\sim a)\Rightarrow((b\sim a)\Rightarrow(b\sim c)),\\
+ (3)&\quad[cb,ab]\sim[c,a]b,\\
+ (4)&\quad a(cb)\sim(ac)b,\\
+ (5)&\quad(b\sim c)\Rightarrow(a\sim D(c,b,a)),\\
+ (6)&\quad (c\,H(c))(cb)\sim cb,\\
+ (7)&\quad U([c,b])\sim c,\\
+ (8)&\quad D(c,b,ab)\sim D(c,b,ac),\\
+ (9)&\quad(c\sim a)\Rightarrow(Q(a)b\sim[c,b]).
+\end{aligned}
+\]
+The initial fact is $0\sim0$ and the target $2$ is $0\sim1$. The letters A, B, C, Z push $a,b,c,0$. The operator $*$ combines the last two entries by $I$ and $+$ increments the top entry. The rows have lengths 42, 13, 15, 11, 16, 13, 9, 23 and 16.
+
+\sub{The two uses of composition}
+Row 4 can reassociate the left sides of rows 1 and 6 because the inner names $[c,a]$ and $H(c)$ are positive. Row 3 then allows the use of one copy of $v$ in place of two. In the quotient built below the resulting identities read
+\[
+ T(cv,av)=T(d,[s,b]),\qquad c(H(c)(cb))=cb.
+\]
+Here a name in function position denotes its action. Equal points need not induce equal actions.
+
+\pagehead{02 \quad POINTS AND ACTIONS}{From no derivation to represented maps}
+
+Suppose $2$ is not generated. Write $x\sim y$ also for membership of that atom in the generated set. For $x>0$, row 7 gives $r=U([x,0])\sim x$ with $r>0$. Row 2 compares two edges with a common right endpoint. Using the same edge twice gives $r\sim r$. Now row 5 gives $x\sim D(r,r,x)$, yielding $x\sim x$. Zero is reflexive by the initial fact. For $x>0$, if $x\sim y$, comparison with $y\sim y$ gives $y\sim x$. The positive names therefore carry an equivalence relation.
+
+If $b\sim c$ and $c>0$, apply row 5 to $ab,ac$. Row 8 identifies the two resulting positive gate expressions. Since $ac>0$, row 2 gives $ab\sim ac$, including the case $ab=0$. Row 9 now gives $Q(a)b\sim[a,b]$ for $a>0$. Thus pairing respects a change in the second argument along an edge with positive target, and a change in the first argument between equivalent positive names.
+
+\sub{Representing zero}
+Let $z=D(1,1,0)>0$. Then $0\sim z$. If $0\sim x$ with $x>0$, change the second argument of $[1,0]$, then the first argument of $[[1,0],1]$, then apply name $0$. This gives $z\sim D(1,1,x)$, whereas $x\sim D(1,1,x)$. Thus $x\sim z$. The quotient of positive names has a well-defined point $p$ for raw zero, the class of $z$. The class $q$ of $1$ differs from $p$, since otherwise $0\sim1$ by row 2. The action of any name $f$ at $p$ agrees with the point of $f0$ by the application property above. A raw pair whose first name is positive represents the pair of its points even when its second name is zero.
+
+\sub{The available maps}
+Each raw name induces a unary map. Its point alone need not determine that map. Row 9 represents $t\mapsto[x,t]$, row 7 supplies $U([x,t])=x$, and row 4 composes maps whenever the inner name is positive. This gives positive names for constants. Pairing the prefix with constant $x$ by row 3 and applying $0$ yields identity since $T([x,t],x)=t$ by row 5. Composing with this identity supplies a positive name for every represented map. We therefore have constants, identity, composition and pointwise pairing. Also $R(t)=T(t,U(t))$ satisfies $R([x,y])=y$.
+
+Row 6 has positive endpoints and $H(c)>0$. By row 4 the action of $c\,H(c)$ is the composite of the action of $c$ after that of $H(c)$. For each represented $f$, fix a positive name $c$ and let $q_f$ be the action of $H(c)$. We have
+\[
+      f(q_f(f(t)))=f(t),\qquad D(x,x,t)=t,\qquad D(x,y,f(x))=D(x,y,f(y)).
+\]
+These are identities on the quotient and survive further congruence quotients. Congruences respect pairing and every represented unary map. All references to $f,q_f$ keep the chosen names fixed. The preimage law is an unconditional equation, so it survives the quotient directly.
+
+\pagehead{03 \quad CHOICE}{Boolean tests before simplicity}
+
+Take a maximal congruence separating $p,q$, which exists since unions of chains still separate them. Continue to write $p,q$ for their images. In the quotient, every nonidentity congruence identifies $p,q$ by maximality.
+
+For distinct $x,y$ let $e(t)=D(x,y,t)$ and set
+\[
+          r\equiv s\quad\Longleftrightarrow\quad
+          e(f(r))=e(f(s))\text{ for every represented }f.
+\]
+This is a congruence. Composition handles unary maps. Each operation of pairing with a fixed point in either argument is represented, so the two arguments can be varied successively. Row 8 gives $x\equiv y$, hence $p\equiv q$. In particular $D(x,y,p)=D(x,y,q)$, and the same equality holds after applying any represented $f$ to the two final arguments.
+
+\sub{A Boolean test}
+Put $h(t)=D(p,q,t)$ and $k=h(p)=h(q)$. Applying the preceding conclusion with $x=p,y=q$ and $f(t)=D(t,q,p)$ shows $h(k)=h(p)=k$. Choose $m$ in $\{p,q\}$ different from $k$. The represented operation
+\[
+          N(x,y,t)=D\bigl(D(x,y,p),D(x,y,q),t\bigr)
+\]
+returns $t$ when $x\ne y$ and $h(t)$ when $x=y$. On $\{m,k\}$, $h$ is constantly $k$. Hence, with $m$ for true and $k$ for false, $N(x,y,m)$ tests inequality, $N(P,m,m)$ tests negation, and $N(P,k,Q)$ computes conjunction of Boolean inputs.
+
+\sub{Choosing a witness}
+Given a represented test $P(x,y)$ form
+\[
+             f(t)=[U(t),P(U(t),R(t))],\qquad w=q_f([x,m]).
+\]
+Existence of a $y$ passing the test is itself tested by $f(w)=[x,m]$. Indeed, if they coincide then $U(w)=x$ and $R(w)$ passes the test with $x$, even if $w$ is not itself a pair. Conversely any witness $y$ gives the preimage $[x,y]$, so the new row forces $f(w)=[x,m]$.
+
+The point language has equality, pairing, all represented unary maps and point parameters. Coding tuples by pairs and using the two projections proves by formula induction that all first-order relations in the point language with parameters have represented tests. Quantification is over points, never over names. The same construction supplies uniform witnesses on nonempty fibres. In particular applying it to a functional graph represents every definable total function. A partial function on a definable domain may be extended by a fixed default value outside that domain.
+
+Now a represented $f$ can take any two prescribed values on $p,q$. Thus $h(f(p))=h(f(q))$ gives $h(t)=k$ for all $t$. Also any congruence identifying $p,q$ is universal, so the quotient is simple. 
+
+\pagehead{04 \quad BOUNDS}{Collection and storage with the new default}
+
+Use $k$ as the distinguished default point in the forward construction. It need not equal either of the original distinguished points. In the expression $M(t)=[p,t]$ use the positive representative $z$ of $p$. The raw tag $[0,t]$ has a different role. We have
+\[
+              T(M(t),p)=t,\qquad T(M(t),q)=k .
+\]
+Thus $B_{M(t)}$ contains $k,t$, where $B_d=\{T(d,y):y\text{ a point}\}$. The two reader inputs are $p,q$, independently of which Boolean value was used for true.
+
+For a represented $f$ choose a positive name $c$. Let $d$ be the point of $Q(c)$ and $e$ the point of $Q(H(c))$. For any represented $g$ choose a positive name $a$. The action of $[c,a]$ is pointwise pairing by row 3 and the action of $0[c,a]$ is its composite with the action of $0$ by row 4. In row 1 take $s$ to be $T(e,\text{point of }Q(a))\in B_e$ and let $b$ range over positive representatives of $y$. This gives
+\[
+              T(d,[s,y])=T(f(v),g(v)),\qquad v=T(d,y).
+\]
+The same $s$ works for every $y$, and the bound $e$ was fixed before $g$ was chosen. Taking $g$ constant gives $B_{f(v)}\subseteq B_d$ whenever $v\in B_d$. Call $d$ a hull for $f$. Call a definable class small if it lies in some $B_a$.
+
+\sub{Collection}
+To enlarge $B_a$, use $f(k)=a$ and $f(t)=M(k)$ otherwise. Nonemptiness of $B_d$ forces $k\in B_d$, and then $B_a\subseteq B_d$. For two enlarged bounds $B_a,B_b$ choose $u\in B_a$ different from $k$, unless the second already suffices. Use $f(k)=a$, $f(u)=b$ and $M(k)$ elsewhere. Every resulting bound contains $k$, so the hull first includes $B_a$ and then $B_b$.
+
+For small $X\subseteq B_a$ and a definable family of small classes $Y_x$, uniformly select indices $b(x)$ with $Y_x\cup\{k\}\subseteq B_{b(x)}$. This selection uses the first-order condition $\forall t\,((t\in Y_x\lor t=k)\Rightarrow\exists z\,T(b(x),z)=t)$. Enlarge $B_a$ to include $k$. Use $f(k)=a$, $f(t)=b(t)$ on $X$ away from $k$, and $M(k)$ otherwise. Its hull contains all the required fibres except possibly the one at $k$, which a finite union adds. Singletons give definable images. Applying the same conclusion to tagged fibres gives disjoint sums and products.
+
+\sub{Storing subsets}
+Choose $u\ne R(k)$ and set $S(x)=[x,u]$. This injection misses $k$. A hull for $t\mapsto M(S(t))$ contains $k$ and is closed under $S$. For a small $X$ choose $B_a$ containing $S[X]\cup\{k\}$. Use $f(k)=a$ and $f(t)=M(t)$ elsewhere. Its hull $B_d$ contains $S[X]$. For a definable $Y\subseteq X$, take $g$ equal to $p$ on $S[Y]$ and $q$ elsewhere. The corresponding code $s\in B_e$ satisfies
+\[
+         x\in Y\quad\Longleftrightarrow\quad
+         x\in X\ \land\ \exists y\;(T(d,y)=S(x)=T(d,[s,y])).
+\]
+The code domain $B_e$ is small and independent of $Y$. Carry $e$ as an extra point parameter in the graph code. In the general test for coded subsets quantify over $d,e,s$ with $s\in B_e$. Every such triple defines a subset by the displayed reader and the fixed choices just constructed cover all definable subsets. In the power set construction itself range only over $s\in B_e$ for those fixed choices.
+
+\pagehead{05 \quad THE INTERPRETATION}{Interpreting sets as graphs}
+
+All definitions in this section use the point language with parameters. A field $X\subseteq B_a$ that is definable can be specified by the tuple $(a,d,e,s)$ using the subset reader on $B_a$. A relation on $X$ is a subset of a bound on $X\times X$, so it can likewise be specified by a finite tuple, ignoring edges outside the field. Such tuples are themselves coded by points. A graph code consists of a field, an edge relation and a root in the field. Require every nonempty coded subset of the field to have an element with no child in that subset. This first-order condition is equivalent to well-foundedness for all definable subsets by the reader above. No external well-foundedness is needed.
+
+Write $(G,x)$ for a graph rerooted at $x$, retaining the entire field. Two rooted graphs are equivalent if some coded relation between their fields relates their roots and matches children in both directions at every related pair. Such a relation is a bisimulation. This is a definable test. Identity, inverse and relational composition are definable on small products, hence coded. They give an equivalence relation. Between fixed fields the relation of being bisimilar is itself a coded bisimulation, as the definable union of all such relations. If the children of two roots match up to bisimilarity in both directions, adding the root pair to that relation gives a bisimulation.
+
+\sub{The membership relation}
+Take the external quotient by this equivalence. A set belongs to a rooted graph when it is equivalent to a rerooting at a child of the root. Child matching gives well-defined membership, and the preceding root-pair argument gives Extensionality. Every formula of set theory translates to a point formula by these tests and by restricting quantifiers to valid graph codes. For Foundation, in a graph representing a nonempty set take the definable subset of all field elements whose rerootings represent members of that set. A minimal element represents a member disjoint from the set. Taking all such field elements handles duplicate representatives.
+
+\sub{Collecting graphs}
+For a definable family of graphs indexed by a small class, tag each field by its index, take the disjoint union and add a fresh root pointing to the old roots. Different outer tags separate the fresh root and components. The field is small by the family lemma and the edges lie in its square. Every nonempty definable subset meets a component, in which case a minimal element there suffices, or contains just the new root. Each component embedding preserves the represented set by bisimulation.
+
+This gives Empty Set and Pairing. For Union collect rerootings at grandchildren, indexed by pairs consisting of a child and its child. For Separation restrict the children by the translated formula. For Replacement, select a valid output graph uniformly for each child using the witness construction. Functionality on equivalence classes makes repetitions harmless. For Power Set use the fixed small domain $B_e$ of codes for subsets of the children. Each code gives a graph by collecting rerootings over its indicated children. Select such graphs uniformly and collect them over $B_e$. Any represented subset of the original set corresponds to the definable class of all children representing its members, so it occurs in this collection.
+
+\pagehead{06 \quad INDUCTION}{Infinity}
+
+In the small inductive class constructed above, take $N$ to be the intersection of all coded subclasses containing $k$ and closed under $S$. This intersection is definable, hence coded. It satisfies induction for every definable predicate with parameters. In particular $N=\{k\}\cup S[N]$. For $x,y\in N$ let $x<y$ mean that every coded successor-closed subclass of $N$ containing $S(x)$ contains $y$. This defines the least such class of successors of $x$. It excludes $k$ since $S[N]$ is such a class. By minimality it is the union of $\{S(x)\}$ and its own successor image. Thus by injectivity
+\[
+                x<S(y)\quad\Longleftrightarrow\quad x=y\ \lor\ x<y.
+\]
+Let a definable predicate be progressive, meaning that it holds at any point whenever it holds at all its predecessors. Induct on $y$ to show that the predicate holds at $y$ and at each $x<y$. The base case uses that $k$ has no predecessors. For the step, the recurrence gives the predicate at every predecessor of $S(y)$, and progressiveness gives it at $S(y)$ itself. A nonempty definable class with no minimal element would have a progressive complement, which is impossible. The graph on $N$ whose children are predecessors, with one extra root above all elements of $N$, is valid. Its point $k$ represents the empty set and $S(y)$ represents the set successor of $y$. This gives Infinity, completing the interpretation of ZF.
+
+\sub{Starting the converse}
+Assume ZF is consistent. By completeness and the constructible universe theorem choose a model of ZF plus $V=L$. Its universe is the point domain. All set constructions and rank arguments below are internal to the model. Its set-like definable global well-order supplies a least element of every nonempty definable class.
+
+Fix a default point $o$ of low rank. Use disjoint injective tags increasing rank for pairs, tables $K=\kappa(A,\tau)$ with $o\in A$, and codes $\gamma(K,\sigma)$ for self-maps $\sigma$ of $A$. All tags avoid $o$. Write $C(K)$ for the set of these codes. Fix envelopes $O([x,t])=\{o,t\}$, $O(K)=A$ for tables, and $O(v)=\{o\}$ otherwise. These sets are determined before the operation $T$ is defined.
+
+\pagehead{07 \quad THE CONVERSE}{Realization from consistency}
+Set $U([x,t])=x$ with default $o$. For pairs use $T([x,t],y)=t$ when $y=x$ and $o$ otherwise. For a table put
+\[
+                  T(K,[\gamma(K,\sigma),y])=\sigma(T(K,y)).
+\]
+For two tables $K,K'$ whose annotations contain natural indices $r,j$ and finite dictionaries, read the entry at $(r,j)$ from the table with the larger index, choosing the first table on a tie. Return that entry as $T(K,K')$ only if it belongs to the first table's set $A$. Return $o$ on missing or malformed inputs, or for any remaining cases.
+
+The sole recursive clause removes an outer pair from the second input, leaving the first fixed. The two table cases are disjoint. Rank recursion, or evaluation along the finite chain of outer pair removals, defines $T$ and proves $T(v,y)\in O(v)$. The dictionary test makes no call to $T$ and uses no previously assigned names.
+
+\sub{Assigning points and actions}
+Assign to each standard natural number $n$ a point $p_n$ and a definable unary action $F_n$ by external induction. Each stage also prepares a table $K_n$ after $F_n$ has been assigned.
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}\item Set $p_0=o$, $F_0([x,y])=T(x,y)$ with value $o$ elsewhere. This gives $F_0(o)=o$ as needed at $0\,0=0$. Set $p_1=K_0$ and $F_1=U$.
+\item A positive even name $fx$ has point $F_f(p_x)$. For $x>0$ its action is $F_f\circ F_x$. For $x=0$ necessarily $f>0$ and the name is $H(f)$. Its action at $t$ chooses the least $y$ satisfying $F_f(y)=t$, with default $o$ when absent.
+\item A name $[x,y]$ with $x>0$ has point $[p_x,p_y]$ and action the pointwise pair of $F_x,F_y$.
+\item For $c>0$, the point of $Q(c)$ is $K_c$ and its action sends $t$ to $[p_c,t]$. At $Q(0)=1$ retain action $U$. The guards in rows 3, 4, 6, 7 and 9 keep the special cases separate.
+\end{itemize}
+The indices used by each clause are smaller than the name being assigned. In particular $H(i)>i$ for $i>0$ and $Q(i)>i$ for $i\ge0$. The point $p_{H(i)}=F_i(o)$ may be $o$. The point $p_{Q(H(i))}$ is nevertheless $K_{H(i)}$ because the tag uses the numerical index, independently of its point.
+
+\pagehead{08 \quad THE CONVERSE}{How a later table stores the code}
+At stage $n$, start $X_0$ with $\{o\}$. If $n=H(i)$ for some $i>0$, also include all of $C(K_i)$. There is at most one such $i$ since $H$ is strictly increasing, and $K_i$ already exists. Form
+\[
+    X_{\ell+1}=X_\ell\cup\bigcup_{v\in X_\ell}O(F_n(v)),
+                  \qquad A_n=\bigcup_{\ell\in\omega} X_\ell.
+\]
+These are sets by Replacement. For every pair $i>0,\ j\ge0$ with $\max(H(i),j)=n$, form the set function
+\[
+             \sigma_{ij}(v)=T(F_i(v),F_j(v)),\qquad v\in A_i.
+\]
+It maps $A_i$ to itself by the envelope bound and closure of $A_i$. Store $\gamma(K_i,\sigma_{ij})$ at dictionary key $(H(i),j)$, and finish $K_n$ with set $A_n$ and this indexed dictionary. Only finitely many pairs occur. Even when $j=n$, the action $F_j$ is available before the dictionary is built. No entry refers to the table under construction. This is a finite formula construction for each standard index and does not require external well-foundedness of the chosen model.
+
+\sub{Evaluating row 1}
+At every needed key, the stored code lies in $C(K_i)\subseteq A_{H(i)}$, so validation succeeds. Thus
+\[
+               T(K_{H(i)},K_j)=\gamma(K_i,\sigma_{ij}).
+\]
+Putting $i=c,\ j=a$ and $y=p_b$, the point of $v$ in row 1 is $T(K_i,y)\in A_i$. Its right side evaluates to $\sigma_{ij}(T(K_i,y))$, exactly the point of the left side by composition and pointwise pairing.
+
+\sub{Truth of the numerical rules}
+
+Interpret the truth of $I(x,y)$ as $p_x=p_y$ and that of $E(x,y)$ as material implication from the truth of $x$ to the truth of $y$. This is well-defined numerically since the arguments of the odd code are smaller. The calculation above gives row 1. Equality gives row 2. The pointwise pair and composition clauses give rows 3 and 4. The pair case of $T$ gives row 5 on the diagonal and row 8 both on and off the diagonal. The preimage choice gives row 6, the first projection gives row 7, and the prefix action gives row 9. The initial fact is true and detachment preserves truth. The target $2$ asserts $o=K_0$, which is false. Hence it is not generated.
+
+Together, the two directions show that the target is generated exactly when ZF is inconsistent.
+
+\pagehead{09 \quad THE BINARY MACHINE}{Counting and checking the states}
+Start in state $0$ on the two-way all-zero tape. Each line of \file{machine.tm} gives the state, bit read, bit written, direction and destination. The 300 lines specify both bits for each state $0,\dots,149$. State $150$ halts. The sole edge to it is $44\ 0\ 0\ \mathrm L\ 150$. All working states are accessible in the directed transition graph.
+
+\sub{Where the 57 states go}
+The decoder walks two binary trees, one for the program and one for the header. Repeated subtrees share code. A single physical state can also serve two different subtrees reached by opposite bits. On a branch whose targets disagree it can move back to inspect the incoming bit and then return through existing transitions.
+
+The chosen trees have 35 distinct left slots and 36 distinct right slots, a slot being a subtree together with its incoming bit. The layout pairs 15 left and right slots, leaving $35+36-15=56$ states. This includes reset. A separate comparison state brings the count to 57. With the 93 retained states this gives 150.
+
+The script \file{split\_bound.py} builds a compatibility graph for the one-bit sharing rule, including recursive use of a shared state as a relay. It gives 18 allowed edges and a vertex cover of size 15. Any disjoint set of edges uses at least one distinct cover vertex per edge. The 15 realized pairs therefore attain the maximum for these trees and that rule. Other trees and other ways of reading the tape are outside the bound.
+
+\sub{Checks of the literal table}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Result\\
+\midrule
+Steps from blank to the exact checkpoint & 432,506\\
+Unchanged engine transitions compared with the 157-state table & 66\\
+Arithmetic instruction sites & 2,207\\
+Instruction and support pairs visited & 145,996\\
+Controller paths, including entry & 3,242\\
+Register selector visits & 3,278\\
+Longest controller path in transitions & 351\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{Two independent Python implementations checked the controller. The remaining pages give the argument for unbounded execution. The Lean theorem for the predecessor concerns its own word and table. There is no new end-to-end Lean certification here.}
+
+\pagehead{10 \quad THE REGISTER ENGINE}{Reading a unary register file}
+Fix an edge between tape cells. Write $R_q(l,r)$ if the head is on the right cell of that edge and $L_q(l,r)$ if it is on the left cell. Each string is written from the edge outwards, so the nearest symbol comes first on each side. For any bit $b$ we have $L_q(bl,r)=R_q(l,br)$. Unwritten cells are zero. Define
+
+\[B(v)=1^{v+1}0,\qquad F(v_1,\ldots,v_n)=B(v_1)\cdots B(v_n),\qquad \overline{B}(v)=0\,1^{v+1}.\]
+
+The register file is on the left in the form $1^p00F(v_1,\ldots,v_n)$, and the controller on the right starts with $1r$. The entry for slot $j$ (numbering from zero) is $L_{8+j}$ for increment and $L_{17+j}$ for decrement. The return is $R_{25}$ for success and $R_{26}$ for a zero test that fails to decrement.
+
+\sub{Finite rewrites}
+
+Here $l,r$ are arbitrary continuations. Each row can be checked by reading the indicated number of transitions in the literal table. The head sees only the displayed bits during those transitions.
+
+\begin{center}\small\begin{tabular}{@{}llr@{}}\toprule
+Source & Result & Steps\\
+\midrule
+$R_{47}(l,0r)$ & $L_2(l,1r)$ & 1\\
+$R_2(l,11r)$ & $L_{47}(l,01r)$ & 1\\
+$R_6(l,00r)$ & $R_{26}(00l,r)$ & 2\\
+$R_6(l,01r)$ & $R_6(0l,1r)$ & 3\\
+$R_3(0l,1r)$ & $R_6(10l,r)$ & 3\\
+$R_3(1l,1r)$ & $R_5(01l,r)$ & 7\\
+$R_2(0l,01r)$ & $R_5(010l,r)$ & 2\\
+$R_5(0l,1r)$ & $R_5(01l,r)$ & 5\\
+$R_5(0l,01r)$ & $R_5(010l,r)$ & 4\\
+$R_5(0l,001r)$ & $R_{25}(100l,1r)$ & 4\\
+$R_{25}(l,01r)$ & $R_{25}(10l,r)$ & 2\\
+$R_{25}(l,001r)$ & $R_{25}(100l,r)$ & 9\\
+$R_3(l,001r)$ & $R_{25}(10l,0r)$ & 4\\
+\bottomrule\end{tabular}\end{center}
+States 6, 25 and 26 scan right across ones. States 7 through 24 and 47 scan left across ones. In particular the two rewrites for carrying in state 5 give, by induction on $v$,
+
+\[R_5(0l,\overline{B}(v)r)\longrightarrow^* R_5(0B(v)l,r).\]
+
+This first crosses the separator and one following bit, then carries the zero through the other $v$ ones. Likewise for $q=6,25$ we have
+
+\[R_q(l,\overline{B}(v)r)\longrightarrow^* R_q(B(v)l,r).\]
+
+\pagehead{11 \quad THE REGISTER ENGINE}{Increment, decrement and return}
+Decrement starts at $L_3(B(v)l,r)$. The two local cases of $R_3$ distinguish $v=0$, leading to $R_6(B(0)l,r)$, from $v>0$, leading to $R_5(0B(v-1)l,r)$.
+
+For increment we first prove, for every remaining list $u$ with blank cells beyond it,
+
+\[L_2(F(u),1r)\longrightarrow^* R_5(010F(u),r).\]
+
+When $u$ is empty the blank supplies two zeros, giving the displayed two-step rule for $R_2$. For $u=v::w$, the first transition uses $R_2$ on 11 and goes to state 47. Scanning $v$ ones left and filling the separator reaches
+
+\[L_2(F(w),1\,1^v01r).\]
+
+Apply the induction hypothesis, carry through $v$ ones in state 5, then use its four-step rule on 01. This proves the claimed suffix transformation. Now $L_{47}(B(v)F(u),r)$ scans $v+1$ ones and fills the separator, reaching $L_2(F(u),1\,1^{v+1}r)$. Apply the suffix transformation and carry through $v+1$ ones. The result is $R_5(0B(v+1)F(u),r)$.
+
+\sub{Selection and return}
+
+In the two selector chains, reading a zero moves left without changing the symbol, reducing the state by one except that state 7 enters 47 and state 16 enters 3. Starting from the designated selector, scan the padding, cross the two zeros and skip $j$ complete blocks. This reaches state 47 or 3 exactly at the selected block. Every skipped block is now seen in the reverse form $\overline{B}(v)$ on the right. The return rules above put them back in order. Let $F'$ be the resulting file. On success, the machine now has $R_5(0F',00\,1^p1r)$. The four-step exit moves to state 25 with one extra padding bit. On failure it has $R_6(F',00\,1^p1r)$, and the two-step exit moves to state 26 with padding unchanged. Both scan $p$ ones and finish on the leading controller bit. The controller word is unchanged. These operations take finite positive time for every finite file in range.
+
+\sub{Installing the eighth register}
+
+Take seven slots with final value $s+1$ in S and $p>0$. Selecting the missing eighth slot in state 24 scans beyond the last block. State 3 sees a blank, followed to the right by the last separator and $s+2$ ones. Its four-step rule on 001 reaches $R_{25}(10,0\,1^{s+1}r')$, where $r'$ contains the other reversed blocks, delimiter, padding and controller. Crossing the reversed block in state 25 gives $R_{25}(B(s)B(0),r')$. Return through the other blocks, pass the double separator together with the first padding bit in nine steps, then scan the remaining $p-1$ padding bits. This returns to the controller in state 25 with S reduced by one, W zero and padding unchanged. The startup calculation checks both required inequalities.
+
+\pagehead{12 \quad THE CONTROLLER}{From the tape to arithmetic instructions}
+The second checker simulates blank startup with two arbitrary-precision binary rays. At the verified checkpoint the head is at position $-10$ in state 127. The seven values in order O, T, R, B, C, L, S are 0, 0, 9, 0, 31, 0, 49. The padding count is 444 and the control address is 342. The comparison includes all tape cells on both sides of the head.
+
+The arithmetic graph is built using symbolic continuations. From the entry and each enabled engine return it follows literal transition rows on the complete 50-cell controller window. The path must produce the prescribed selector, or halt exactly at the designated stop. An extra test is allowed only when it decrements an empty register among the first seven, so its return is known and the data are unchanged. Every instruction occurrence must have a consistent outgoing window, including on joins. 
+
+A support records which registers are nonzero. Increment adds a register to the support. Decrement on a nonzero register considers both possible resulting supports, and decrement on zero takes its failure branch. This covers every concrete run. The search visits instruction/support pairs to closure and confirms every success return and every decrement failure return. Each route is checked before discarding a repeated pair. Each controller path terminates by simulation. Each register operation terminates by the unary laws. Induction gives the same computation at every step, and each step takes positive time.
+
+\sub{From arithmetic instructions to a stack}
+
+Write $P(x,y)=(x+y)(x+y+1)/2+y$, $I(x,y)=2P(y,x)$ and $E(x,y)=I(x,y)+1$. A stack beginning with $x$ and with remainder code $y$ has code $P(x,y)$. The empty code is zero. A positive terminal entry will distinguish the bottom from an empty remainder while an epoch runs.
+
+At the start of \file{pack} let $T=x,L=y,O=0$. The first pass puts $y$ in O and $x+y+1$ in T. Moving T to L, decrementing L once, then entering the count loop adds $x+y$ to O. Subsequent passes add $x+y-1$ down to zero. The total is $P(x,y)$. The final transfer deposits that value once or twice as requested. Conversely, after consuming $n$ units in \file{unpack}, the pair $(L,O)$ is the inverse pair of $n$. A step sends $(a+1,b)$ to $(a,b+1)$, or $(0,b)$ to $(b+1,0)$. Both raise the code by one. The final transfer returns O to the source register. This proves the push, field extraction and star blocks by substitution. In particular the star block produces $I(x,y)$ from a popped $x$ and current top $y$.
+
+For the comparison block, the first pass decrements C and T in that order. If C runs out before T fails, B is drained into T twice, T drains fully and the result is zero. If T fails with just the final decrement of C successful, B becomes the result. If C has a positive surplus, the transfer drains B into T and the last C test consumes another unit before re-entry. On re-entry both R and B are zero. The retry forms a fresh comparison operand and reduces the remaining C surplus strictly whenever it retries. Every retry therefore terminates with zero. Thus comparison with input $C=h,T=z,B=u$ gives $u$ exactly in the case $h=z+1$, and zero otherwise, clearing B and C. The preceding B-push and star set $z=I(t,u)$, where $t$ was the old top.
+
+\pagehead{13 \quad THE COMMANDS}{Running the nine rows}
+Use $(t,s,h,p)$ for the current top, the rest of the stack in top-first order, the cache and the accumulated parameter. Feeding a list into the cache takes its head into $h$, leaves its tail in $s$, and clears $p$. The new top is specified separately. Let $W=P(j,P(d,w))$ be the next cursor, with remainder $w$. There are three commands.
+
+\begin{itemize}
+\item $M_d$ for $j=0$ signals a hit if the old cache is 2. It feeds $s$ with top $t$ and sets the parameter to $p+d$.
+\item $D_d$ for $j=1$ feeds $s$ with top $p+d$ if $h=E(t,p+d)$, and zero otherwise.
+\item $A_{d,k}$ for $j=k+2$ feeds the generated rows, followed by $E(0,h)$, the old top and $s$, with new top zero. The blocks run with $a=k,k-1,\ldots,0$, fixed $b=p+d$ and $c=h+1,h+2,\ldots,h+k+1$.
+\end{itemize}
+
+In the last command the partial header forms $E(0,h)$ after saving $t$. Each postfix row pushes one result, as checked by its parse. Rows are therefore fed in reverse order of production. The final row of the $a=0$ block is compared, then discarded. Its expression includes C, and both operations dominate every input. Its value $v$ therefore satisfies $c\le v<E(v,b)$, so the comparison always produces zero. Exactly eight rows survive from that block and nine from each earlier block. The command increases the length of $s$ by $9k+9$. Each other command removes one entry whenever one is available.
+
+\sub{Startup and installation of W}
+
+At the seven-register checkpoint the entry runs the partial header, then ten blocks with $(a,b,c)=(9,0,32),\ldots,(0,0,41)$. No operation in this part requires W. The last result is discarded, the penultimate result becomes the cache and the other 89 entries, including the header, sit on the old tail $[5,1,1]$ of code 49. This gives a positive S. Restoring S enters the first W-decrement.
+
+On a seven-slot file this selector creates an eighth slot of value zero by spending one unit from S. It has the same successor as an ordinary successful W-decrement starting from the reduced stack and $W=1$. The pre-existing positive padding permits the installation pass. The identity
+
+\[P(x,y)-1=P(x+1,y-1)\quad(y>0)\]
+
+propagates through the 89 entries and leaves a tail of code 48, which is $[6,2]$. The checker evaluates the entries directly to verify that none of the 89 incremented values or the following 6 equals 2. The first command at cursor 1 is $D_0$, so the old cache is ignored for hit detection. Its parameter is zero. Cursor 0 then issues $M_0$ repeatedly. The terminal 2 is popped into an empty remainder, triggering a reset before it can be tested. This starts the ordinary enumeration at epoch 2.
+
+\pagehead{14 \quad DERIVABILITY}{Why every proof can be detected}
+A safe code is a generated number, or $E(0,x)$ for a safe $x$, iterated finitely. All rows have Horn shape, meaning an atom $I(x,y)$ or an implication $E(I(x,y),z)$ whose consequent has Horn shape. Parsing checks this property, which generation preserves by detachment. A safe even number is generated. Detaching a safe premise from a generated implication therefore uses a generated premise, and detaching from an added header gives a safe code directly. Thus the commands preserve safety of the top, stack and cache from a fresh epoch. A hit implies generation of 2.
+
+Conversely, call a sequence a builder for $x$ if it leaves top $x$, pushes the old top onto the old stack and clears cache and parameter, from every input. Put $S=A_{0,0}M_0^8$. This sequence pushes the old top with new top zero, cache $E(0,h)$ and parameter zero. Hence $S S D_0$ builds zero, and $S D_h$ promotes cache $h$ to the top with the old top in cache and the old stack unchanged.
+
+\begin{itemize}
+\item To build an available row $x$ at $(a,b,c)$, build zero and issue $A_{b,a+c-1}$. The desired block occurs after $c-1$ earlier blocks. If the generated list in feed order is $l,[x],r$, issue $|l|$ copies of $M_0$, promote $x$, then issue $|r|+2$ copies of $M_0$. This leaves cache zero and exactly the saved old top above the old stack.
+\item To detach $y$ from $E(x,y)$ and $x$, build zero, build the implication, build $x$, then use $M_0 D_y$. This builds $y$.
+\end{itemize}
+
+Induction supplies a builder for every generated number. A builder for 2 followed by $S M_0 M_0$ forces a hit from any initial data, provided the command sequence is delivered before bottom-of-stack reset.
+
+\sub{An example of detachment}
+Let $u$ and $E(u,v)$ have builders, and let the old top and stack be $t,s$. After first building zero, then $E(u,v)$, then $u$, the top is $u$ and the stack begins $E(u,v),0,t$. The command $M_0$ moves the implication into the cache. The command $D_v$ sees a match, sets the top to $v$ and feeds the saved zero into the cache. The remaining stack is $t::s$. Thus a derivation of an implication and its premise produces a builder with exactly the same calling convention.
+
+\sub{The bottom of the stack}
+The preceding argument assumes enough stack entries throughout the desired word. A sufficiently large initial axiom block supplies these entries. The next step is to show that the machine reaches a cursor encoding precisely such a block followed by the chosen word.
+
+\pagehead{15 \quad ENUMERATION}{Why the cursor delivers every proof}
+Epoch $n$ has a hidden final entry $n+1$ below an initially empty ordinary stack. When a pop would read past the ordinary stack, that final entry is popped and the reset writes a fresh stack with terminal entry $n+2$. It clears top and cache, keeps the accumulated parameter and adds $n+1$ to the remaining cursor. Let $r(x)$ be the cursor residue after playing an epoch from cursor $x$. The stopping point depends only on stack lengths. Write $t(x)$ for the second inverse-pair coordinate. Then $2t(x)\le x$, so a positive cursor strictly decreases on fetching, and cursor zero drains the stack. Thus every epoch is finite and $r(x)\le t(t(x))$. Moreover $r(x)=0$ if the first field $j\ge t(t(x))+2$, since the initial axiom command builds a stack at least as long as the remaining cursor.
+
+The actual epoch cursors satisfy $x_2=2$ and $x_{n+1}=n+1+r(x_n)$, so $n\le x_n\le 2n$ by induction. For any $k\ge3$, set $a=k+3$, $b=P(0,k)$, $N=P(a+b,0)$ and $Q=P(a,b)=N+b$. Throughout $[N,Q]$ the first field is at least $a$ and the second at most $b$, so the remaining cursor is at most $k$. The residue vanishes on this interval. Also $x_N\le Q$. Indeed $x_{N-1}\le2N$, and $t(t(z))>b$ would force $t(z)\ge P(0,b+1)\ge 2(a+b)$ and hence $z>2N$. The middle inequality follows from $4\le a<b$ and the pairing formula. This places $x_N$ within the interval and forces $x_Q=Q$.
+
+Encode a desired command sequence by nesting the two fields of each command around terminal cursor 3. The resulting code $k$ is at least its length plus 3. At epoch $Q$ the first command is $A_{0,k+1}$ with remaining cursor $k$. It supplies enough stack for the entire desired sequence. Hence a finite derivation of 2 forces a hit, completing the converse.
+
+\sub{Conclusion}
+The literal controller implements the nine rows with the required last-row guard. The stack argument proves soundness, the cursor argument proves completeness, and the model constructions give the consistency comparison. Together these yield
+\[
+ \text{blank-tape halt}\quad\Longleftrightarrow\quad
+ 2\text{ is generated}\quad\Longleftrightarrow\quad
+ \neg\operatorname{Con}(\mathsf{ZF}).
+\]
+\tagline{The computation argument adapts the nine-row interpreter of the 157-state construction. See \file{Bridge.md} and \file{Unary.md} in the accompanying archive for the correspondence with the earlier formal development.}
+
+\end{document}
