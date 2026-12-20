@@ -1,0 +1,51 @@
+cost 79 n 89 lower 71
+cost 71 n 89 lower 71
+cost 70 n 88 lower 70
+round 0 iterations 1523 lower 70 best 70 errors 0
+round 1 iterations 9607 lower 70 best 70 errors 0
+round 2 iterations 17677 lower 70 best 70 errors 0
+round 100 iterations 821372 lower 68 best 70 errors 0
+round 200 iterations 1612694 lower 68 best 70 errors 0
+round 300 iterations 2409544 lower 68 best 70 errors 0
+round 400 iterations 3185457 lower 68 best 70 errors 0
+round 500 iterations 3980266 lower 68 best 70 errors 0
+round 600 iterations 4759503 lower 68 best 70 errors 0
+round 700 iterations 5537913 lower 68 best 70 errors 0
+round 800 iterations 6347432 lower 68 best 70 errors 0
+round 900 iterations 7138786 lower 68 best 70 errors 0
+round 1000 iterations 7908452 lower 68 best 70 errors 0
+round 1100 iterations 8701081 lower 68 best 70 errors 0
+round 1200 iterations 9475640 lower 68 best 70 errors 0
+round 1300 iterations 10248339 lower 68 best 70 errors 0
+round 1400 iterations 11042354 lower 68 best 70 errors 0
+cost 69 n 89 lower 69
+round 1500 iterations 11842353 lower 68 best 69 errors 0
+round 1600 iterations 12583831 lower 68 best 69 errors 0
+round 1700 iterations 13362868 lower 68 best 69 errors 0
+round 1800 iterations 14104105 lower 68 best 69 errors 0
+round 1900 iterations 14842657 lower 68 best 69 errors 0
+round 2000 iterations 15582920 lower 68 best 69 errors 0
+round 2100 iterations 16342362 lower 68 best 69 errors 0
+round 2200 iterations 17120876 lower 68 best 69 errors 0
+round 2300 iterations 17875037 lower 68 best 69 errors 0
+round 2400 iterations 18634677 lower 68 best 69 errors 0
+round 2500 iterations 19428204 lower 68 best 69 errors 0
+round 2600 iterations 20166844 lower 68 best 69 errors 0
+round 2700 iterations 20927496 lower 68 best 69 errors 0
+round 2800 iterations 21707534 lower 68 best 69 errors 0
+round 2900 iterations 22449334 lower 68 best 69 errors 0
+round 3000 iterations 23208948 lower 68 best 69 errors 0
+round 3100 iterations 23976210 lower 68 best 69 errors 0
+round 3200 iterations 24770318 lower 68 best 69 errors 0
+round 3300 iterations 25512560 lower 68 best 69 errors 0
+round 3400 iterations 26257195 lower 68 best 69 errors 0
+round 3500 iterations 26995464 lower 68 best 69 errors 0
+round 3600 iterations 27734751 lower 68 best 69 errors 0
+round 3700 iterations 28495276 lower 68 best 69 errors 0
+round 3800 iterations 29294014 lower 68 best 69 errors 0
+round 3900 iterations 30055140 lower 68 best 69 errors 0
+round 4000 iterations 30817715 lower 68 best 69 errors 0
+round 4100 iterations 31578830 lower 68 best 69 errors 0
+round 4200 iterations 32319825 lower 68 best 69 errors 0
+round 4300 iterations 33061178 lower 68 best 69 errors 0
+round 4400 iterations 33801282 lower 68 best 69 errors 0

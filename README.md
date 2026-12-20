@@ -75,12 +75,13 @@ exact 308 transitions to an executable refutation checker. All 148 modules passe
 
 ## Laver tables
 
-R. Gutin’s [163-state candidate](lt-bb163/LT163.tm) adapts E. Glazer’s LT164
+R. Gutin’s [162-state candidate](lt-bb162/LT162.tm) adapts E. Glazer’s LT164
 to the Z₂ decoder search. It targets consistency of IΣ₁ plus unbounded first-row
-periods of the classical Laver tables. The [written argument](lt-bb163/) explains
-the change to rule 1. The [controller replay](lt-bb163/replay.log) and
-[independent checks](lt-bb163/cross-check.log) passed. The unbounded argument
-has no end-to-end formal verification.
+periods of the classical Laver tables. The [written argument](lt-bb162/) explains
+the change to rule 1. LT162 keeps [LT163’s](lt-bb163/) 217-letter program and
+reduces the decoder from 70 to 69 states. The [controller replay](lt-bb162/replay.log)
+and [independent checks](lt-bb162/cross-check.log) passed. The unbounded
+argument has no end-to-end formal verification.
 
 ## Earlier NF machines and interpretation proofs
 
