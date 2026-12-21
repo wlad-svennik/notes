@@ -4,8 +4,8 @@ open CountUp (I E Letter stack inst F)
 open Loose (termB bigl bigr)
 set_option maxRecDepth 32000
 set_option maxHeartbeats 9000000
-def wRow1 : List Letter := [.b,.z,.s,.i,.z,.c,.s,.z,.s,.i,.s,.i,.z,.s,.a,.s,.i,.c,.z,.s,.i,.s,.i,.z,.s,.a,.c,.z,.s,.i,.s,.i,.z,.s,.b,.c,.s,.i,.z,.s,.s,.s]
-def rRow1 (a b c : Nat) := I (I (E (E (I (E (E b 0) (E (I 0 c) 0)) 0) a) (E c 0)) 0) (I (I (E a (E c 0)) 0) (I (E b c) 0))
+def wRow1 : List Letter := [.b,.a,.c,.z,.s,.i,.s,.i,.z,.s,.s,.i,.z,.s,.b,.c,.s,.i,.z,.s,.i,.c,.z,.s,.i,.s,.i,.z,.s,.s,.i,.z,.s,.b,.a,.c,.z,.s,.i,.s,.i,.z,.s,.s,.i,.z,.s,.b,.c,.s,.i,.z,.s,.s,.s]
+def rRow1 (a b c : Nat) := I (I (E (I (E b (I (E a (E c 0)) 0)) 0) (I (E (E (E b c) 0) (E c 0)) 0)) 0) (I (I (E b (I (E a (E c 0)) 0)) 0) (I (E b c) 0))
 def wRow2 : List Letter := [.b,.c,.a,.s,.c,.s,.i,.s,.i,.z,.s,.b,.b,.a,.s,.c,.s,.i,.s,.i,.z,.s,.s]
 def rRow2 (a b c : Nat) := I (I (E b (E (I c a) c)) 0) (I (E b (E (I b a) c)) 0)
 def wRow3 : List Letter := [.b,.a,.s,.b,.c,.s,.s,.i,.b,.a,.c,.s,.i,.s,.s]
@@ -22,7 +22,7 @@ def wP : List Letter := [.c,.a,.s,.b,.a,.s,.b,.c,.s,.s,.i,.s,.i]
 def rP (a b c : Nat) := E (I c a) (E (I b a) (I b c))
 def word := wRow1 ++ wRow2 ++ wRow3 ++ wRow4 ++ wRow5 ++ wRow6 ++ wLast ++ wP
 def chunk (a b c : Nat) := [rLast a b c,rRow6 a b c,rRow5 a b c,rRow4 a b c,rRow3 a b c,rRow2 a b c,rRow1 a b c]
-theorem len : word.length = 152 := by decide
+theorem len : word.length = 165 := by decide
 theorem literal (a b c t stk q) :
  word.foldl (inst a c) ⟨t,stack stk,b,q⟩ =
  ⟨rP a b c,stack (chunk a b c ++ t::stk),b,q⟩ := by

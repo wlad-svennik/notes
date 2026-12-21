@@ -2,7 +2,7 @@
 
 R. Gutin · Fusion for PA, Z₂ and ZF
 
-The argument below adapts the program-independent parts of the ZF Fusion 157 proof. Its conclusion is that the checked binary table halts on blank tape exactly when the numerical calculus generates 2. The model argument in the accompanying paper identifies the strength of the eight rows. The Python checks here are finite computations. The accompanying Lean project proves the equivalence between blank-tape halting and generation of 2 for this table.
+The argument below adapts the program-independent parts of the ZF Fusion 157 proof. Its conclusion is that the checked binary table halts on blank tape exactly when the numerical calculus generates 2. The model argument in the accompanying paper identifies the strength of the eight rows. The Python checks here are finite computations. The accompanying Lean project proves the equivalence between blank-tape halting and generation of 2 for this table. The [sequent equivalence](../proof/POPWIP.lean) identifies that event with a POPWIP derivation of $\vdash 0\sim1$.
 
 ## Independent checks
 
@@ -54,12 +54,12 @@ propagates through the 79 entries and leaves a tail of code 48, which is $[6,2]$
 
 ## Why every proof can be detected
 
-A safe code is a generated number, or $E(0,x)$ for a safe $x$, iterated finitely. All rows have Horn shape, meaning an atom $I(x,y)$ or an implication $E(I(x,y),z)$ whose consequent has Horn shape. Parsing checks this property, which generation preserves by detachment. A safe even number is generated. Detaching a safe premise from a generated implication therefore uses a generated premise, and detaching from an added header gives a safe code directly. Thus the commands preserve safety of the top, stack and cache from a fresh epoch. A hit implies generation of 2.
+A safe code is a generated number, or $E(0,x)$ for a safe $x$, iterated finitely. A sequent with no premises has even code $I(x,y)$. A sequent with a first premise of code $u$ and remaining sequent of code $v$ has odd code $E(u,v)$. Each permitted row has this form, and POPWIP removes one premise. Any safe even code is generated, so matching the first premise of a generated sequent against a safe top uses an actual proof of that premise. Removing an added header gives a safe code directly. Thus the commands preserve safety of the top, stack and cache from a fresh epoch. A hit implies generation of 2.
 
 For the converse, record each hit and continue the abstract commands. The actual machine stops at the first hit. Call a sequence a builder for $x$ if it leaves top $x$, pushes the old top onto the old stack and clears cache and parameter, from every input. Put $S=A_{0,0}M_0^7$. This sequence pushes the old top with new top zero, cache $E(0,h)$ and parameter zero. Hence $S S D_0$ builds zero, and $S D_h$ promotes cache $h$ to the top with the old top in cache and the old stack unchanged.
 
 * To build an available row $x$ at $(a,b,c)$, build zero and issue $A_{b,a+c-1}$. The desired block occurs after $c-1$ earlier blocks. If the generated list in feed order is $l,[x],r$, issue $|l|$ copies of $M_0$, promote $x$, then issue $|r|+2$ copies of $M_0$. This leaves cache zero and exactly the saved old top above the old stack.
-* To detach $y$ from $E(x,y)$ and $x$, build zero, build the implication, build $x$, then use $M_0 D_y$. This builds $y$.
+* To apply POPWIP to $\vdash P$ and $P,\Gamma\vdash R$, build zero, build the pending sequent of code $E(x,y)$, build the proved premise of code $x$, then use $M_0 D_y$. This builds $\Gamma\vdash R$ with code $y$.
 
 Induction supplies a builder for every generated number. A builder for 2 followed by $S M_0 M_0$ forces a hit from any initial data, provided the command sequence is delivered before bottom-of-stack reset.
 

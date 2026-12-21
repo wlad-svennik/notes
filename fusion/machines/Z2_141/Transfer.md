@@ -12,39 +12,48 @@ $$
 
 Two readings give a nonempty class closed under $f$. The class need not contain a prescribed starting point. Section 4 recovers that extra property by iterating an operation that extends paths.
 
-## 1. The numerical program
+## 1. Sequents and POPWIP
 
-Put $P(x,y)=(x+y)(x+y+1)/2+y$, $I(x,y)=2P(y,x)$ and $E(x,y)=I(x,y)+1$. Use the abbreviations
+An atom $x\sim y$ has code $I(x,y)$. In a sequent $\Gamma\vdash R$ the premises form an ordered list of atoms and the conclusion is a single atom. Write $P(x,y)=(x+y)(x+y+1)/2+y$, $I(x,y)=2P(y,x)$ and $E(x,y)=I(x,y)+1$. An empty premise list leaves the code of the conclusion unchanged. Prepending an atom of code $u$ to a sequent of code $v$ gives the code $E(u,v)$.
+
+Use the initial sequent $\vdash 0\sim0$. The only inference rule is POPWIP (Pop Off a Premise When It's Proven).
+
+$$
+\frac{\vdash\varphi\qquad\varphi,\Gamma\vdash R}{\Gamma\vdash R}
+$$
+
+The [Lean proof](../../proof/POPWIP.lean) checks the equivalence with numerical generation. Even sequent codes have empty premise lists. Each odd code records the first premise and the remaining sequent.
+
+For numerical names use
 
 $$
 \begin{aligned}
- fx&=I(x,f), & [x,y]&=E(y,x),\qquad
- x\sim y=I(x,y),\quad u\Rightarrow v=E(u,v),\\
- Q(b)&=[0,b], & H(c)&=c\,0,\\
+ fx&=I(x,f), & [x,y]&=E(y,x),\\
+ Q(c)&=[0,c], & H(c)&=c\,0,\\
  T(x,y)&=0[x,y], & D(x,y,t)&=T([x,t],y).
 \end{aligned}
 $$
 
-Application associates to the left. Generate 0 and all instances of the following rows with $a,b\ge 0$ and $c>0$. The last row also requires $a>0$. Close under detachment from $u$ and $u\Rightarrow v$ to $v$.
+Application associates to the left. These eight axiom schemata use $a,b\geq0$, $c>0$, with the extra restriction $a>0$ in row 8.
 
 $$
 \begin{aligned}
-(1)\quad &T(Q(a),T(Q(a),c))\sim a(T(Q(a),c)),\\
-(2)\quad &D(c,b,ac)\sim D(c,b,ab),\\
-(3)\quad &[cb,ab]\sim [c,a]b,\\
-(4)\quad &(ac)b\sim a(cb),\\
-(5)\quad &cb\sim(c H(c))([cb,a]),\\
-(6)\quad &(b\sim c)\Rightarrow(a\sim D(c,b,a)),\\
-(7)\quad &(c\sim a)\Rightarrow((b\sim a)\Rightarrow(b\sim c)),\\
-(8)\quad &(c\sim a)\Rightarrow(Q(a)b\sim[c,b]).
+(1)\quad &\vdash T(Q(a),T(Q(a),c))\sim a(T(Q(a),c)),\\
+(2)\quad &\vdash D(c,b,ac)\sim D(c,b,ab),\\
+(3)\quad &\vdash [cb,ab]\sim [c,a]b,\\
+(4)\quad &\vdash (ac)b\sim a(cb),\\
+(5)\quad &\vdash cb\sim(c H(c))([cb,a]),\\
+(6)\quad &b\sim c\vdash a\sim D(c,b,a),\\
+(7)\quad &c\sim a,\quad b\sim a\vdash b\sim c,\\
+(8)\quad &c\sim a\vdash Q(a)b\sim[c,b].
 \end{aligned}
 $$
 
-The target is $0\sim 1$. In the postfix program, A, B, C, Z push $a,b,c,0$, the star forms $I$ and the plus increments the top. The identical subexpression $T(Q(a),c)$ occurs twice in row 1. Reusing its decoder saved one state relative to the two-argument coding equation in the 143-state version. A further change to the decoder wiring saved another state without altering any row. The preimage and projection are combined in row 5.
+The target is $\vdash 0\sim1$, with code $2$. In the postfix program, A, B, C, Z push $a,b,c,0$, the star forms $I$ and the plus increments the top. The identical subexpression $T(Q(a),c)$ occurs twice in row 1. Reusing its decoder saved one state relative to the two-argument coding equation in the 143-state version. A further change to the decoder wiring saved another state without altering any row. The preimage and projection are combined in row 5.
 
 ## 2. Obtaining a point structure when 2 is absent
 
-Write $x\sim y$ also for the assertion that its code is generated. Row 5 has an instance $r\sim s$ with both endpoints positive, for example by setting all three variables to 1. Using the same premise in both positions in row 7 gives $r\sim r$. Row 6 now gives $x\sim D(r,r,x)$ for every $x>0$, so row 7 gives $x\sim x$. Zero is reflexive from the initial fact. On positive names row 7 now gives symmetry and transitivity.
+Abbreviate provability of $\vdash x\sim y$ by $x\sim y$. Row 5 has an instance $r\sim s$ with both endpoints positive, for example by setting all three variables to 1. Using the same premise in both positions in row 7 gives $r\sim r$. Row 6 now gives $x\sim D(r,r,x)$ for every $x>0$, so row 7 gives $x\sim x$. Zero is reflexive from the initial fact. On positive names row 7 now gives symmetry and transitivity.
 
 Suppose $b\sim c$ and $c>0$. Put $L=D(c,b,ab)$ and $R'=D(c,b,ac)$. Row 6 gives $ab\sim L$ and $ac\sim R'$. Row 2 gives $R'\sim L$. Use row 7 first with common target $L$ to get $ab\sim R'$ and then with common target $R'$ to get $ab\sim ac$. The two required positive names are $R'$ and $ac$, so this works even at $ab=0$. Row 8 gives $Q(a)b\sim[a,b]$ for $a>0$. Both names are positive, so the converse also holds. Thus pairs respect changes of their second argument along a relation with positive target. The same row compares pairs with equivalent positive first arguments.
 
@@ -181,6 +190,6 @@ $$
 
 This proves row 1 with $n=a$ and $y=p_c$, even for $a=0$, since the point of $Q(0)=1$ is $K_0$. In this case $A_0=\{o\}$ because $F_0(o)=o$.
 
-Interpret $I(x,y)$ as the assertion $p_x=p_y$ and $E(u,v)$ as material implication between the assertions coded by $u$ and $v$. This is well-founded numerically since the odd code exceeds both arguments. Row 7 is equality reasoning. Rows 3 and 4 follow by pointwise pairing and composition. In particular $cb>0$, so the pair $[cb,ab]$ uses ordinary pairing. The pair clause for $T$ gives rows 6 and 2. In row 5 the input to the action of $H(c)$ is a genuine pair whose first entry is in the range of $F_c$. Taking its left projection and choosing a preimage gives the required equation. Row 8 follows by the positive prefix clause. The initial 0 is true and detachment preserves truth. But 2 asserts $o=K_0$, which is false. Thus consistency of $Z_2$ implies that 2 is absent, completing the equivalence.
+Interpret $x\sim y$ as $p_x=p_y$. A sequent holds if its conclusion is true whenever all its premises are true. POPWIP preserves this property. Row 7 is equality reasoning. Rows 3 and 4 follow by pointwise pairing and composition. In particular $cb>0$, so the pair $[cb,ab]$ uses ordinary pairing. The pair clause for $T$ gives rows 6 and 2. In row 5 the input to the action of $H(c)$ is a genuine pair whose first entry is in the range of $F_c$. Taking its left projection and choosing a preimage gives the required equation. Row 8 follows by the positive prefix clause. The initial sequent holds. The target $\vdash 0\sim1$ asserts $o=K_0$, which is false. Thus consistency of $Z_2$ implies that 2 is absent, completing the equivalence.
 
 This mathematical proof concerns the numerical rows. The transition-table checks and the argument connecting the machine to numerical generation are separate.

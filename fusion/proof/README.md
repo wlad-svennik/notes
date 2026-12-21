@@ -6,9 +6,20 @@ This directory verifies the reduction from a literal binary Turing machine to th
 | --- | ---: | ---: | ---: | ---: |
 | PA140 | 140 | 133 | 432,506 | 1,928 |
 | Z2_141 | 141 | 139 | 438,470 | 1,984 |
-| ZF147 | 147 | 152 | 438,470 | 2,132 |
+| ZF145 | 145 | 165 | 436,482 | 2,285 |
 
-## Result
+## The sequent theorem
+
+[POPWIP.lean](POPWIP.lean) proves the following theorem separately against each literal machine.
+
+```lean
+FusionSequents.blank_popwip :
+  NFCS.Binary.Halts NFCS.Binary.compact ⟨0,0,0⟩ ↔ FusionSequents.Proves [] (0,1)
+```
+
+The empty list means that all premises have been discharged. The initial sequent is $\vdash 0\sim0$. Each permitted row is an axiom sequent. POPWIP (Pop Off a Premise When It's Proven) uses $\vdash P$ and $P,\Gamma\vdash R$ to infer $\Gamma\vdash R$. The proof checks both directions of the translation between numerical generation and derivations, including the requirement that the proved premise has no premises of its own.
+
+## Numerical result
 
 In each generated `source/Numerical.lean`, the final conjunct of `FusionSearch.table_checked` is
 
@@ -26,11 +37,11 @@ The generated name `rLast` denotes row seven and `rP` denotes row eight. The ord
 | --- | --- |
 | PA140 | `E (I b c) (I (I a (E 0 c)) (E a b))` |
 | Z2_141 | `E (I c a) (I (I b (E a 0)) (E b c))` |
-| ZF147 | `E (I c a) (E (I b a) (I b c))` |
+| ZF145 | `E (I c a) (E (I b a) (I b c))` |
 
 `FusionSearch.verified` in `source/Verify.lean` combines the result with the exact contents of both input files, the symbol count, and the action of the sole halt transition at state 44 on bit 0. The two input equalities have no axiom dependencies. The packed interpreter equivalence `Published.literal` uses only `Quot.sound`. The combined theorem uses only `propext`, `Classical.choice` and `Quot.sound` in Lean 4.35.0.
 
-**Scope.** This is the machine-to-arithmetic part of the argument. The labels PA, Z₂ and ZF identify the intended theories. Connecting their respective numerical rules to refutation in those theories is a separate mathematical step. This directory establishes neither that connection nor an independence or record claim.
+**Scope.** This verifies the machine, its numerical search and its sequent calculus. The labels PA, Z₂ and ZF identify the intended theories. Connecting their respective numerical rules to refutation in those theories is a separate mathematical step. This directory establishes neither that connection nor an independence or record claim.
 
 ## Reproduce
 
@@ -46,9 +57,10 @@ To inspect a case before building, open `instances/<case>/Gate42.lean`, `Numeric
 
 ```sh
 python3 -B generate.py ../machines/PA140 example-source
+cp POPWIP.lean example-source/
 ```
 
-For a different pair of `machine.tm` and `word.txt` in this family, pass their directory to `build.py`. The compiler expects the same register machine, eight Horn rows, a final row containing `C`, the common startup checkpoint and a controller layout compatible with the fixed instruction proofs. An incompatible pair can fail at generation or verification. Certificate generation by Python supplies candidate data only. Inspect the generated theorem statement and rows for each new input.
+For a different pair of `machine.tm` and `word.txt` in this family, pass their directory to `build.py`. The compiler expects the same register machine, eight sequent schemata, a final row containing `C`, the common startup checkpoint and a controller layout compatible with the fixed instruction proofs. An incompatible pair can fail at generation or verification. Certificate generation by Python supplies candidate data only. Inspect the generated theorem statement and rows for each new input.
 
 ## Point quotients
 
@@ -62,8 +74,19 @@ the points of 0 and 1. The files also prove the respective storage laws.
   closure and separation hypotheses explicitly.
 - [Z₂](../machines/Z2_141/Points.lean) proves invariant-class lemmas and
   checks path extension and anchored union under explicit hypotheses.
-- [ZF](../machines/ZF147/Points.lean) proves a bound on codes and gives
-  an abstract diagonal obstruction for the failed shortcut.
+- [ZF](../machines/ZF145/Points.lean) proves the new storage equation
+  on the first point quotient. The theorem
+  `Descend.Image.uniformOfSimple` proves the uniform prescription of
+  Section ZF 2 for all represented maps in a simple homomorphic image
+  separating the points of 0 and 1. This image is a hypothesis. The
+  proof derives the off-diagonal gate law and closure under changing
+  the value of a map at one point. These supply the interpolation
+  and graph extension used by `Slice.uniform`. The separate lemmas
+  `Slice.product`, `Slice.eraseOne`, `Slice.imageExcept`,
+  `Slice.collection` and `Slice.subset` check the two-coordinate
+  covering, deletion of a code, the image bound away from the
+  exceptional point, the fibre bound for Collection and the subset
+  test. Their statements specify the required maps, constants and tests.
 
 The [paper](../paper/Fusion_Three_Theories.pdf) supplies the maximal
 congruence argument, general definability, interpretations and converse

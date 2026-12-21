@@ -9,10 +9,10 @@ def T(x,y):return ap('Z',pair(x,y))
 def D(x,y,t):return T(pair(x,t),y)
 a,b,c='ABC'
 d=Q(c)
-v=T(d,a)
-s=T(Q(H(c)),Q(b))
+v=T(T(d,a),b)
+s=T(d,Q(pair(c,b)))
 word=[
- I(T(d,pair(a,s)),ap(ap('Z',pair(c,b)),v)),
+ I(T(s,v),ap(T(c,b),v)),
  I(D(c,b,ap(a,c)),D(c,b,ap(a,b))),
  I(pair(ap(c,b),ap(a,b)),ap(pair(c,a),b)),
  I(ap(ap(a,c),b),ap(a,ap(c,b))),

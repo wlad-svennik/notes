@@ -71,21 +71,28 @@ exactly when its theory is inconsistent. The halt label is excluded from the cou
 | --- | ---: | ---: | --- | --- |
 | [Peano arithmetic](fusion/machines/PA140/) | [140](fusion/machines/PA140/machine.tm) | [144](pa-bb144/) | [133 symbols](fusion/machines/PA140/word.txt) | [PA log](fusion/proof/logs/PA140.log) |
 | [Second-order arithmetic](fusion/machines/Z2_141/) | [141](fusion/machines/Z2_141/machine.tm) | [145](z2-bb145/) | [139 symbols](fusion/machines/Z2_141/word.txt) | [Z₂ log](fusion/proof/logs/Z2_141.log) |
-| [Zermelo–Fraenkel set theory](fusion/machines/ZF147/) | [147](fusion/machines/ZF147/machine.tm) | [148](zf-bb148/) | [152 symbols](fusion/machines/ZF147/word.txt) | [ZF log](fusion/proof/logs/ZF147.log) |
+| [Zermelo–Fraenkel set theory](fusion/machines/ZF145/) | [145](fusion/machines/ZF145/machine.tm) | [147](https://github.com/wlad-svennik/notes/tree/5533d475d9c258d52d3a1696c6253b437b61777e/fusion/machines/ZF147) | [165 symbols](fusion/machines/ZF145/word.txt) | [ZF log](fusion/proof/logs/ZF145.log) |
 
-[Lean](fusion/proof/) verifies blank-tape halting if and only if the program
-derives 2. It also checks the first point quotient and storage laws.
-The [joint paper](fusion/paper/Fusion_Three_Theories.pdf) proves the
-remaining equivalences with inconsistency in both directions.
+The sole inference rule is [POPWIP](fusion/proof/POPWIP.lean) (Pop Off a Premise When It’s Proven).
+For each literal table, [Lean](fusion/proof/) proves that blank-tape halting
+is equivalent to deriving the sequent $\vdash 0\sim 1$, whose numerical code is 2.
+Lean also checks the first point quotient and the storage laws.
+The [joint paper](fusion/paper/Fusion_Three_Theories.pdf) gives the remaining
+arguments connecting derivability to inconsistency in both directions.
 
-[Reproduce all three machines](fusion/#verification) · [Download the combined source and proofs](fusion/Fusion_140_141_147.zip)
+[Reproduce all three machines](fusion/#verification) · [Download the combined source and proofs](fusion/Fusion_140_141_145.zip)
 
 ## Zermelo–Fraenkel set theory
 
-[ZF 147](fusion/machines/ZF147/) exchanges two rules and reverses a pair in
-the storage equation used by [ZF 148](zf-bb148/). Section ZF 3 of the joint
-paper recovers Regularity inside the cumulative hierarchy. Section ZF 7
-explains why a shorter 146-state variant fails by diagonalisation.
+[ZF 145](fusion/machines/ZF145/) changes only the storage sequent of
+[ZF 147](https://github.com/wlad-svennik/notes/tree/5533d475d9c258d52d3a1696c6253b437b61777e/fusion/machines/ZF147).
+Two successive table readings supply the argument of a stored function.
+The program grows from 152 to 165 symbols, but the decoder shrinks from
+53 to 51 states. The 93 fixed states and one comparison state are unchanged.
+
+Section ZF 6 of the joint paper recovers Regularity inside the cumulative
+hierarchy. Section ZF 9 explains why simply dropping $H$ from the old
+storage equation fails by diagonalisation.
 
 ### Earlier Lean-verified ZF machine
 

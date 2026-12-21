@@ -12,39 +12,48 @@ $$
 
 for a distinguished point $p$ of the domain. The second equation contributes a new label when $f$ avoids $p$. In the other direction, every model of PA realizes these requirements by finite dictionaries inside the model, including when the model is nonstandard.
 
-## 1. Numerical program
+## 1. Sequents and POPWIP
 
-Use
+An atom $x\sim y$ has code $I(x,y)$. In a sequent $\Gamma\vdash R$ the premises form an ordered list of atoms and the conclusion is a single atom. Write $P(x,y)=(x+y)(x+y+1)/2+y$, $I(x,y)=2P(y,x)$ and $E(x,y)=I(x,y)+1$. An empty premise list leaves the code of the conclusion unchanged. Prepending an atom of code $u$ to a sequent of code $v$ gives the code $E(u,v)$.
+
+Use the initial sequent $\vdash 0\sim0$. The only inference rule is POPWIP (Pop Off a Premise When It's Proven).
+
+$$
+\frac{\vdash\varphi\qquad\varphi,\Gamma\vdash R}{\Gamma\vdash R}
+$$
+
+The [Lean proof](../../proof/POPWIP.lean) checks the equivalence with numerical generation. Even sequent codes have empty premise lists. Each odd code records the first premise and the remaining sequent.
+
+For numerical names use
 
 $$
 \begin{aligned}
- P(x,y)&=(x+y)(x+y+1)/2+y, & I(x,y)&=2P(y,x), & E(x,y)&=I(x,y)+1,\\
- fx&=I(x,f), & [x,y]&=E(x,y), & x\sim y&=I(x,y),\\
- u\Rightarrow v&=E(u,v), & Q(c)&=[0,c], & H(c)&=c0,\\
+ fx&=I(x,f), & [x,y]&=E(x,y),\\
+ Q(c)&=[0,c], & H(c)&=c\,0,\\
  T(x,y)&=0[x,y], & D(x,y,t)&=T([t,x],y).
 \end{aligned}
 $$
 
-Application associates to the left. Start with 0 and all instances of the following rows. The variables range over natural numbers, with $c>0$ throughout and $a>0$ in row 8.
+Application associates to the left. These eight axiom schemata use $a,b\geq0$, $c>0$, with the extra restriction $a>0$ in row 8.
 
 $$
 \begin{aligned}
-(1)\quad &(c\sim a)\Rightarrow((b\sim a)\Rightarrow(b\sim c)),\\
-(2)\quad &c(T(c,a))\sim T(Q(c),T(c,a)),\\
-(3)\quad &D(b,c,ab)\sim D(b,c,ac),\\
-(4)\quad &[cb,ab]\sim[c,a]b,\\
-(5)\quad &(b\sim c)\Rightarrow(a\sim D(b,c,a)),\\
-(6)\quad &(ac)b\sim a(cb),\\
-(7)\quad &cb\sim(cH(c))([a,cb]),\\
-(8)\quad &(b\sim c)\Rightarrow(Q(c)a\sim[a,b]).
+(1)\quad &c\sim a,\quad b\sim a\vdash b\sim c,\\
+(2)\quad &\vdash c(T(c,a))\sim T(Q(c),T(c,a)),\\
+(3)\quad &\vdash D(b,c,ab)\sim D(b,c,ac),\\
+(4)\quad &\vdash [cb,ab]\sim[c,a]b,\\
+(5)\quad &b\sim c\vdash a\sim D(b,c,a),\\
+(6)\quad &\vdash (ac)b\sim a(cb),\\
+(7)\quad &\vdash cb\sim(cH(c))([a,cb]),\\
+(8)\quad &b\sim c\vdash Q(c)a\sim[a,b].
 \end{aligned}
 $$
 
-Close under detaching $v$ from $u$ and $u\Rightarrow v$. The target is $2$, the code of $0\sim1$. In the 133-symbol postfix program A, B, C, Z push $a,b,c,0$, a star forms $I$, and a plus increments the top. The exact order of the two arguments in $D$ matters for the zero cases below.
+The target is $\vdash 0\sim1$, with code $2$. In the 133-symbol postfix program A, B, C, Z push $a,b,c,0$, a star forms $I$, and a plus increments the top. The exact order of the two arguments in $D$ matters for the zero cases below.
 
 ## 2. A point algebra when 2 is absent
 
-Assume 2 is absent. Write $x\sim y$ also for generation of that atom. Row 7 at $a=b=c=1$ gives an edge $r\sim s$ with positive endpoints. Applying row 1 with this edge twice gives $r\sim r$. Row 5 then gives $x\sim D(r,r,x)$, so row 1 with this edge twice gives reflexivity at every positive $x$. The initial 0 is reflexivity at zero. On positive names, comparing an edge with a reflexive edge gives symmetry. Row 1 then gives transitivity.
+Assume 2 is absent. Abbreviate provability of $\vdash x\sim y$ by $x\sim y$. Row 7 at $a=b=c=1$ gives an edge $r\sim s$ with positive endpoints. Applying row 1 with this edge twice gives $r\sim r$. Row 5 then gives $x\sim D(r,r,x)$, so row 1 with this edge twice gives reflexivity at every positive $x$. The initial 0 is reflexivity at zero. On positive names, comparing an edge with a reflexive edge gives symmetry. Row 1 then gives transitivity.
 
 For $b\sim c$ with $c>0$, put $L=D(b,c,ab)$ and $M=D(b,c,ac)$. Rows 5 and 3 give $ab\sim L$, $ac\sim M$ and $L\sim M$. Both gates are positive. Using $M\sim L$ in row 1 gives $ab\sim M$. Using $ac\sim M$ gives $ab\sim ac$. This works even for $ab=0$ since $ac>0$.
 
@@ -168,4 +177,4 @@ Row 2 now holds because $T(p_c,p_a)$ lies in the dictionary domain and differs f
 
 For row 5 with positive payload name $a$, the inner pair $[a,b]$ is genuine and the gate returns $p_a$ when $p_b=p_c$. With $a=0$ and $b>0$ the inner raw pair is $Q(b)$, and $T(K_b,p_c)=o$ when $p_b=p_c$. With $a=b=0$ the inner raw pair is 1, giving $T(q,p_c)=o$. In row 3 the payload $ac$ is always a positive name. The payload $ab$ can be zero only when $a=b=0$, again giving $T(q,p_c)=o$. In this case the other gate returns $o$ if $p_c\ne o$, and if $p_c=o$ its payload is $F_0(o)=o$. For positive payload names both gates return equal values by the genuine pair rule. Row 8 uses the suffix action and its required positive first name $a$.
 
-Interpret $I(x,y)$ as equality of assigned points and $E(u,v)$ as material implication between the decoded formulas. This is well-founded because each odd code exceeds both arguments. Row 1 is equality reasoning, and the other rows are true by the checks above. The initial 0 is true and detachment preserves truth. But the target $0\sim1$ asserts $o=q$, which is false. Thus consistency of PA implies absence of 2 by first-order completeness. Together with Section 6 this proves the claimed equivalence.
+Interpret $x\sim y$ as $p_x=p_y$. A sequent holds if its conclusion is true whenever all its premises are true. POPWIP preserves this property. Row 1 is equality reasoning, and the other rows are true by the checks above. The initial sequent holds. The target $\vdash 0\sim1$ asserts $o=q$, which is false. Thus consistency of PA implies absence of 2 by first-order completeness. Together with Section 6 this proves the claimed equivalence.

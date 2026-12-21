@@ -1,111 +1,113 @@
-=== ZF147 ===
+=== ZF145 ===
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-4033fa76d70a9c74bf57cd807caf61b9390b2b6366776434d9dd53c27a163804 machine.tm
-f97edba08b0f0e55fff32d7fe0f9670cf7e62fb3b4c08c9f15aa49709d3c2dc9 word.txt
-SYMBOLS=152 STATES=147 COUNT=2132 ENTRY=2087 STEPS=438470
-d39fa0ada10decf4773b1c7a67266a6c59173c7e062d50cdbaa7a62998a63a9a sources.sha256
-1/102 Literal
-2/102 BinaryTM
-3/102 Boot
-4/102 Symbols
-5/102 Unary
-6/102 Published
-7/102 Compose
-8/102 Gate42
-9/102 Projection
-10/102 Local
-11/102 Micro
-12/102 Trail22
-13/102 Trail21
-14/102 Trail20
-15/102 Trail19
-16/102 Classic
-17/102 Trail18
-18/102 Trail17
-19/102 Trail16
-20/102 Trail15
-21/102 Trail14
-22/102 Trail12
-23/102 Trail13
-24/102 Trail11
-25/102 Trail10
-26/102 Trail09
-27/102 Trail08
-28/102 Trail06
-29/102 Trail07
-30/102 Trail05
-31/102 Trail04
-32/102 Trail03
-33/102 Trail02
-34/102 Trail00
-35/102 Trail01
-36/102 Port133
-37/102 Quartic
-38/102 Blocks
-39/102 Move
-40/102 Startup
-41/102 Join133
-42/102 Actions133
-43/102 Start133
-44/102 Route
-45/102 Pair
-46/102 Unpair
-47/102 Duple
-48/102 Reentry
-49/102 Compile133
-50/102 March133
-51/102 Progress
-52/102 Tiles
-53/102 Bands133
-54/102 Scanner
-55/102 File
-56/102 Carry133
-57/102 Graph
-58/102 Store133
-59/102 Image
-60/102 Trace
-61/102 Late133
-62/102 Range
-63/102 Ops
-64/102 Seed
-65/102 Ready133
-66/102 Slice16
-67/102 Slice15
-68/102 Slice14
-69/102 Slice13
-70/102 Slice12
-71/102 Slice11
-72/102 Slice10
-73/102 Slice09
-74/102 Slice08
-75/102 Slice07
-76/102 Slice06
-77/102 Slice05
-78/102 Slice04
-79/102 Slice03
-80/102 Slice02
-81/102 Slice01
-82/102 Count
-83/102 Reset
-84/102 Observe
-85/102 Compare
-86/102 Short
-87/102 Origin
-88/102 MicroShort
-89/102 Batch
-90/102 Install
-91/102 Commands
-92/102 Dispatch
-93/102 Slice00
-94/102 Clock
-95/102 Closed
-96/102 Transit
-97/102 Prefix
-98/102 Physical
-99/102 Launch
-100/102 Correspondence
-101/102 Numerical
-102/102 Verify
+41f8eae81a134c240661aacaffb3490ffb9ffcd77ac7f16da99614482dff1534 machine.tm
+55b4303ec31e5aef73da3d2d7e9437955efdc32c018d5f24866f8b2b6d5cb049 word.txt
+SYMBOLS=165 STATES=145 COUNT=2285 ENTRY=2240 STEPS=436482
+fbc136e0cc849763c881e47f3e4eaf3ca96af54c18fcdcb73da43d6682bd141b sources.sha256
+1/104 Literal
+2/104 Boot
+3/104 BinaryTM
+4/104 Compose
+5/104 Symbols
+6/104 Published
+7/104 Unary
+8/104 Trail22
+9/104 Trail21
+10/104 Trail20
+11/104 Trail19
+12/104 Trail18
+13/104 Trail17
+14/104 Trail16
+15/104 Trail14
+16/104 Trail15
+17/104 Trail12
+18/104 Trail13
+19/104 Trail11
+20/104 Trail10
+21/104 Trail09
+22/104 Trail07
+23/104 Trail08
+24/104 Trail06
+25/104 Trail05
+26/104 Gate42
+27/104 Trail04
+28/104 Projection
+29/104 Trail03
+30/104 Micro
+31/104 Trail02
+32/104 Trail01
+33/104 Trail00
+34/104 Local
+35/104 Startup
+36/104 Move
+37/104 Port133
+38/104 Quartic
+39/104 Blocks
+40/104 Pair
+41/104 Duple
+42/104 Unpair
+43/104 Reentry
+44/104 Start133
+45/104 Join133
+46/104 Actions133
+47/104 Route
+48/104 Tiles
+49/104 March133
+50/104 Progress
+51/104 Compile133
+52/104 File
+53/104 Scanner
+54/104 Bands133
+55/104 Carry133
+56/104 Graph
+57/104 Store133
+58/104 Trace
+59/104 Image
+60/104 Late133
+61/104 Seed
+62/104 Ops
+63/104 Range
+64/104 Origin
+65/104 Ready133
+66/104 Count
+67/104 Short
+68/104 Reset
+69/104 Compare
+70/104 Observe
+71/104 Slice17
+72/104 Slice15
+73/104 Slice14
+74/104 Slice13
+75/104 Slice16
+76/104 Classic
+77/104 Slice12
+78/104 Slice10
+79/104 Slice08
+80/104 Slice11
+81/104 Slice09
+82/104 Slice07
+83/104 Slice06
+84/104 Slice03
+85/104 Slice05
+86/104 MicroShort
+87/104 Slice04
+88/104 Install
+89/104 Slice02
+90/104 Batch
+91/104 Slice01
+92/104 Commands
+93/104 Dispatch
+94/104 Clock
+95/104 Prefix
+96/104 Launch
+97/104 Slice00
+98/104 Closed
+99/104 Transit
+100/104 Physical
+101/104 Correspondence
+102/104 Numerical
+103/104 Verify
+104/104 POPWIP
 Clean build passed.
 'Published.file_matches' does not depend on any axioms
 'Published.literal' depends on axioms: [Quot.sound]
@@ -115,12 +117,14 @@ Clean build passed.
 'FusionSearch.halt_instruction' does not depend on any axioms
 'FusionSearch.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FusionSearch.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
 FusionSearch.table_checked :
-  compact.states = 147 ∧
+  compact.states = 145 ∧
     validRows compact = true ∧
       haltEdges compact = 1 ∧
         (∀ (q : Nat), q ≤ compact.states → Accessible compact q) ∧
           (Halts compact { q := 0, left := 0, right := 0 } ↔ Gate42.Generated 2)
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
 Axiom audit passed.
 replaying Micro
 replaying Projection
@@ -185,50 +189,51 @@ replaying Image
 replaying Late133
 replaying Graph
 replaying Store133
-replaying Slice12
 replaying Slice13
 replaying Slice14
 replaying Slice15
 replaying Slice16
+replaying Slice17
 replaying Seed
 replaying Ops
-replaying Slice05
 replaying Slice06
 replaying Slice07
 replaying Slice08
 replaying Slice09
 replaying Slice10
 replaying Slice11
-replaying Reset
+replaying Slice12
 replaying Count
 replaying Slice00
 replaying Slice01
 replaying Slice02
 replaying Slice03
 replaying Slice04
-replaying Batch
+replaying Slice05
 replaying MicroShort
 replaying Closed
 replaying Origin
 replaying Short
 replaying Compare
 replaying Observe
-replaying Prefix
+replaying Reset
 replaying Clock
 replaying Physical
 replaying Dispatch
 replaying Transit
 replaying Commands
 replaying Install
+replaying Batch
+replaying POPWIP
 replaying Verify
 replaying Numerical
 replaying Correspondence
 replaying Launch
-Kernel replay passed for all 102 modules.
+replaying Prefix
+Kernel replay passed for all 104 modules.
 Lean rejected one changed byte of machine.tm in Published.
 Lean rejected one changed byte of word.txt in Verify.
-'Points.hull' depends on axioms: [propext, Quot.sound]
-'Points.diagonalObstruction' does not depend on any axioms
+'Points.rawSlices' depends on axioms: [propext, Quot.sound]
 'Points.literal_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Points.compatibility' depends on axioms: [propext, Quot.sound]
 'Points.preimage' depends on axioms: [propext, Quot.sound]
@@ -236,5 +241,14 @@ Lean rejected one changed byte of word.txt in Verify.
 'Points.rightName' depends on axioms: [propext, Quot.sound]
 'Points.inverseOnRange' depends on axioms: [propext, Quot.sound]
 'Points.storagePoint' depends on axioms: [propext, Quot.sound]
+'Slice.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.eraseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.imageExcept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.collection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descend.Image.stores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descend.Image.uniformOfOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descend.Image.uniformOfSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Points
 Verification complete.

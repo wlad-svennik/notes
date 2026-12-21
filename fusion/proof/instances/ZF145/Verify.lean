@@ -22,7 +22,7 @@ theorem roundtrip : String.ofList (spelling compact) = (include_str "machine.tm"
 
 #print axioms roundtrip
 set_option maxRecDepth 32000 in
-theorem halt_instruction : compact.fetch 44 0 = ⟨false, .left, 147⟩ := rfl
+theorem halt_instruction : compact.fetch 44 0 = ⟨false, .left, 145⟩ := rfl
 open Gate42 in
 def programRows := [wRow1,wRow2,wRow3,wRow4,wRow5,wRow6,wLast,wP]
 def glyph : CountUp.Letter → Char
@@ -36,7 +36,7 @@ def glyph : CountUp.Letter → Char
 
 set_option maxRecDepth 8000 in
 theorem word_matches :
-    programRows.length = 8 ∧ programRows.flatten = Gate42.word ∧ Gate42.word.length = 152 ∧
+    programRows.length = 8 ∧ programRows.flatten = Gate42.word ∧ Gate42.word.length = 165 ∧
     String.ofList (programRows.flatMap (fun l => l.map glyph ++ ['\n'])) = (include_str "word.txt") :=
   ⟨rfl,rfl,Gate42.len,rfl⟩
 
@@ -48,9 +48,9 @@ theorem word_matches :
 theorem verified :
     String.ofList (spelling compact) = (include_str "machine.tm") ∧
     String.ofList (programRows.flatMap (fun l => l.map glyph ++ ['\n'])) = (include_str "word.txt") ∧
-    programRows.length = 8 ∧ programRows.flatten = Gate42.word ∧ Gate42.word.length = 152 ∧
-    compact.fetch 44 0 = ⟨false, .left, 147⟩ ∧
-    compact.states = 147 ∧ validRows compact = true ∧ haltEdges compact = 1 ∧
+    programRows.length = 8 ∧ programRows.flatten = Gate42.word ∧ Gate42.word.length = 165 ∧
+    compact.fetch 44 0 = ⟨false, .left, 145⟩ ∧
+    compact.states = 145 ∧ validRows compact = true ∧ haltEdges compact = 1 ∧
     (∀ q, q ≤ compact.states → Accessible compact q) ∧
     (Halts compact ⟨0,0,0⟩ ↔ Gate42.Generated 2) :=
   ⟨roundtrip, word_matches.2.2.2, word_matches.1, word_matches.2.1,

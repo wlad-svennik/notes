@@ -29,7 +29,7 @@ class Case:
 CASES = {
     'PA140': Case(140, (13, 23, 23, 15, 16, 11, 16, 16), 432506, 1928, 2833, 'routes.py'),
     'Z2_141': Case(141, (29, 23, 15, 11, 16, 16, 13, 16), 438470, 1984, 2915, 'routes.py'),
-    'ZF147': Case(147, (42, 23, 15, 11, 16, 16, 16, 13), 438470, 2132, 3132, 'matching.py'),
+    'ZF145': Case(145, (55, 23, 15, 11, 16, 16, 16, 13), 436482, 2285, 3356, 'routes.py'),
 }
 
 
@@ -82,7 +82,7 @@ def verify(name, printed):
     def run(script, *args):
         subprocess.run([sys.executable, '-B', script, *args], cwd=folder, check=True)
 
-    if name == 'ZF147':
+    if name == 'ZF145':
         run(folder/'compare.py')
     replay(folder, spec, printed)
     args = ('machine.tm', 'word.txt', HERE/'ZF_Fusion_157.tm')

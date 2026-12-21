@@ -26,7 +26,7 @@ def require(test, why):
 def graph(src):
     modules = {f.stem: f.read_text() for f in src.glob('*.lean')}
     dep = {}
-    todo = ['Verify']
+    todo = ['POPWIP']
     while todo:
         name = todo.pop()
         if name not in dep:
@@ -47,8 +47,8 @@ def audit(olean):
     names = ['Published.file_matches', 'Published.literal', 'FusionSearch.literal_program',
              'FusionSearch.roundtrip', 'FusionSearch.word_matches',
              'FusionSearch.halt_instruction', 'FusionSearch.table_checked',
-             'FusionSearch.verified']
-    output = ''.join((olean/(m+'.log')).read_text() for m in ('Published','Numerical','Verify'))
+             'FusionSearch.verified', 'FusionSequents.blank_popwip']
+    output = ''.join((olean/(m+'.log')).read_text() for m in ('Published','Numerical','Verify','POPWIP'))
     for name in names:
         line = next((s for s in output.splitlines() if s.startswith(f"'{name}' ")), '')
         free = line.endswith('does not depend on any axioms')
@@ -93,6 +93,7 @@ def verify(inputs, dst, version):
     for name in ('machine.tm','word.txt'):
         print(hashlib.sha256((inputs/name).read_bytes()).hexdigest(), name)
     meta = generate(inputs, src)
+    shutil.copyfile(ROOT/'POPWIP.lean', src/'POPWIP.lean')
     print(' '.join(f'{k}={v}' for k,v in meta.items()), flush=True)
     for name in ('machine.tm','word.txt'):
         require((src/name).read_bytes() == (inputs/name).read_bytes(), f'Input changed: {name}')

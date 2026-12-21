@@ -18,6 +18,10 @@ The decoder uses 28 left slots, 31 right slots and 12 shared states.
 Eleven branches look back two bits. The optional
 `sh search/first/reproduce.sh` recovers the preceding layout.
 
+The interpreter looks for a [POPWIP](../../proof/POPWIP.lean) proof of
+the sequent $\vdash 0\sim 1$. The [joint paper](../../paper/Fusion_Three_Theories.pdf)
+gives the eight axiom schemata and the interpretation.
+
 ## Verification
 
 From this directory run `sh verify.sh` to reproduce [the finite checks](checks.log).

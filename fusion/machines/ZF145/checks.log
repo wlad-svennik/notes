@@ -1,0 +1,31 @@
+Checked old and new storage sequents. The other seven words agree byte for byte.
+Table SHA-256 41f8eae81a134c240661aacaffb3490ffb9ffcd77ac7f16da99614482dff1534
+States 145 transitions 290 halt edge (44, 0) (0, -1, 145)
+Row lengths [55, 23, 15, 11, 16, 16, 16, 13] total 165
+Startup {'steps': 436482, 'state': 127, 'head': -10, 'address': 342, 'ones': 581}
+Engine rewrites 13 register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 3356, 'gates': 3394, 'return_25': 2285, 'return_26': 1070, 'longest_phase': 351, 'dummy_L': 34, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2285}
+145 working states, one halt edge, 66 unchanged engine transitions
+436482 steps from blank to exact checkpoint at state 127, head -10
+8 rows, 165 symbols, 80 safe shifted entries
+First cache width 44 bits
+2285 arithmetic instructions, 152268 instruction/support pairs
+3356 controller paths including entry, maximum 351 controller steps
+3394 selector visits, extra zero tests {'C': 2, 'L': 34, 'O': 3}
+Table SHA-256 41f8eae81a134c240661aacaffb3490ffb9ffcd77ac7f16da99614482dff1534
+Command tests, observe / detach / axiom entry 204 204 96
+Epoch reset tests 270
+engine write at 6/1 rejected (changed engine state 6)
+immediate halt at 0/0 rejected (premature halt during startup)
+controller write at 117/0 rejected (expected +T, saw +B)
+missing last-row guard rejected (last-row guard failed)
+non-atomic premise rejected (non-atomic premise)
+shifted 2 in first batch rejected (false hit before cursor 2)
+different instruction stream rejected (unsafe extra decrement)
+30 left slots, 33 right slots, 12 shared states
+Maximum lookback and branch counts [(0, 264), (1, 49), (2, 21)]
+Lookback on 16 0 [('0010', 5), ('1000', 0), ('1010', 5)]
+Lookback on 20 1 [('0101', 2), ('1011', 4), ('1101', 2), ('1111', 4)]
+Lookback on 33 0 [('0000', 0), ('0110', 32), ('1000', 0)]
+Lookback on 56 1 [('0101', 4), ('1011', 3)]
+51 decoder states including reset, plus one comparison state.

@@ -17,6 +17,10 @@ internally finite dictionaries in any model of PA.
 The decoder uses 31 left slots, 29 right slots and 14 shared states.
 Five branches look back two bits. See the [search notes](search/).
 
+The interpreter looks for a [POPWIP](../../proof/POPWIP.lean) proof of
+the sequent $\vdash 0\sim 1$. The [joint paper](../../paper/Fusion_Three_Theories.pdf)
+gives the eight axiom schemata and the interpretation.
+
 ## Verification
 
 From this directory run `sh verify.sh` to reproduce [the finite checks](checks.log).

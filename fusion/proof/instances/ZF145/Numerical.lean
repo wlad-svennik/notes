@@ -10,7 +10,7 @@ theorem literal_program : Published.Halts Published.machine ↔ Gate42.Generated
   Published.literal.trans (Micro.packed133.trans Firn133.reaches)
 
 theorem table_checked :
-    compact.states = 147 ∧ validRows compact = true ∧ haltEdges compact = 1 ∧
+    compact.states = 145 ∧ validRows compact = true ∧ haltEdges compact = 1 ∧
     (∀ q, q ≤ compact.states → Accessible compact q) ∧
     (Halts compact ⟨0,0,0⟩ ↔ Gate42.Generated 2) :=
   ⟨NFCS.Binary.count, NFCS.Binary.valid, single_stop, all_accessible,
