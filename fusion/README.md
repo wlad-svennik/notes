@@ -2,9 +2,11 @@
 
 R. Gutin · 21 December 2026
 
-Each binary Turing machine halts on an initially blank tape exactly when
-its theory is inconsistent. All three use the same register interpreter
-and proof search. The only inference rule is POPWIP (Pop Off a Premise When It’s Proven). The theory enters through an eight-row program compiled
+Lean 4.35.0 proves that each literal machine halts on a blank tape exactly
+when its theory has a finite refutation. It also proves nonhalting directly
+by constructing a model of each eight-row program in Lean's foundations.
+All three machines use the same register interpreter and proof search.
+The only inference rule is POPWIP (Pop Off a Premise When It’s Proven). The theory enters through an eight-row program compiled
 into the decoder.
 
 | Machine | Working states | Postfix program | Decoder including reset | Earlier version |
@@ -13,7 +15,7 @@ into the decoder.
 | [Second-order arithmetic](machines/Z2_141/) | [141](machines/Z2_141/machine.tm) | [139 symbols](machines/Z2_141/word.txt) | 47 | [145](https://github.com/wlad-svennik/notes/tree/main/z2-bb145) |
 | [Zermelo–Fraenkel set theory](machines/ZF145/) | [145](machines/ZF145/machine.tm) | [165 symbols](machines/ZF145/word.txt) | 51 | [147](https://github.com/wlad-svennik/notes/tree/5533d475d9c258d52d3a1696c6253b437b61777e/fusion/machines/ZF147) |
 
-[Joint paper](paper/Fusion_Three_Theories.pdf) · [LaTeX source](paper/Fusion_Three_Theories.tex) · [Lean proof guide](proof/) · [Sequent theorem](proof/POPWIP.lean) · [Download all three machines and proofs](https://github.com/wlad-svennik/notes/raw/refs/heads/main/fusion/Fusion_140_141_145.zip)
+[Joint paper](paper/Fusion_Three_Theories.pdf) · [LaTeX source](paper/Fusion_Three_Theories.tex) · [Lean proof guide](proof/) · [Sequent theorem](proof/POPWIP.lean) · [Original machine archive](https://github.com/wlad-svennik/notes/raw/refs/heads/main/fusion/Fusion_140_141_145.zip)
 
 ## One interpreter, three programs
 
@@ -61,10 +63,17 @@ python3 -B build.py
 
 The proof generator reads the same `machine.tm` and `word.txt` as the
 finite checker. Lean verifies that each literal machine halts on the blank
-tape if and only if the target sequent has a POPWIP proof. It checks the first
-point quotient, the storage equations and further lemmas with explicit
-hypotheses. The full consistency equivalences rely on the mathematical
-arguments in the paper.
+tape if and only if the target sequent has a POPWIP proof. The [model proofs](proof/model/) construct a model of the intended
+theory from nonhalting and, in the other direction, give three explicit
+assignments that validate every row while separating 0 from 1. These
+assignments exclude a halting run unconditionally in Lean. The formalisation
+does not give a weak-base proof translation or an independence theorem.
+
+| Machine | Combined theorem | Model replay |
+| --- | --- | --- |
+| PA140 | [verified140](proof/model/PA140/Converse.lean) | [20 modules](proof/logs/PA140-model.log) |
+| Z2_141 | [verified141](proof/model/Z2_141/Converse.lean) | [20 modules](proof/logs/Z2_141-model.log) |
+| ZF145 | [verified145](proof/model/ZF145/Converse.lean) | [27 modules](proof/logs/ZF145-model.log) |
 
 [PA replay](proof/logs/PA140.log) · [Z₂ replay](proof/logs/Z2_141.log) · [ZF replay](proof/logs/ZF145.log)
 

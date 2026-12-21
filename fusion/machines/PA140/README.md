@@ -33,3 +33,5 @@ python3 -B build.py PA140
 ```
 
 [Lean replay](../../proof/logs/PA140.log) · [Literal table theorem](../../proof/instances/PA140/Verify.lean) · [Point quotient](Points.lean) · [Proof scope](../../proof/)
+
+[Both directions in Lean](../../proof/model/PA140/Converse.lean) · [Model replay](../../proof/logs/PA140-model.log)

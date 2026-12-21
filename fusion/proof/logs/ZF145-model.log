@@ -1,0 +1,125 @@
+Verifying model transfer for ZF145
+Points
+'Points.rawSlices' depends on axioms: [propext, Quot.sound]
+'Points.literal_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Points.compatibility' depends on axioms: [propext, Quot.sound]
+'Points.preimage' depends on axioms: [propext, Quot.sound]
+'Points.leftPair' depends on axioms: [propext, Quot.sound]
+'Points.rightName' depends on axioms: [propext, Quot.sound]
+'Points.inverseOnRange' depends on axioms: [propext, Quot.sound]
+'Points.storagePoint' depends on axioms: [propext, Quot.sound]
+'Slice.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.eraseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.imageExcept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.collection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descend.Image.stores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descend.Image.uniformOfOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descend.Image.uniformOfSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+World
+Tests
+Axes
+Definable
+'Internal.Language.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Language.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Language.function' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maximal
+'FusionModel.Sep.world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.Sep.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Common
+'FusionModel.nonhalt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.popwip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.named_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Valuation
+'FusionModel.guarded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.of_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.valuation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Storage
+'FusionModel.Sep.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Small
+'Internal.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Codes
+'Internal.storage' depends on axioms: [propext, choice, Quot.sound]
+'Internal.selector' depends on axioms: [propext, choice, Quot.sound]
+Fields
+Bisim
+Bundle
+'Internal.bundle' depends on axioms: [propext, choice, Quot.sound]
+ZFSyntax
+'ZF150.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZFAxioms
+'ZF150.no_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SetValues
+Schemas
+Power150
+'Internal.power' depends on axioms: [propext, choice, Quot.sound]
+Inductive150
+'Internal.Seed.minimal' depends on axioms: [propext, choice, Quot.sound]
+FromMachine
+'Internal.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer
+'FusionModel.from_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.refutation_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.from_nonhalt (h : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  ∃ X r, ZF150.Laws r
+FusionModel.refutation_halts (h : ZF150.Proof ZF150.Formula.bot) :
+  NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+FusionModel.remaining :
+  (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ ZF150.Inconsistent) ↔
+    ¬ZF150.Inconsistent → FusionModel.HasValuation
+RowTruth
+'FusionModel.shrink' depends on axioms: [propext, Quot.sound]
+Assignment
+PrefixRows
+'FusionModel.PrefixLaws.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tables
+'FusionModel.Tables.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.has_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Converse
+'FusionModel.consistency_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.runs_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.halting_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.halts_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.popwip_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.small_model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.verified145' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.halting_refutes (h : NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  ZF150.Proof ZF150.Formula.bot
+FusionModel.literal_iff : Published.Halts Published.machine ↔ ZF150.Proof ZF150.Formula.bot
+FusionModel.runs_forever : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+FusionModel.small_model_iff :
+  ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ X r, ZF150.Laws r
+Model theorem axiom audit passed.
+replaying Converse
+replaying Tables
+replaying PrefixRows
+replaying Assignment
+replaying RowTruth
+replaying Transfer
+replaying FromMachine
+replaying Inductive150
+replaying Power150
+replaying Schemas
+replaying SetValues
+replaying ZFAxioms
+replaying ZFSyntax
+replaying Bundle
+replaying Bisim
+replaying Fields
+replaying Codes
+replaying Small
+replaying Storage
+replaying Valuation
+replaying Common
+replaying Maximal
+replaying Definable
+replaying Axes
+replaying Tests
+replaying World
+replaying Points
+Model replay passed for all 27 modules.

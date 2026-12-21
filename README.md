@@ -69,18 +69,25 @@ exactly when its theory is inconsistent. The halt label is excluded from the cou
 
 | Theory | Working states | Previous | Program | Lean replay |
 | --- | ---: | ---: | --- | --- |
-| [Peano arithmetic](fusion/machines/PA140/) | [140](fusion/machines/PA140/machine.tm) | [144](pa-bb144/) | [133 symbols](fusion/machines/PA140/word.txt) | [PA log](fusion/proof/logs/PA140.log) |
-| [Second-order arithmetic](fusion/machines/Z2_141/) | [141](fusion/machines/Z2_141/machine.tm) | [145](z2-bb145/) | [139 symbols](fusion/machines/Z2_141/word.txt) | [Z₂ log](fusion/proof/logs/Z2_141.log) |
-| [Zermelo–Fraenkel set theory](fusion/machines/ZF145/) | [145](fusion/machines/ZF145/machine.tm) | [147](https://github.com/wlad-svennik/notes/tree/5533d475d9c258d52d3a1696c6253b437b61777e/fusion/machines/ZF147) | [165 symbols](fusion/machines/ZF145/word.txt) | [ZF log](fusion/proof/logs/ZF145.log) |
+| [Peano arithmetic](fusion/machines/PA140/) | [140](fusion/machines/PA140/machine.tm) | [144](pa-bb144/) | [133 symbols](fusion/machines/PA140/word.txt) | [Machine](fusion/proof/logs/PA140.log) · [Model](fusion/proof/logs/PA140-model.log) |
+| [Second-order arithmetic](fusion/machines/Z2_141/) | [141](fusion/machines/Z2_141/machine.tm) | [145](z2-bb145/) | [139 symbols](fusion/machines/Z2_141/word.txt) | [Machine](fusion/proof/logs/Z2_141.log) · [Model](fusion/proof/logs/Z2_141-model.log) |
+| [Zermelo–Fraenkel set theory](fusion/machines/ZF145/) | [145](fusion/machines/ZF145/machine.tm) | [147](https://github.com/wlad-svennik/notes/tree/5533d475d9c258d52d3a1696c6253b437b61777e/fusion/machines/ZF147) | [165 symbols](fusion/machines/ZF145/word.txt) | [Machine](fusion/proof/logs/ZF145.log) · [Model](fusion/proof/logs/ZF145-model.log) |
 
 The sole inference rule is [POPWIP](fusion/proof/POPWIP.lean) (Pop Off a Premise When It’s Proven).
 For each literal table, [Lean](fusion/proof/) proves that blank-tape halting
 is equivalent to deriving the sequent $\vdash 0\sim 1$, whose numerical code is 2.
-Lean also checks the first point quotient and the storage laws.
-The [joint paper](fusion/paper/Fusion_Three_Theories.pdf) gives the remaining
-arguments connecting derivability to inconsistency in both directions.
+Lean 4.35.0 also proves that each literal machine halts if and only if its
+theory has a finite refutation. The combined theorems are
+[verified140](fusion/proof/model/PA140/Converse.lean),
+[verified141](fusion/proof/model/Z2_141/Converse.lean) and
+[verified145](fusion/proof/model/ZF145/Converse.lean).
 
-[Reproduce all three machines](fusion/#verification) · [Download the combined source and proofs](fusion/Fusion_140_141_145.zip)
+The [model proofs](fusion/proof/model/) construct a model of each theory from
+nonhalting. For the converse, explicit assignments in Lean's foundations
+validate every row while separating 0 and 1, proving nonhalting directly.
+A reduction over a weak base remains outside the formalisation.
+
+[Joint paper](fusion/paper/Fusion_Three_Theories.pdf) · [Reproduce all three machines](fusion/#verification) · [Download the machines and Lean proofs](fusion/Fusion_Equivalences.zip)
 
 ## Zermelo–Fraenkel set theory
 

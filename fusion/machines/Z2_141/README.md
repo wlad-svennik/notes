@@ -34,3 +34,5 @@ python3 -B build.py Z2_141
 ```
 
 [Lean replay](../../proof/logs/Z2_141.log) · [Literal table theorem](../../proof/instances/Z2_141/Verify.lean) · [Point quotient](Points.lean) · [Proof scope](../../proof/)
+
+[Both directions in Lean](../../proof/model/Z2_141/Converse.lean) · [Model replay](../../proof/logs/Z2_141-model.log)

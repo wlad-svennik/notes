@@ -1,6 +1,6 @@
 # Fusion eight-row machines in Lean
 
-This directory verifies the reduction from a literal binary Turing machine to the derivability of the number 2. The three machines use the same proof structure. Each build specializes the eight numerical rows, the transition table, the startup trace and the controller program to its own input files.
+This directory verifies the [equivalence of literal halting and finite refutation](model/) for PA, Z₂ and ZF in Lean 4.35.0. The three machines use the same proof structure. Each build specializes the eight numerical rows, the transition table, the startup trace and the controller program to its own input files.
 
 | Directory under `../machines/` | Working states | Word symbols | Startup steps | Controller instructions |
 | --- | ---: | ---: | ---: | ---: |
@@ -41,7 +41,22 @@ The generated name `rLast` denotes row seven and `rP` denotes row eight. The ord
 
 `FusionSearch.verified` in `source/Verify.lean` combines the result with the exact contents of both input files, the symbol count, and the action of the sole halt transition at state 44 on bit 0. The two input equalities have no axiom dependencies. The packed interpreter equivalence `Published.literal` uses only `Quot.sound`. The combined theorem uses only `propext`, `Classical.choice` and `Quot.sound` in Lean 4.35.0.
 
-**Scope.** This verifies the machine, its numerical search and its sequent calculus. The labels PA, Z₂ and ZF identify the intended theories. Connecting their respective numerical rules to refutation in those theories is a separate mathematical step. This directory establishes neither that connection nor an independence or record claim.
+## Both directions
+
+For each case, `FusionModel.literal_iff` equates `Published.Halts Published.machine` with the existence of a finite proof of falsity in the corresponding language. The direct table version is `halts_iff_refutation`. The sequent version is `popwip_iff_refutation`.
+
+* `from_nonhalt` builds a model of the theory. Soundness gives `refutation_halts`.
+* `has_valuation` supplies a separating assignment to the eight numerical rows. POPWIP preserves truth, so `runs_forever` excludes all blank-tape halting times. Thus `halting_refutes` follows by contradiction in the ambient logic. This argument also gives `consistent` for the formalised proof system.
+
+These proofs use Lean's foundations. The [transfer guide](model/) explains why the equivalence alone does not establish independence over a weaker base.
+
+| Case | Model from nonhalting | Combined theorem | Machine replay | Model replay |
+| --- | --- | --- | --- | --- |
+| PA140 | [PA](model/PA140/Transfer.lean) | [verified140](model/PA140/Converse.lean) | [102 modules](logs/PA140.log) | [20 modules](logs/PA140-model.log) |
+| Z2_141 | [Z₂](model/Z2_141/Transfer.lean) | [verified141](model/Z2_141/Converse.lean) | [102 modules](logs/Z2_141.log) | [20 modules](logs/Z2_141-model.log) |
+| ZF145 | [ZF](model/ZF145/Transfer.lean) | [verified145](model/ZF145/Converse.lean) | [104 modules](logs/ZF145.log) | [27 modules](logs/ZF145-model.log) |
+
+The archived logs record a clean machine build and a separate transfer check against those same compiled modules. The integrated build runs the two stages in sequence, checking Points with the model modules.
 
 ## Reproduce
 
@@ -49,11 +64,12 @@ Use the official Lean 4.35.0 distribution with `leanchecker` on the path, and Py
 
 ```sh
 python3 -B build.py
+python3 -B negative_models.py
 ```
 
 For one case, run `python3 -B build.py PA140`. The default is one worker. Use `JOBS=3 python3 -B build.py PA140` to compile independent modules and replay batches in parallel. The machine files in `../machines/` are the only table and program inputs. Each case uses a fresh output directory `build/<case>/`. Use `--out <new-parent>` for a second clean run. The `templates/` directory contains generator inputs with placeholders. Each build creates the complete Lean sources, recompiles every module, checks the named axiom reports, replays all project modules with `leanchecker`, and asks Lean to reject two one-byte mutations on temporary copies. The mutations toggle the first write bit and change the first word symbol independently. Logs in `logs/` include the SHA-256 hashes of the two inputs and the manifest of generated files.
 
-To inspect a case before building, open `instances/<case>/Gate42.lean`, `Numerical.lean` and `Verify.lean`. These are excerpts from the generated source tree. To compare all emitted files after a build, run `cmp instances/PA140/sources.sha256 build/PA140/sources.sha256` for PA, substituting the appropriate case name for the other two. To generate the entire proof without compiling it, run
+To inspect a case before building, open `instances/<case>/Gate42.lean`, `Numerical.lean` and `Verify.lean`. These are excerpts from the generated source tree. To compare all emitted files after a build, run `cmp instances/PA140/sources.sha256 build/PA140/sources.sha256` for PA, substituting the appropriate case name for the other two. The model manifest is `instances/<case>/model.sha256`. It covers the extra sources copied to `build/<case>/transfer/`. To generate only the numerical and sequent sources without compiling them, run
 
 ```sh
 python3 -B generate.py ../machines/PA140 example-source
@@ -88,9 +104,7 @@ the points of 0 and 1. The files also prove the respective storage laws.
   exceptional point, the fibre bound for Collection and the subset
   test. Their statements specify the required maps, constants and tests.
 
-The [paper](../paper/Fusion_Three_Theories.pdf) supplies the maximal
-congruence argument, general definability, interpretations and converse
-models. These steps remain outside the formal verification.
+[Maximal](model/Maximal.lean) supplies the simple image, [Definable](model/Definable.lean) proves formula induction, and each case's `Storage.lean` connects the quotient to its own law. The [paper](../paper/Fusion_Three_Theories.pdf) predates these transfers. It gives relative model arguments for the converse. The Lean constructions instead use ambient finite trees, countable orbits and small indexed families. The [additional negative tests](negative_models.py) check both directions of each storage law. See the [mutation log](logs/storage-negative.log).
 
 ## Guide to the proof
 

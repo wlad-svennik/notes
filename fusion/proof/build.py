@@ -144,7 +144,10 @@ def verify(inputs, dst, version):
     mutate(src, env, 'machine.tm', 'Published', 'machine = (')
     mutate(src, env, 'word.txt', 'Verify', 'String.ofList (List.flatMap')
     points = inputs/'Points.lean'
-    if points.is_file():
+    from check_models import CASES, verify_model
+    if inputs.name in CASES and inputs == (ROOT.parent/'machines'/inputs.name).resolve():
+        verify_model(inputs.name, inputs, dst)
+    elif points.is_file():
         # Standalone case-specific module importing the newly checked Verify.
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)

@@ -1,0 +1,102 @@
+Verifying model transfer for Z2_141
+Points
+'Points.codedInvariant' depends on axioms: [propext, Quot.sound]
+'Points.restrictInvariant' depends on axioms: [propext, Quot.sound]
+'Points.newEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Points.anchoredUnion' depends on axioms: [propext, Quot.sound]
+'Points.reachInduction' depends on axioms: [propext, Quot.sound]
+'Points.literal_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Points.compatibility' depends on axioms: [propext, Quot.sound]
+'Points.preimage' depends on axioms: [propext, Quot.sound]
+'Points.leftPair' depends on axioms: [propext, Quot.sound]
+'Points.rightName' depends on axioms: [propext, Quot.sound]
+'Points.inverseOnRange' depends on axioms: [propext, Quot.sound]
+'Points.storagePoint' depends on axioms: [propext, Quot.sound]
+World
+Tests
+Axes
+Definable
+'Internal.Language.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Language.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Language.function' depends on axioms: [propext, Classical.choice, Quot.sound]
+Maximal
+'FusionModel.Sep.world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.Sep.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Common
+'FusionModel.nonhalt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.popwip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.named_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Valuation
+'FusionModel.guarded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.of_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.valuation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Storage
+'FusionModel.Sep.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Iteration
+Arithmetic
+'Internal.Numbers.ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithSyntax
+'Arith.Structure.no_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpret
+'Internal.Numbers.Ops.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paths
+'Internal.Paths.iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Paths.subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer
+'FusionModel.from_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.refutation_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.from_nonhalt (h : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  ∃ M, M.Laws true
+FusionModel.refutation_halts (h : Arith.Proof Arith.Formula.bot) :
+  NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+FusionModel.remaining :
+  (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Arith.Inconsistent true) ↔
+    ¬Arith.Inconsistent true → FusionModel.HasValuation
+RowTruth
+'FusionModel.shrink' depends on axioms: [propext, Quot.sound]
+Assignment
+PrefixRows
+'FusionModel.PrefixLaws.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Orbit
+'FusionModel.Orbit.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.has_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Converse
+'FusionModel.consistency_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.runs_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.halting_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.halts_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.popwip_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.small_model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.verified141' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.halting_refutes (h : NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  Arith.Proof Arith.Formula.bot
+FusionModel.literal_iff : Published.Halts Published.machine ↔ Arith.Proof Arith.Formula.bot
+FusionModel.runs_forever : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+FusionModel.small_model_iff :
+  ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ M, M.Laws true
+Model theorem axiom audit passed.
+replaying Converse
+replaying Orbit
+replaying PrefixRows
+replaying Assignment
+replaying RowTruth
+replaying Transfer
+replaying Paths
+replaying Interpret
+replaying ArithSyntax
+replaying Arithmetic
+replaying Iteration
+replaying Storage
+replaying Valuation
+replaying Common
+replaying Maximal
+replaying Definable
+replaying Axes
+replaying Tests
+replaying World
+replaying Points
+Model replay passed for all 20 modules.

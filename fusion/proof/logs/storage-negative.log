@@ -1,0 +1,6 @@
+PA140/Storage.lean accepted original and rejected 'rd e d = p' -> 'rd e d = q' at labels.
+PA140/Dictionary.lean accepted original and rejected '(x,f x)' -> '(x,f d)' at returns.
+Z2_141/Storage.lean accepted original and rejected '= f (rd d y)' -> '= f y' at twice.
+Z2_141/Orbit.lean accepted original and rejected 'path (h.choose+1)' -> 'path h.choose' at atOrbit.
+ZF145/Storage.lean accepted original and rejected 'Slice.Stores s.read s.Map' -> 'Slice.Stores (fun x y => s.read y x) s.Map' at uniform.
+ZF145/Tables.lean accepted original and rejected 'graph (active g)' -> 'graph (active f)' at cell.

@@ -65,3 +65,5 @@ python3 -B build.py ZF145
 ```
 
 [Kernel replay](../../proof/logs/ZF145.log) · [Literal theorem](../../proof/instances/ZF145/Verify.lean) · [POPWIP](../../proof/POPWIP.lean) · [Point quotient and bounds](Points.lean) · [Proof scope](../../proof/)
+
+[Both directions in Lean](../../proof/model/ZF145/Converse.lean) · [Model replay](../../proof/logs/ZF145-model.log)
