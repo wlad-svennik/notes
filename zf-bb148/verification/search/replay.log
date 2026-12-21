@@ -1,0 +1,7 @@
+cost 57 n 70 lower 57
+round 750 iterations 4332537 lower 57 best 57 errors 0
+cost 56 n 69 lower 56
+cost 55 n 69 lower 55
+round 775 iterations 4477136 lower 55 best 55 errors 0
+best 55 moves 4500511
+Reproduced the selected wiring.

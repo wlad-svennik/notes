@@ -1,0 +1,8 @@
+BA*BC**+BAC*+**
+BCA**BC*A**
+BC*ABC**+ZC*C***
+BCA*C*+*+Z*BBA*C*+*+Z**
+BC*ABAC*+*+Z***+
+CAZ*+*+Z*CCA*+Z*A**+Z**
+CA*BA*BC**+*+
+CA*BC*+BAZ*+***+

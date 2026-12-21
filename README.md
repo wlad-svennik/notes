@@ -63,6 +63,17 @@ an otherwise blank tape.
 
 ## Zermelo–Fraenkel set theory
 
+The [148-state ZF machine](zf-bb148/ZF_Fusion_148.tm) uses the combined preimage
+and projection rule from [PA 144](pa-bb144/) and [Z₂ 145](z2-bb145/),
+keeping the ZF equation for Collection and Power Set. This saves two states.
+The [written proof](zf-bb148/ZF_Fusion_148.pdf) and
+[finite implementation checks](zf-bb148/verification/checks.log) are available.
+End-to-end Lean verification remains open for this table.
+
+[Machine and reproduction instructions](zf-bb148/) · [Verification archive](zf-bb148/ZF_Fusion_148_Verification.zip)
+
+### Earlier Lean-verified ZF machine
+
 R. Gutin’s [150-state ZF machine](zf-bb150/ZF_Fusion_150.tm) saves seven states
 over Fusion 157. [Lean proves](zf-bb150/proof/source/Verified150.lean) that
 this table halts on a blank tape if and only if ZF has a finite refutation.
