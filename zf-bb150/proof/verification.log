@@ -1,0 +1,349 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+machine.tm SHA-256 3da3db7f7fcf4cd0f223ec5fcd0decc2d3c1fa6d22adec6f4f072a1d31607714
+word.txt SHA-256 6185e2939463673fbe9cf1046ba93318b319b2c683579421b2df9df265d0c07d
+Separate import paths for graph extraction and realization.
+1/147  0.9s  Cascade
+2/147  1.1s  ZFSyntax
+3/147  1.7s  Rising
+4/147  1.9s  Fresh
+5/147  2.0s  ZFAxioms
+6/147  2.0s  Words
+7/147  2.1s  Literal
+8/147  2.4s  Retrieve
+9/147  2.5s  Boot
+10/147  2.6s  Correct
+11/147  2.8s  BinaryTM
+12/147  2.8s  Compose
+13/147  3.1s  Bridge
+14/147  3.6s  Cursor
+15/147  3.7s  Unary
+16/147  4.4s  Local
+17/147  4.8s  Micro
+18/147  5.0s  Blocks
+19/147  5.2s  Move
+20/147  5.7s  Route
+21/147  5.8s  Reentry
+22/147  6.2s  Progress
+23/147  6.2s  Duple
+24/147  6.2s  Trail00
+25/147  6.7s  File
+26/147  6.7s  Unpair
+27/147  6.7s  Scanner
+28/147  7.2s  Pair
+29/147  7.2s  Letters
+30/147  7.3s  Trail01
+31/147  7.5s  Graph
+32/147  7.9s  Emitter
+33/147  8.1s  Trace
+34/147  8.5s  Tiles
+35/147  8.9s  Projection
+36/147  9.3s  CascadeWord
+37/147  9.6s  Quartic
+38/147  10.0s  CascadeProof
+39/147  10.2s  Image
+40/147  10.6s  Ops
+41/147  10.7s  Trail03
+42/147  10.8s  Trail02
+43/147  10.8s  CascadeCanon
+44/147  11.1s  Compare
+45/147  11.3s  Observe
+46/147  11.3s  Reset
+47/147  11.5s  CascadeSelector
+48/147  11.6s  Count
+49/147  11.7s  Seed
+50/147  11.7s  Range
+51/147  12.1s  MicroShort
+52/147  12.3s  Raw
+53/147  12.9s  Loose
+54/147  13.5s  LooseRetrieve
+55/147  14.0s  LooseBridge
+56/147  14.5s  Formula
+57/147  14.9s  Trail04
+58/147  15.1s  LooseRaw
+59/147  15.9s  Weak143
+60/147  16.8s  Gate42
+61/147  17.4s  RawImage
+62/147  18.2s  ImagePoints
+63/147  19.0s  Port133
+64/147  19.4s  Slice00
+65/147  20.0s  Start133
+66/147  20.7s  Actions133
+67/147  21.1s  Slice01
+68/147  21.2s  Batch
+69/147  21.6s  March133
+70/147  21.6s  Commands
+71/147  22.2s  Dispatch
+72/147  22.4s  Compile133
+73/147  22.4s  Bands133
+74/147  22.7s  Clock
+75/147  23.1s  Join133
+76/147  23.2s  Carry133
+77/147  23.4s  Prefix
+78/147  23.7s  Store133
+79/147  24.0s  Launch
+80/147  24.1s  Slice02
+81/147  24.2s  Late133
+82/147  24.9s  Ready133
+83/147  32.2s  Slice04
+84/147  32.3s  Slice03
+85/147  33.1s  Slice05
+86/147  34.1s  Slice06
+87/147  40.5s  Slice07
+88/147  41.1s  Slice08
+89/147  42.3s  Slice09
+90/147  42.8s  Slice10
+91/147  48.3s  Slice11
+92/147  49.0s  Slice12
+93/147  49.6s  Slice14
+94/147  50.0s  Slice13
+95/147  50.5s  Short
+96/147  51.0s  Install
+97/147  51.5s  Slice17
+98/147  54.4s  Trail05
+99/147  54.9s  Trail06
+100/147  55.7s  Slice15
+101/147  56.9s  Slice16
+102/147  57.6s  Closed
+103/147  58.3s  Transit
+104/147  58.4s  Trail07
+105/147  59.3s  Trail08
+106/147  61.4s  Trail09
+107/147  62.3s  Trail10
+108/147  62.9s  Trail11
+109/147  64.0s  Trail12
+110/147  65.7s  Trail13
+111/147  66.6s  Trail15
+112/147  67.8s  Trail14
+113/147  69.7s  Trail16
+114/147  70.4s  Trail18
+115/147  72.2s  Trail19
+116/147  72.4s  Trail17
+117/147  73.1s  Published
+118/147  74.0s  Trail21
+119/147  74.2s  Trail22
+120/147  75.6s  Trail20
+121/147  75.8s  Startup
+122/147  76.1s  Origin
+123/147  76.6s  Physical
+124/147  76.9s  Correspondence
+125/147  91.4s  Classic
+126/147  91.8s  Numerical
+127/147  101.7s  Verify
+128/147  102.3s  PointModel
+129/147  102.7s  World
+130/147  102.9s  Universe150
+131/147  103.5s  Tests
+132/147  103.7s  Collapse150
+133/147  103.7s  Maximal
+134/147  103.8s  Stages150
+135/147  104.1s  Small
+136/147  104.2s  ZFUniverse
+137/147  104.3s  Realization150
+138/147  104.7s  Codes
+139/147  105.3s  Fields
+140/147  106.4s  Bisim
+141/147  107.0s  Inductive150
+142/147  107.1s  Bundle
+143/147  107.8s  SetValues
+144/147  108.6s  Schemas
+145/147  109.1s  Power150
+146/147  109.6s  FromMachine
+147/147  110.2s  Verified150
+All project modules compiled.
+'FusionSearch.roundtrip' does not depend on any axioms
+'FusionSearch.halt_instruction' does not depend on any axioms
+'FusionSearch.word_matches' does not depend on any axioms
+'FusionSearch.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'ImagePoints.fusion' depends on axioms: [propext, Quot.sound]
+'ImagePoints.inverse' depends on axioms: [propext, Quot.sound]
+'Fusion.point_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.Universe.table_action' depends on axioms: [propext, choice, Quot.sound]
+'Fusion.Universe.graph_mem' depends on axioms: [choice, Quot.sound]
+'Fusion.Universe.realization' depends on axioms: [propext, choice, Quot.sound]
+'Fusion.Universe.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.Universe.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.Universe.runs_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZF150.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZF150.no_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.Collapse.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.Collapse.mem_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.Collapse.inductionV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.Collapse.model' depends on axioms: [propext, choice, Quot.sound]
+'ImagePoints.Sep.world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.storage' depends on axioms: [propext, choice, Quot.sound]
+'Internal.selector' depends on axioms: [propext, choice, Quot.sound]
+'Internal.bundle' depends on axioms: [propext, choice, Quot.sound]
+'Internal.Seed.minimal' depends on axioms: [propext, choice, Quot.sound]
+'Internal.power' depends on axioms: [propext, choice, Quot.sound]
+'Internal.infinity' depends on axioms: [propext, choice, Quot.sound]
+'Internal.model' depends on axioms: [propext, choice, Quot.sound]
+'Internal.from_nonhalt' depends on axioms: [propext, choice, Quot.sound]
+'Internal.refutation_halts' depends on axioms: [propext, choice, Quot.sound]
+'Fusion.table_elements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.reader_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.consistent_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.halts_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.small_model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fusion.verified150' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Fusion.verified150 : compact.states = 150 ∧
+  compact.rows.size = 300 ∧
+    validRows compact = true ∧
+      haltEdges compact = 1 ∧
+        (∀ (q : Nat), q ≤ compact.states → Accessible compact q) ∧
+          (Halts compact { q := 0, left := 0, right := 0 } ↔ Gate42.Generated 2) ∧
+            (¬Halts compact { q := 0, left := 0, right := 0 } ↔ ∃ X, Nonempty (Model X)) ∧
+              (¬Halts compact { q := 0, left := 0, right := 0 } ↔ ∃ X r, ZF150.Laws r) ∧
+                (Halts compact { q := 0, left := 0, right := 0 } ↔ ZF150.Proof ZF150.Formula.bot) ∧
+                  ∀ (k : Nat), (run compact k { q := 0, left := 0, right := 0 }).q ≠ 150
+Axiom audit passed.
+Replaying all project modules with leanchecker.
+replaying Trail22
+replaying Local
+replaying Classic
+replaying Cursor
+replaying Retrieve
+replaying Compose
+replaying Unary
+replaying Published
+replaying ZFAxioms
+replaying Correct
+replaying Fresh
+replaying Boot
+replaying ZFSyntax
+replaying Rising
+replaying Words
+replaying Cascade
+replaying Literal
+replaying BinaryTM
+replaying Trail04
+replaying Trail05
+replaying Trail06
+replaying Trail07
+replaying Trail08
+replaying Trail09
+replaying Trail10
+replaying Trail11
+replaying Trail12
+replaying Trail13
+replaying Trail14
+replaying Trail15
+replaying Trail16
+replaying Trail17
+replaying Trail18
+replaying Trail19
+replaying Trail20
+replaying Trail21
+replaying Reentry
+replaying Duple
+replaying Unpair
+replaying Pair
+replaying Projection
+replaying CascadeWord
+replaying Route
+replaying Move
+replaying Emitter
+replaying Startup
+replaying Blocks
+replaying Micro
+replaying Letters
+replaying Bridge
+replaying Trail00
+replaying Trail01
+replaying Trail02
+replaying Trail03
+replaying Slice17
+replaying Loose
+replaying Formula
+replaying Seed
+replaying Ops
+replaying Range
+replaying Raw
+replaying Trace
+replaying Image
+replaying CascadeSelector
+replaying Graph
+replaying CascadeCanon
+replaying File
+replaying Scanner
+replaying Tiles
+replaying Quartic
+replaying CascadeProof
+replaying Progress
+replaying Count
+replaying Slice00
+replaying Slice01
+replaying Slice02
+replaying Slice03
+replaying Slice04
+replaying Slice05
+replaying Slice06
+replaying Slice07
+replaying Slice08
+replaying Slice09
+replaying Slice10
+replaying Slice11
+replaying Slice12
+replaying Slice13
+replaying Slice14
+replaying Slice15
+replaying Slice16
+replaying Join133
+replaying RawImage
+replaying Port133
+replaying Gate42
+replaying Weak143
+replaying Physical
+replaying LooseRaw
+replaying Transit
+replaying LooseBridge
+replaying Install
+replaying MicroShort
+replaying Closed
+replaying LooseRetrieve
+replaying Origin
+replaying Short
+replaying Compare
+replaying Observe
+replaying Reset
+replaying Numerical
+replaying Correspondence
+replaying Ready133
+replaying Launch
+replaying Late133
+replaying Prefix
+replaying Store133
+replaying Clock
+replaying Carry133
+replaying Dispatch
+replaying Bands133
+replaying Commands
+replaying March133
+replaying Compile133
+replaying ImagePoints
+replaying Batch
+replaying Start133
+replaying Actions133
+replaying Schemas
+replaying SetValues
+replaying Bundle
+replaying Inductive150
+replaying Bisim
+replaying Fields
+replaying Codes
+replaying Realization150
+replaying ZFUniverse
+replaying Small
+replaying Stages150
+replaying Collapse150
+replaying Tests
+replaying Maximal
+replaying Universe150
+replaying World
+replaying PointModel
+replaying Verify
+replaying Verified150
+replaying FromMachine
+replaying Power150
+Kernel replay passed.

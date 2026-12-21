@@ -63,12 +63,16 @@ an otherwise blank tape.
 
 ## Zermelo–Fraenkel set theory
 
-R. Gutin’s [150-state ZF machine](zf-bb150/) reduces the earlier fused
-construction by seven states. The [written proof](zf-bb150/ZF_Fusion_150.pdf)
-argues that the [binary table](zf-bb150/ZF_Fusion_150.tm) halts on a blank tape
-if and only if ZF is inconsistent. Two independent programs checked the
-[controller](zf-bb150/verification/checks.log). End-to-end Lean verification
-of this version remains open.
+R. Gutin’s [150-state ZF machine](zf-bb150/ZF_Fusion_150.tm) saves seven states
+over Fusion 157. [Lean proves](zf-bb150/proof/source/Verified150.lean) that
+this table halts on a blank tape if and only if ZF has a finite refutation.
+[Nonhalting gives a model of ZF](zf-bb150/proof/source/FromMachine.lean)
+directly from the numerical rules. The other direction uses a
+[realization in Lean’s universe hierarchy](zf-bb150/proof/source/Realization150.lean).
+The [proof guide](zf-bb150/proof/) explains the scope of the equivalence.
+
+[Kernel replay](zf-bb150/proof/verification.log) · [Lean archive](zf-bb150/ZF_Fusion_150_Lean.zip) ·
+[Written proof](zf-bb150/ZF_Fusion_150.pdf) · [Machine and finite checks](zf-bb150/)
 
 ## Second-order arithmetic
 

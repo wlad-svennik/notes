@@ -1,10 +1,12 @@
 # ZF Fusion 150
 
-R. Gutin · 20 December 2026
+R. Gutin · Updated 21 December 2026
 
-[Transition table](ZF_Fusion_150.tm) · [Proof](ZF_Fusion_150.pdf) · [LaTeX source](verification/ZF_Fusion_150.tex) · [Verification archive](ZF_Fusion_150_Verification.zip)
+[Transition table](ZF_Fusion_150.tm) · [Lean theorem](proof/source/Verified150.lean) · [Proof guide](proof/) · [Lean archive](ZF_Fusion_150_Lean.zip) · [Written proof](ZF_Fusion_150.pdf)
 
-The binary machine has **150 working states**. The written proof argues that it halts on a blank tape if and only if ZF is inconsistent. Two independent programs checked the controller and the blank-tape startup. The new table and calculus still await end-to-end verification in Lean.
+The binary machine has **150 working states**. Lean proves that the published table halts on a blank tape if and only if ZF has a finite refutation. All 147 modules passed [kernel replay](proof/verification.log) with Lean 4.35.0.
+
+The [graph construction](proof/source/FromMachine.lean) turns nonhalting into a model of ZF, including both first-order schemas. Thus a ZF refutation implies halting. For the reverse implication Lean [constructs a point model](proof/source/Realization150.lean) in its own universe hierarchy, ruling out halting outright. The separate argument from consistency of ZF via a model of $V=L$ in the written proof remains informal. See the [scope of the formal result](proof/#strength-of-the-result).
 
 ## What changed
 
@@ -24,7 +26,18 @@ The witness row shrinks from 26 to 13 postfix symbols. The collection row applie
 
 ## Run the checks
 
-From this directory in a checkout, run
+For the formal proof, use Lean 4.35.0 and Python 3.10 or later. From this directory run
+
+```sh
+cmp ZF_Fusion_150.tm proof/source/machine.tm
+cmp verification/word.txt proof/source/word.txt
+cd proof
+sha256sum -c SHA256SUMS
+NJ=4 python3 build.py
+python3 negative.py
+```
+
+The [20 December archive](ZF_Fusion_150_Verification.zip), its [LaTeX source](verification/ZF_Fusion_150.tex) and the PDF predate the Lean proof. Their verification status describes that release. To reproduce those independent finite checks, start again in this directory and run
 
 ```sh
 sh verification/check.sh
