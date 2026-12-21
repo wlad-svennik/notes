@@ -1,0 +1,79 @@
+# Fusion eight-row machines in Lean
+
+This directory verifies the reduction from a literal binary Turing machine to the derivability of the number 2. The three machines use the same proof structure. Each build specializes the eight numerical rows, the transition table, the startup trace and the controller program to its own input files.
+
+| Directory under `../machines/` | Working states | Word symbols | Startup steps | Controller instructions |
+| --- | ---: | ---: | ---: | ---: |
+| PA140 | 140 | 133 | 432,506 | 1,928 |
+| Z2_141 | 141 | 139 | 438,470 | 1,984 |
+| ZF147 | 147 | 152 | 438,470 | 2,132 |
+
+## Result
+
+In each generated `source/Numerical.lean`, the final conjunct of `FusionSearch.table_checked` is
+
+```lean
+NFCS.Binary.Halts NFCS.Binary.compact ⟨0,0,0⟩ ↔ Gate42.Generated 2
+```
+
+The machine begins in state 0 on a blank two-way infinite tape. Its working states are numbered from 0 and the halt label equals the number of working states. The theorem covers arbitrary run times. It also verifies target bounds, a unique transition into halt, and reachability of each state in the directed control graph when edge labels can be chosen freely. Actual execution on blank input follows a single deterministic path.
+
+The arithmetic predicate in `source/Gate42.lean` is the least set containing 0, all allowed instances of the eight rows and every result of detachment. For a natural-number triple `a,b,c` the first seven rows apply when `c > 0`. The eighth also requires `a > 0`. Detachment derives `v` from `E u v` and `u`. Here `I x y = 2 * pair y x`, `E x y = I x y + 1` and `pair x y = (x+y)(x+y+1)/2 + y`. The rows are generated from `word.txt` in file order. Their literal stack execution is proved in `Gate42.literal`.
+
+The generated name `rLast` denotes row seven and `rP` denotes row eight. The order and variable names differ by machine. In each case the extra guard applies exactly to the following row.
+
+| Case | Eighth numerical row |
+| --- | --- |
+| PA140 | `E (I b c) (I (I a (E 0 c)) (E a b))` |
+| Z2_141 | `E (I c a) (I (I b (E a 0)) (E b c))` |
+| ZF147 | `E (I c a) (E (I b a) (I b c))` |
+
+`FusionSearch.verified` in `source/Verify.lean` combines the result with the exact contents of both input files, the symbol count, and the action of the sole halt transition at state 44 on bit 0. The two input equalities have no axiom dependencies. The packed interpreter equivalence `Published.literal` uses only `Quot.sound`. The combined theorem uses only `propext`, `Classical.choice` and `Quot.sound` in Lean 4.35.0.
+
+**Scope.** This is the machine-to-arithmetic part of the argument. The labels PA, Z₂ and ZF identify the intended theories. Connecting their respective numerical rules to refutation in those theories is a separate mathematical step. This directory establishes neither that connection nor an independence or record claim.
+
+## Reproduce
+
+Use the official Lean 4.35.0 distribution with `leanchecker` on the path, and Python 3.10 or later. No extra Python or Lean packages are needed. From this directory run
+
+```sh
+python3 -B build.py
+```
+
+For one case, run `python3 -B build.py PA140`. The default is one worker. Use `JOBS=3 python3 -B build.py PA140` to compile independent modules and replay batches in parallel. The machine files in `../machines/` are the only table and program inputs. Each case uses a fresh output directory `build/<case>/`. Use `--out <new-parent>` for a second clean run. The `templates/` directory contains generator inputs with placeholders. Each build creates the complete Lean sources, recompiles every module, checks the named axiom reports, replays all project modules with `leanchecker`, and asks Lean to reject two one-byte mutations on temporary copies. The mutations toggle the first write bit and change the first word symbol independently. Logs in `logs/` include the SHA-256 hashes of the two inputs and the manifest of generated files.
+
+To inspect a case before building, open `instances/<case>/Gate42.lean`, `Numerical.lean` and `Verify.lean`. These are excerpts from the generated source tree. To compare all emitted files after a build, run `cmp instances/PA140/sources.sha256 build/PA140/sources.sha256` for PA, substituting the appropriate case name for the other two. To generate the entire proof without compiling it, run
+
+```sh
+python3 -B generate.py ../machines/PA140 example-source
+```
+
+For a different pair of `machine.tm` and `word.txt` in this family, pass their directory to `build.py`. The compiler expects the same register machine, eight Horn rows, a final row containing `C`, the common startup checkpoint and a controller layout compatible with the fixed instruction proofs. An incompatible pair can fail at generation or verification. Certificate generation by Python supplies candidate data only. Inspect the generated theorem statement and rows for each new input.
+
+## Point quotients
+
+For each bundled machine the build also checks its `Points.lean` against
+the newly compiled `Verify` and replays that module. The theorem
+`Points.literal_halts` identifies blank-tape halting with equality of
+the points of 0 and 1. The files also prove the respective storage laws.
+
+- [PA](../machines/PA140/Points.lean) proves range growth. The labelled-range lemmas
+  assume names for the specified maps. The reachability lemmas state their
+  closure and separation hypotheses explicitly.
+- [Z₂](../machines/Z2_141/Points.lean) proves invariant-class lemmas and
+  checks path extension and anchored union under explicit hypotheses.
+- [ZF](../machines/ZF147/Points.lean) proves a bound on codes and gives
+  an abstract diagonal obstruction for the failed shortcut.
+
+The [paper](../paper/Fusion_Three_Theories.pdf) supplies the maximal
+congruence argument, general definability, interpretations and converse
+models. These steps remain outside the formal verification.
+
+## Guide to the proof
+
+* `BinaryTM`, `Classic` and `Published` relate the two file readers and the binary tape semantics. `Verify` checks exact spelling by reduction.
+* `Trail*`, `Startup` and `Origin` certify the blank run up to the shared register checkpoint. A concatenation lemma combines short verified segments.
+* `Graph`, `Slice*` and `Closed` check the return paths for all enabled register operations. `Physical` and `Correspondence` use these checks to relate arbitrary execution to arithmetic search.
+* `Actions133`, `Compile133` and `Ready133` prove soundness and completeness for the eight-row arithmetic search, including the exceptional initial stack. The number in a reused module name is historical. Current state counts are proved against each literal table.
+
+Adapted from the [ZF Fusion 150 proof](https://github.com/wlad-svennik/notes/tree/main/zf-bb150/proof) by R. Gutin. The register controller hints derive from the accompanying finite checkers.

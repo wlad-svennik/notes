@@ -1,0 +1,8 @@
+CA*B*+C*+Z*BA*B*+C*+Z** BA*B*+C*+Z*CA*B*+C*+Z** CB*A*+C*+Z*AB*A*+C*+Z** AB*A*+C*+Z*CB*A*+C*+Z**
+CA*BA*BC**+*+ CB*AB*AC**+*+
+BC*BA**+BCA*+** BCA*+*BC*BA**+* AC*AB**+ACB*+** ACB*+*AC*AB**+*
+BC*A*BCA*** BCA**BC*A** AC*B*ACB*** ACB**AC*B**
+BC*AAB*+C*+Z***+ AC*BBA*+C*+Z***+
+ABC**+ZC*C**BC** BC*ABC**+ZC*C*** ABC**+ZC**C*BC** BC*ABC**+ZC**C** BAC**+ZC*C**AC** AC*BAC**+ZC*C*** BAC**+ZC**C*AC** AC*BAC**+ZC**C**
+ZC*+CA*+Z**+Z*CA*+Z*C** CA*+Z*C*ZC*+CA*+Z**+Z** ZC*+CB*+Z**+Z*CB*+Z*C** CB*+Z*C*ZC*+CB*+Z**+Z**
+BA*CZA*+*CB*+**+ BA*CB*+CZA*+***+ AB*CZA*+*CB*+**+ AB*CB*+CZA*+***+ BC*AZC*+*AB*+**+ BC*AB*+AZC*+***+ CB*AZC*+*AB*+**+ CB*AB*+AZC*+***+

@@ -61,16 +61,31 @@ an otherwise blank tape.
 
 [Proposed edits to the Busy Beaver wiki page Logical independence](wiki/).
 
+## Fusion machines for PA, Z₂ and ZF
+
+R. Gutin’s [Fusion architecture](fusion/) uses one register interpreter for
+three eight-row programs. Each machine starts on a blank tape and halts
+exactly when its theory is inconsistent. The halt label is excluded from the counts.
+
+| Theory | Working states | Previous | Program | Lean replay |
+| --- | ---: | ---: | --- | --- |
+| [Peano arithmetic](fusion/machines/PA140/) | [140](fusion/machines/PA140/machine.tm) | [144](pa-bb144/) | [133 symbols](fusion/machines/PA140/word.txt) | [PA log](fusion/proof/logs/PA140.log) |
+| [Second-order arithmetic](fusion/machines/Z2_141/) | [141](fusion/machines/Z2_141/machine.tm) | [145](z2-bb145/) | [139 symbols](fusion/machines/Z2_141/word.txt) | [Z₂ log](fusion/proof/logs/Z2_141.log) |
+| [Zermelo–Fraenkel set theory](fusion/machines/ZF147/) | [147](fusion/machines/ZF147/machine.tm) | [148](zf-bb148/) | [152 symbols](fusion/machines/ZF147/word.txt) | [ZF log](fusion/proof/logs/ZF147.log) |
+
+[Lean](fusion/proof/) verifies blank-tape halting if and only if the program
+derives 2. It also checks the first point quotient and storage laws.
+The [joint paper](fusion/paper/Fusion_Three_Theories.pdf) proves the
+remaining equivalences with inconsistency in both directions.
+
+[Reproduce all three machines](fusion/#verification) · [Download the combined source and proofs](fusion/Fusion_140_141_147.zip)
+
 ## Zermelo–Fraenkel set theory
 
-The [148-state ZF machine](zf-bb148/ZF_Fusion_148.tm) uses the combined preimage
-and projection rule from [PA 144](pa-bb144/) and [Z₂ 145](z2-bb145/),
-keeping the ZF equation for Collection and Power Set. This saves two states.
-The [written proof](zf-bb148/ZF_Fusion_148.pdf) and
-[finite implementation checks](zf-bb148/verification/checks.log) are available.
-End-to-end Lean verification remains open for this table.
-
-[Machine and reproduction instructions](zf-bb148/) · [Verification archive](zf-bb148/ZF_Fusion_148_Verification.zip)
+[ZF 147](fusion/machines/ZF147/) exchanges two rules and reverses a pair in
+the storage equation used by [ZF 148](zf-bb148/). Section ZF 3 of the joint
+paper recovers Regularity inside the cumulative hierarchy. Section ZF 7
+explains why a shorter 146-state variant fails by diagonalisation.
 
 ### Earlier Lean-verified ZF machine
 
@@ -87,13 +102,10 @@ The [proof guide](zf-bb150/proof/) explains the scope of the equivalence.
 
 ## Second-order arithmetic
 
-The [145-state Z₂ machine](z2-bb145/Z2_Fusion_145.tm) saves nine states.
-Seven of the eight rows are shared with [PA 144](pa-bb144/).
-The [written proof](z2-bb145/Z2_Fusion_145.pdf) covers full two-sorted
-second-order arithmetic. The [finite checks](z2-bb145/verification/checks.log)
-passed. End-to-end Lean verification remains open for this table.
-
-[Machine and reproduction instructions](z2-bb145/) · [PA and Z₂ checks](z2-bb145/Fusion_Arithmetic_Checks.zip)
+[Z₂ 141](fusion/machines/Z2_141/) uses a repeated table read to obtain a
+nonempty invariant class. The [proof](fusion/machines/Z2_141/Transfer.md)
+recovers a prescribed starting point and gives full two-sorted comprehension.
+The [145-state machine](z2-bb145/) is the previous Fusion version.
 
 ### Earlier Lean-verified Z₂ machine
 
@@ -109,11 +121,9 @@ exact 308 transitions to an executable refutation checker. All 148 modules passe
 
 ## Peano arithmetic
 
-R. Gutin’s [144-state PA machine](pa-bb144/PA_Fusion_144.tm) uses finite-range
-tables in the [eight-rule calculus](pa-bb144/verification/). This variant is
-three states above the [141-state PA benchmark](https://github.com/elliotglazer/busy-beaver/blob/0a48d27d6ff5535919a567d3fdd8f3d33e9c9f1b/research-notes/December-11-bounds.md).
-The [finite checks](pa-bb144/verification/results.log) passed. The equivalence
-with PA inconsistency has a written proof and awaits end-to-end Lean verification.
+[PA 140](fusion/machines/PA140/) represents sets by [labelled ranges](fusion/machines/PA140/Transfer.md).
+It saves four states over [PA 144](pa-bb144/) and one against the
+[141-state benchmark](https://github.com/elliotglazer/busy-beaver/blob/0a48d27d6ff5535919a567d3fdd8f3d33e9c9f1b/research-notes/December-11-bounds.md).
 
 ## Laver tables
 

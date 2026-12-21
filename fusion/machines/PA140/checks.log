@@ -1,0 +1,29 @@
+Table SHA-256 1bdad618ca7826da18831bdc4023a4bfa11407c7c1fb709314b627044307ef03
+States 140 transitions 280 halt edge (44, 0) (0, -1, 140)
+Row lengths [13, 23, 23, 15, 16, 11, 16, 16] total 133
+Startup {'steps': 432506, 'state': 127, 'head': -10, 'address': 342, 'ones': 581}
+Engine rewrites 13 register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 2833, 'gates': 2863, 'return_25': 1928, 'return_26': 904, 'longest_phase': 351, 'dummy_L': 26, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 1928}
+140 working states, one halt edge, 66 unchanged engine transitions
+432506 steps from blank to exact checkpoint at state 127, head -10
+8 rows, 133 symbols, 80 safe shifted entries
+First cache width 91 bits
+1928 arithmetic instructions, 128156 instruction/support pairs
+2833 controller paths including entry, maximum 351 controller steps
+2863 selector visits, extra zero tests {'C': 2, 'L': 26, 'O': 3}
+Table SHA-256 1bdad618ca7826da18831bdc4023a4bfa11407c7c1fb709314b627044307ef03
+Command tests, observe / detach / axiom entry 204 204 96
+Epoch reset tests 270
+engine write at 6/1 rejected (changed engine state 6)
+immediate halt at 0/0 rejected (premature halt during startup)
+controller write at 117/0 rejected (expected +T, saw +B)
+missing last-row guard rejected (last-row guard failed)
+non-atomic premise rejected (non-atomic premise)
+shifted 2 in first batch rejected (false hit before cursor 2)
+different instruction stream rejected (unsafe extra decrement)
+31 left slots, 29 right slots, 14 shared states
+Maximum lookback and branch counts [(0, 189), (1, 76), (2, 5)]
+Lookback on 15 0 [('0000', 4), ('1000', 4), ('1100', 4), ('1110', 14)]
+Lookback on 15 1 [('0001', 2), ('1001', 2), ('1101', 2), ('1111', 6)]
+Lookback on 16 1 [('0111', 15), ('1001', 13)]
+46 decoder states including reset, plus one comparison state.

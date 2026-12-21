@@ -1,0 +1,7 @@
+round 25 iterations 127450 lower 50 best 50 errors 0
+round 50 iterations 267098 lower 50 best 50 errors 0
+round 75 iterations 394240 lower 50 best 50 errors 0
+cost 49 n 60 lower 49
+round 100 iterations 521916 lower 49 best 49 errors 0
+best 49 moves 618566
+Reproduced the selected wiring.
