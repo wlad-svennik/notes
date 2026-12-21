@@ -1,0 +1,24 @@
+Literal table d5fcece5c7746d85e70919e61ba086d1af4c3401b51de76769a69f67833201f8
+States 144 halt transition (44, 0) (0, -1, 144)
+Startup {'steps': 434494, 'state': 127, 'head': -10, 'address': 342, 'ones': 581}
+Local rewrites 13
+Register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 2833, 'gates': 2863, 'return_25': 1928, 'return_26': 904, 'longest_phase': 351, 'dummy_L': 26, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 1928}
+Both literal inputs regenerated and checked.
+144 working states, one halt edge, 66 unchanged engine transitions
+434494 steps from blank to exact checkpoint at state 127, head -10
+8 rows, 133 symbols, 80 safe shifted entries
+First cache width 44 bits
+1928 arithmetic instructions, 128460 instruction/support pairs
+2833 controller paths including entry, maximum 351 controller steps
+2863 selector visits, extra zero tests {'C': 2, 'L': 26, 'O': 3}
+Table SHA-256 d5fcece5c7746d85e70919e61ba086d1af4c3401b51de76769a69f67833201f8
+Command tests, observe / detach / axiom entry 204 204 96
+Epoch reset tests 270
+engine write at 6/1 rejected (changed engine state 6)
+immediate halt at 0/0 rejected (premature halt during startup)
+controller write at 117/0 rejected (expected +T, saw +B)
+missing last-row guard rejected (last-row guard failed)
+non-atomic premise rejected (non-atomic premise)
+shifted 2 in first batch rejected (false hit before cursor 2)
+different instruction stream rejected (unsafe extra decrement)

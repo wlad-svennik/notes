@@ -86,6 +86,14 @@ exact 308 transitions to an executable refutation checker. All 148 modules passe
 [Lean archive](z2-bb154/Z2_154_Lean.zip) · [155 states](z2-bb155/) · [158 states](z2-bb158/) · [159 states](z2-bb159/) ·
 [160 states](z2-bb160/) · [165 states](z2-bb165/) · [179 states, paper and proof](z2-bb179/)
 
+## Peano arithmetic
+
+R. Gutin’s [144-state PA machine](pa-bb144/PA_Fusion_144.tm) uses finite-range
+tables in the [eight-rule calculus](pa-bb144/verification/). This variant is
+three states above the [141-state PA benchmark](https://github.com/elliotglazer/busy-beaver/blob/0a48d27d6ff5535919a567d3fdd8f3d33e9c9f1b/research-notes/December-11-bounds.md).
+The [finite checks](pa-bb144/verification/results.log) passed. The equivalence
+with PA inconsistency has a written proof and awaits end-to-end Lean verification.
+
 ## Laver tables
 
 R. Gutin’s [162-state candidate](lt-bb162/LT162.tm) adapts E. Glazer’s LT164

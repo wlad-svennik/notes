@@ -1,0 +1,6 @@
+Slots, maximum matching, table cost 31 33 14 50
+0 pairs using recursive relays
+31 left slots, 33 right slots, 20 direct pairs, 22 with recursive relays
+14 disjoint pairs in the layout, 14 vertices covering every edge
+50 decoder states including reset, plus one comparison state.
+Cover 0/((CA)*) 0/(C(*+)) 0/(C*) 1/((((*+)Z)*)A) 1/(((*(B(C*)))A)*) 1/(((*+)Z)*) 1/(((BA)(C(*+)))((((*+)Z)*)*)) 1/((*(B(C*)))A) 1/((BA)(C(*+))) 1/((Z(*+))(((*+)Z)*)) 1/(*(B(C*))) 1/(*+) 1/(BA) 1/(CA)
