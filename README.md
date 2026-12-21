@@ -76,6 +76,16 @@ The [proof guide](zf-bb150/proof/) explains the scope of the equivalence.
 
 ## Second-order arithmetic
 
+The [145-state Z₂ machine](z2-bb145/Z2_Fusion_145.tm) saves nine states.
+Seven of the eight rows are shared with [PA 144](pa-bb144/).
+The [written proof](z2-bb145/Z2_Fusion_145.pdf) covers full two-sorted
+second-order arithmetic. The [finite checks](z2-bb145/verification/checks.log)
+passed. End-to-end Lean verification remains open for this table.
+
+[Machine and reproduction instructions](z2-bb145/) · [PA and Z₂ checks](z2-bb145/Fusion_Arithmetic_Checks.zip)
+
+### Earlier Lean-verified Z₂ machine
+
 R. Gutin’s [154-state binary machine](z2-bb154/Z2_154.tm) halts on a blank tape
 if and only if full two-sorted second-order arithmetic (Z₂) has a finite refutation.
 The [end-to-end Lean theorem](z2-bb154/proof/source/Verify154.lean) connects the

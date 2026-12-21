@@ -1,0 +1,30 @@
+Table SHA-256 a0135ad9ef936379794d1377e7646926cc692f199c145cf76a6607f6ecc4bb9d
+States 145 transitions 290 halt edge (44, 0) (0, -1, 145)
+Row lengths [15, 11, 16, 23, 16, 29, 13, 16] total 139
+Startup {'steps': 434494, 'state': 127, 'head': -10, 'address': 342, 'ones': 581}
+Engine rewrites 13 register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Controller {'phases': 2922, 'gates': 2954, 'return_25': 1989, 'return_26': 932, 'longest_phase': 351, 'dummy_L': 28, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 1989}
+145 working states, one halt edge, 66 unchanged engine transitions
+434494 steps from blank to exact checkpoint at state 127, head -10
+8 rows, 139 symbols, 80 safe shifted entries
+First cache width 44 bits
+1989 arithmetic instructions, 132108 instruction/support pairs
+2922 controller paths including entry, maximum 351 controller steps
+2954 selector visits, extra zero tests {'C': 2, 'L': 28, 'O': 3}
+Table SHA-256 a0135ad9ef936379794d1377e7646926cc692f199c145cf76a6607f6ecc4bb9d
+Command tests, observe / detach / axiom entry 204 204 96
+Epoch reset tests 270
+engine write at 6/1 rejected (changed engine state 6)
+immediate halt at 0/0 rejected (premature halt during startup)
+controller write at 117/0 rejected (expected +T, saw +B)
+missing last-row guard rejected (last-row guard failed)
+non-atomic premise rejected (non-atomic premise)
+shifted 2 in first batch rejected (false hit before cursor 2)
+different instruction stream rejected (unsafe extra decrement)
+Slots, maximum matching, table cost 34 31 15 51
+Relaxed bound on decoder states 50
+0 pairs using recursive relays
+34 left slots, 31 right slots, 23 direct pairs, 26 with recursive relays
+14 disjoint pairs in the layout, 15 vertices covering every edge
+51 decoder states including reset, plus one comparison state.
+Cover 1/(((*(B(C*)))A)*) 1/(((**)(B((CA)*)))((C(*+))(((*+)Z)*))) 1/((*(B(C*)))A) 1/((BA)((*(B(C*)))(*+))) 1/((CA)(*+)) 1/((CA)(B((Z(*+))(((*+)Z)*)))) 1/(*(B(C*))) 1/(*+) 1/(B(BA)) 1/(B*) 1/(BA) 1/(C(*+)) 1/(CA) 1/(Z(*+)) 1/(Z(C(*+)))
