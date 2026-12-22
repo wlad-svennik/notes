@@ -1,0 +1,39 @@
+Verified formula expansion sl100-cb
+Schema 1 d = Q(c), s = T(d,Q(cb)), v = T(T(d,a),b), u = T(c(D(c,b,cb)),bv), right side [u,v]
+Schema numbers with A and B exchanged []
+Schema numbers with A and C exchanged []
+Schema numbers with the conclusion reversed []
+Spelling of 1 changed to Q(0) False
+Checked database options 56
+Physical row order [1, 3, 4, 2, 5, 6, 7, 8]
+Extra guard on schema 8 requires a > 0 in original notation
+Lengths [82, 15, 11, 23, 16, 16, 16, 13] total 192
+Word SHA-256 ec6af58df175ae59216e52067e8e0efbff66253809539e587e195bc53602a168
+Assembly 93 retained + 57 additional = 150 states
+Table SHA-256 b3dea23f8f236dba590719c92ae0e58dbba0bf11c9a8ea9ffd03f0b35ef0efa5
+300 transitions, sole halt edge from 44 on 0 into 150
+66 matching engine transitions and 13 local rewrites
+Register cases {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Blank tape {'steps': 433500, 'state': 127, 'head': -10, 'address': 342, 'ones': 581}
+Initial C 31 padding 444
+Header value 993 startup outputs 80 minimum retained row value 1732986632043
+Maximum output width 5539 cache width 44 bits
+Checked 80 shifted observations before epoch 2
+Control graph {'phases': 3850, 'gates': 3893, 'return_25': 2622, 'return_26': 1227, 'longest_phase': 351, 'dummy_L': 39, 'dummy_C': 2, 'dummy_O': 3, 'halt_routes': 1, 'instructions': 2622}
+Independent replay 174380 instruction/support pairs, 3850 paths, maximum 351 controller steps
+Matching instruction windows 2622 distinct 2369
+Pointwise route matches 3850
+Direct numerical formula tests 146720
+Guard and variable-order tests 96
+Malformed schema collections rejected 4509
+Command tests, observe / detach / axiom entry 204 204 96
+Epoch reset tests 270
+Admissible row builder tests 60 epoch cursors tested 11915
+engine write at 6/1 rejected (changed engine state 6)
+immediate halt at 0/0 rejected (premature halt during startup)
+premature controller halt rejected (unexpected physical halt)
+missing last-row guard rejected (expected 8 rows ending with the C guard)
+non-atomic premise rejected (non-atomic premise)
+shifted 2 in first batch rejected (false hit before cursor 2)
+different instruction stream rejected (unsafe extra decrement)
+PASS. Finite table, controller, launch and program checks.

@@ -1,0 +1,25 @@
+{
+  "header": 342,
+  "states": 150,
+  "postfix": 192,
+  "steps": 433500,
+  "sha256": "b3dea23f8f236dba590719c92ae0e58dbba0bf11c9a8ea9ffd03f0b35ef0efa5",
+  "control": {
+    "phases": 3850,
+    "gates": 3893,
+    "return_25": 2622,
+    "return_26": 1227,
+    "longest_phase": 351,
+    "dummy_L": 39,
+    "dummy_C": 2,
+    "dummy_O": 3,
+    "halt_routes": 1,
+    "instructions": 2622
+  },
+  "engine": 13,
+  "data": {
+    "ordinary": 768,
+    "install": 600,
+    "invalid_borrow": 1
+  }
+}

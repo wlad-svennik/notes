@@ -1,0 +1,8 @@
+150 working states, one halt edge, 66 unchanged engine transitions
+433500 steps from blank to exact checkpoint at state 127, head -10
+8 rows, 192 symbols, 80 safe shifted entries
+First cache width 44 bits
+2622 arithmetic instructions, 174380 instruction/support pairs
+3850 controller paths including entry, maximum 351 controller steps
+3893 selector visits, extra zero tests {'C': 2, 'L': 39, 'O': 3}
+Table SHA-256 b3dea23f8f236dba590719c92ae0e58dbba0bf11c9a8ea9ffd03f0b35ef0efa5

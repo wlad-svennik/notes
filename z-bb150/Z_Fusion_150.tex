@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,xcolor,geometry,fancyhdr,hyperref}
+\geometry{hmargin=19mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=10mm}
+\definecolor{navy}{HTML}{163145}
+\definecolor{green}{HTML}{086F61}
+\definecolor{slate}{HTML}{465C69}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{pdftitle={Eight schemata for Zermelo set theory},pdfauthor={R. Gutin},colorlinks=true,urlcolor=green}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{slate}\footnotesize\bfseries R. GUTIN\quad /\quad ZERMELO SET THEORY}
+\fancyhead[R]{\sffamily\color{slate}\footnotesize 22 DEC 2026}
+\fancyfoot[L]{\sffamily\color{slate}\footnotesize COMBINATORY CALCULUS\quad /\quad Z150}
+\fancyfoot[R]{\sffamily\color{slate}\footnotesize \thepage\quad /\quad 13}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.24pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt plus 0pt minus .8pt}
+\newcommand{\rubric}[1]{{\sffamily\bfseries\small\color{green}\MakeUppercase{#1}}\par\vspace{1mm}}
+\renewcommand{\section}[1]{{\sffamily\bfseries\fontsize{26}{29}\selectfont\raggedright\color{navy}#1\par}\vspace{2mm}}
+\renewcommand{\subsection}[1]{{\sffamily\bfseries\fontsize{19}{22}\selectfont\raggedright\color{navy}#1\par}\vspace{1mm}}
+\renewcommand{\subsubsection}[1]{\par\vspace{1.5mm}{\large\sffamily\bfseries\color{green}#1}\par\vspace{-1mm}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\focus}[1]{{\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par}}
+\raggedbottom\emergencystretch=2em
+\begin{document}
+\color{navy}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\newcommand{\Z}{\mathsf{Z}}
+\newcommand{\KLZ}{\mathsf{KLZ}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Alarm}{\mathsf{Alarm}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle_*}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pg}[3]{\newpage\rubric{#1\quad /\quad #2}\subsection{#3}}
+\newcommand{\head}[1]{\subsubsection{#1}}
+\newcommand{\tight}{\setlength{\parskip}{3.7pt}\setlength{\abovedisplayskip}{3.4pt}\setlength{\belowdisplayskip}{3.4pt}}
+\rubric{01\quad /\quad Result}
+\section{Eight schemata for\\Zermelo set theory}
+\textbf{R. Gutin}\qquad 22 December 2026\qquad Research note
+
+\focus{\textbf{Result.} The binary table has \textbf{150 working states}. Its blank-tape computation halts exactly when Zermelo set theory has a finite refutation. The calculus keeps the seven common Fusion schemata used for second-order arithmetic and ZF. Only the storage equation changes.}
+
+Let $\Z$ have Extensionality, Empty Set, Pairing, Union, Power Set, inductive-set Infinity, Foundation and full Separation with parameters. Neither Choice nor Replacement is an axiom of $\Z$. Throughout, consistency means ordinary first-order syntactic consistency.
+
+\head{The state saving}
+The 152-state equation used $T(T(d,a),a0)$ as input. The new equation uses $T(T(d,a),b)$. The numerical key is still $cb$, but the switch is now $D(c,b,cb)$. Storage drops from 86 to 82 postfix symbols. The seven common rows still cost 110 symbols.
+
+There is a mathematical price. Once $b$ has supplied the function to store, its point $t$ is fixed. As $a$ varies the reader now works only on one slice $X_t$. This is enough. For example, after the first read puts $[x,w]$ in $X_w$ for every label $x$, one reader on $X_w$ can test an arbitrary definable subset of those labels. Two evaluations of one reader can encode an ordered pair.
+
+\head{What needs proof}
+To combine two sets we use two slices of the same table. To get Infinity we show that if every individual bound were finite, the union of a bounded family of them could be injected into a finite product. The prefix operation on that union makes this impossible. In the converse direction the switch restricts the required labels to two prescribed bounds, so constructing the table avoids general Collection.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Presentation of $\Z$ & Schemata & Symbols & Decoder & Total states\\\midrule
+Earlier construction & 14 & 259 & 88 & 181\\
+Incidence table & 13 & 248 & 86 & 179\\
+Previous Fusion & 8 & 196 & 59 & 152\\
+First slice layout & 8 & 192 & 58 & 151\\
+\textbf{Fusion} & \textbf{8} & \textbf{192} & \textbf{57} & \textbf{150}\\\bottomrule
+\end{tabular}
+\end{center}
+
+Each total includes 93 fixed states. The decoder count includes reset and comparison. The halt state is excluded.
+
+\head{Status}
+Pages 3--9 interpret $\Z$ from absence of the target. Pages 10--11 establish the converse using Mathias's relative consistency theorem. Pages 12--13 describe the program and its checks. The \href{https://github.com/wlad-svennik/notes/tree/main/z-bb150/proof}{Lean proof} also establishes the equivalence for the literal table. It uses a different argument for Infinity and constructs a separating valuation in Lean's foundations. Minimality is open.
+
+\pg{02}{Calculus}{The eight numerical schemata}
+The names are natural numbers. Use $a,b\geq 0$ and $c>0$. Only schema 8 also requires $a>0$. Define
+\[
+ I(x,y)=(x+y)(x+y+1)+2x,\qquad E(x,y)=I(x,y)+1.
+\]
+The equation $x\sim y$ has code $I(x,y)$. Prefixing a premise of code $u$ to a sequent of code $w$ gives $E(u,w)$. The initial fact is $0\sim0$, of code zero. Write $\Alarm$ for derivability of $0\sim1$, of code 2. The only rule, POPWIP, takes $u$ and $E(u,w)$ to $w$. A conditional row therefore consumes its premises in the given order.
+\head{Term notation}
+Application associates to the left. Brackets build pairs. The numerical names in function position specify actions, so two names of the same point need not induce the same action.
+\[
+ fx=I(x,f),\quad [x,y]=E(y,x),\quad Q(i)=[0,i],\quad H(i)=i\,0,
+\]
+\[
+ T(x,y)=0[x,y],\qquad D(x,y,t)=T([x,t],y).
+\]
+\head{1. Storage for Zermelo set theory}
+For the selected program use the following abbreviations.
+\[
+ d=Q(c),\qquad \lambda=c\,b,\qquad s=T(d,Q(\lambda)),\qquad v=T(T(d,a),b),
+\]
+\[
+ h=D(c,b,cb),\qquad u=T(c\,h,b\,v),\qquad j_x(t)=[x,t].
+\]
+\begin{center}
+\fbox{\large $\displaystyle (1)\qquad \vdash\quad T(s,v)\sim [T(c\,D(c,b,cb),b\,v),v]$}
+\end{center}
+Here $\lambda$ is a numerical index. $s$ is fixed once $c,b$ are fixed. Varying $a$ supplies inputs $v$ on a single slice. For positive $b$, its action reads the input and its point controls the switch. Page 11 checks the case of raw zero.
+\head{2--8. The common Fusion rows}
+\[
+\begin{aligned}
+ (2)&\quad \vdash D(c,b,ac)\sim D(c,b,ab),\\[3pt]
+ (3)&\quad \vdash [cb,ab]\sim[c,a]b,\\[3pt]
+ (4)&\quad \vdash (ac)b\sim a(cb),\\[3pt]
+ (5)&\quad \vdash cb\sim(c\,H(c))([cb,a]),\\[3pt]
+ (6)&\quad b\sim c\vdash a\sim D(c,b,a),\\[3pt]
+ (7)&\quad c\sim a\vdash Q(a)b\sim[c,b],\\[3pt]
+ (8)&\quad c\sim a,\ b\sim a\vdash b\sim c.
+\end{aligned}
+\]
+The program runs the schemata in order $1,3,4,2,5,6,7,8$. The variable names, guard and equation directions are exactly as displayed.
+The actual word on page 13 lists every instance template once. The only row needing a second positivity guard remains last.
+
+\pg{03}{The common seven rows}{From derivability to points and maps}
+\begingroup\tight
+Assume $\neg\Alarm$. Write $x\sim y$ when the equation is derivable. This page and the first part of page 4 use only rows 2--8, following the Fusion argument.
+\head{A quotient that includes zero}
+Row 5 at $a=b=c=1$ gives an edge $r\sim s$ with positive endpoints. Use it twice in row 8 to obtain $r\sim r$. Row 6 now gives $x\sim D(r,r,x)$ for every $x$. Reusing this edge in row 8 gives reflexivity for positive $x$. Raw zero is reflexive by the initial fact. On positive names row 8 gives symmetry and transitivity.
+
+Given $b\sim c$ with $c>0$, put $L=D(c,b,ab)$ and $J=D(c,b,ac)$. Rows 6 and 2 give $ab\sim L$, $ac\sim J$ and $J\sim L$. Row 8 at common target $L$ gives $ab\sim J$, then at common target $J$ gives $ab\sim ac$. Both first sources $J,ac$ are positive, even if $ab=0$. Thus each numerical action respects such an edge.
+
+For positive $x$, row 7 gives $Q(x)y\sim[x,y]$. Applying the last paragraph to $Q(x)$ allows a change in the second coordinate along an edge with positive target. To change the first between equivalent positive names, row 7 identifies both pairs with the same prefix applied to the same argument.
+
+Let $z=D(1,1,0)>0$, so $0\sim z$. If $0\sim x$ for $x>0$, change the second entry in $[1,0]$, then the first in $[[1,0],1]$, then apply name zero. This gives $z\sim D(1,1,x)$, and $x\sim D(1,1,x)$ by row 6. Hence $x\sim z$ by row 8. Use the quotient of positive names with $z$ representing raw zero. Write $p_n$ for the point of $n$, $F_n$ for its unary action and $p=p_0$, $q=p_1$. We have $p\ne q$, since $1\sim z$ would give $0\sim1$.
+
+It follows that $p_{fx}=F_f(p_x)$, also when $x=0$, and $p_{[x,y]}=[p_x,p_y]$ when $x>0$. Each row concludes with a positive right-hand name and detachment leaves conclusions intact. Thus only the seed can end in raw zero, and every derivable equation has equal point values. Point pairing is defined on positive representatives. The exceptional syntactic names $Q(i)$ have their own point values.
+\head{Inverses give projections}
+Write $T(x,y)=F_0([x,y])$ on points. A map is represented if it has a positive action name. Rows 3 and 4 implement pointwise pairing and composition. The row 7 prefix $g(t)=[x,t]$ is injective by $T([x,t],x)=t$ from row 6. For $f=F_c$ with $c>0$ put $h_f=F_{H(c)}$ using that name. Rows 4 and 5 give
+\[
+ f(h_f([f(t),y]))=f(t).
+\]
+Hence $t\mapsto h_g([g(t),g(t)])$ is the identity. Taking $f$ to be this identity gives a left projection $U=h_f$. Composition with identity represents the zero action too. Prefixes followed by $U$ give constants. Then $R(t)=T(t,U(t))$ is a right projection, so pairing is injective. With $q_f(t)=h_f([t,t])$ we have
+\[
+ f(q_f(f(t)))=f(t),\qquad D(x,x,t)=t,\qquad D(x,y,f(x))=D(x,y,f(y)).
+\]
+The last two laws follow from rows 6 and 2. These identities persist under congruences preserving the operations, with action names fixed.
+\par\endgroup
+\pg{04}{The common rows and storage}{Boolean tests and independent names}
+\begingroup\tight
+\head{Selecting a witness}
+Take a maximal congruence preserving $p\ne q$ for pairing and all named actions. Work now in that quotient $V$, using the same symbols. A congruence on it identifying distinct points must identify $p,q$. Fix $x\ne y$, let $e(t)=D(x,y,t)$, and define
+\[
+ u\equiv w\quad\Longleftrightarrow\quad e(f(u))=e(f(w))\text{ for every represented }f.
+\]
+This is stable under represented maps by composition and under pairing since pairing with a constant on either side is represented. Row 2 gives $x\equiv y$, hence $p\equiv q$.
+
+Take $h_0(t)=D(p,q,t)$ and $k=h_0(p)=h_0(q)$. Using $f(t)=D(t,q,p)$ in the last conclusion for $x=p,y=q$ gives $h_0(k)=h_0(p)=k$. Pick $m\in\{p,q\}$ different from $k$. Now
+\[
+ N(x,y,t)=D(D(x,y,p),D(x,y,q),t)
+\]
+returns $t$ for unequal inputs and $h_0(t)$ for equal ones. On $\{m,k\}$ the latter is constantly $k$. With $m$ for true, $N(x,y,m)$ tests inequality, $N(P,m,m)$ negates a bit and $N(P,k,Q)$ conjoins two bits.
+
+For a represented bit test $P(x,y)$ of two points, represent
+\[
+ f(t)=[U(t),P(U(t),R(t))],\qquad w=q_f([x,m]).
+\]
+Then $f(w)=[x,m]$ tests whether some $y$ passes. Any witness gives a preimage $[x,y]$ and the inverse law applies. Conversely equality supplies $R(w)$ as a witness, even when $w$ is not a pair.
+
+By coding tuples, this represents all first-order predicates on points with parameters, pairing and the named maps. Applying the witness construction to functional graphs represents every definable total map. In particular one can prescribe two arbitrary values of $f$ on $p,q$. Thus $e(f(p))=e(f(q))$ forces $e$ to be constant. We have proved
+\[
+ D(x,x,t)=t,\qquad D(x,y,t)=k_{x,y}\quad(x\ne y),
+\]
+where the latter value is independent of $t$ but may depend on $x,y$.
+\head{Why a point and an action can be prescribed independently}
+Let $i$ be a positive identity name and $r=p_i$. Suppose $p_n=F_n(r)$ for every positive $n$. Choose a point $x$ such that $T(x,-)$ takes two values, for instance $x=[q,l]$ with $l\ne k_{q,p}$. Fix a positive $c$ acting constantly with value $x$. Then $p_c=p_{cb}=x$ for positive $b$, so $p_d=[x,r]$ and $p_s=T([x,r],[x,r])$ are fixed. For $p_a=z$, $p_b=y$ put $w=T(T([x,r],z),y)=p_v$.
+
+If some $w\ne r$, keep $z,y$ fixed and vary $F_b(w)$ while $F_b(r)=y$. The left side of (1) is fixed but $[T(x,F_b(w)),w]$ takes two values. Otherwise $w=r$ for all $z,y$ (constant actions realize all points). Letting $b$ act constantly with value $y$ now makes $[T(x,y),r]$ take two values against a fixed left side. Both cases contradict (1).
+
+Consequently some positive $n$ satisfies $p_n\ne F_n(r)$. The name $[i,n]$ has point $[r,p_n]$ outside the image of its action $t\mapsto[t,F_n(t)]$. For any point $w$ and represented $g$, define a map sending this exceptional point to $w$, sending $[t,F_n(t)]$ to $g(t)$, and returning $p$ elsewhere. Apply a positive name for this map to $[i,n]$. By row 4 the result is a positive name with point $w$ and action $g$.
+\par\endgroup
+
+\pg{05}{The new storage equation}{Readers on a single slice}
+For points $d,t$ put
+\[
+ B_d=\{T(d,z):z\in V\},\quad X_t^d=\{T(s,t):s\in B_d\},\quad
+ C_d=\bigcup_{s\in B_d}B_s=\bigcup_{t\in V}X_t^d.
+\]
+These are definable nonempty classes. We call $B_d$ a bound when it has at least two elements. Such a bound exists by the example on page 4. A reader is a point $s$ used as the first argument in $T(s,v)$. Write $j_x(v)=[x,v]$.
+
+\head{What a single numerical row supplies}
+Fix a positive $c$ with point $x$, action $f$ and table point $d=p_{Q(c)}$. For a point $t$ set
+\[
+                    E_t=f(D(x,t,f(t))).
+\]
+\focus{For every $t$ and every represented $g$ there is a reader $s\in B_d$ such that
+\[
+       T(s,v)=j_{T(E_t,g(v))}(v)\qquad(v\in X_t^d).\tag{9}
+\]
+}
+Indeed choose positive $b$ with point $t$ and action $g$. Then $p_{cb}=f(t)$ and the point of $c\,h$ is $E_t$. The name $s$ on page 2 denotes $T(d,p_{Q(cb)})$, independently of $a$. As the point of $a$ varies freely, the point of $v$ runs through $X_t^d$. Row 1 proves (9). Dependence of the reader on $t$ is essential here.
+
+\head{Two useful choices of the action}
+If $f$ is constantly $A$, then $E_t=A$ on every slice. For $u\in B_A$ use constant $g$ selecting $u$. Equation (9) gives
+\[
+         v\in X_t^d\ \Longrightarrow\ [u,v]\in X_v^d.\tag{10}
+\]
+In particular $C_d$ is closed under prefixing any $u\in B_A$. The reader can change from one application of (10) to the next.
+
+For arbitrary points $A,B$ we can also choose a single $c$ and two slice parameters $x,y$ with $E_x=A$ and $E_y=B$. Choose $x\ne B$ and $y\ne x$. Put $k=k_{x,y}$. We need $f(f(x))=A$ and $f(k)=B$.
+\begin{itemize}\tightlist
+\item If $k=x$, prescribe $f(x)=B$ and $f(B)=A$.
+\item If $k\ne x$, choose $z$ different from $x,k$. Prescribe $f(x)=z$, $f(z)=A$ and $f(k)=B$.
+\end{itemize}
+The displayed assignments are compatible. Extend by a constant elsewhere and use page 4 to obtain $c$ with point $x$ and action $f$.
+
+\pg{06}{Coding on slices}{Subsets and relations across bounds}
+All references to definability allow point parameters and fixed named actions. All code formats below are fixed finite tuples of points. Quantifiers over such tuples are first-order. No quantification over the class of represented maps is used.
+
+\head{One bound for all subset codes}
+For a bound $B_A$ use a constant action with value $A$ on page 5. Fix $w\in X_t^d$ for any $t$. Equation (10) places $[u,w]$ in the \emph{one} slice $X_w^d$ for all $u\in B_A$. Fix distinct $r,r'\in B_A$. For every definable $P$ on $B_A$ some $s\in B_d$ satisfies
+\[
+ P(u)\quad\Longleftrightarrow\quad T(s,[u,w])=[r,[u,w]]\qquad(u\in B_A).\tag{11}
+\]
+In (9) at $w$, let $g$ select an input of $T(A,-)$ giving $r$ when $P(U(v))$ holds and $r'$ otherwise, extending $P$ by false. The distinct constant predicates give different readers. Hence $B_d$ is a bound. The test in (11) defines a field code $(A,w,r,s)$ even with arbitrary parameters $w,r,s$. Multiple codes for a subset are allowed.
+
+\head{Exporting two values to a common bound}
+Write $L_h(s)=U(T(s,h))$. For bounds $B_A,B_B$ use the two slices on page 5. Choose $h\in X_x^d$ and $k\in X_y^d$. By (9) with constant maps, the ranges of $L_h,L_k$ on $B_d$ contain $B_A,B_B$, respectively. These covers need not return values in the stated bounds on every input. They give a common bound $B_d$ with two individual decoding maps.
+
+For any bound $B_d$, apply the constant-action construction again with value $d$, obtaining a new table point $e$. One slice contains two distinct inputs $i,j$ by (10). For any $m,n\in B_d$, specify the two values of $g$ at $i,j$ in (9) to select $m,n$ under $T(d,-)$. Thus the range of $z\mapsto(L_i(z),L_j(z))$ on $B_e$ contains $B_d^2$.
+
+\head{A fixed format for mixed relations}
+Consequently the map
+\[
+        z\longmapsto \big(L_h(L_i(z)),L_k(L_j(z))\big)\tag{12}
+\]
+on $B_e$ covers $B_A\times B_B$. A relation code consists of the two bounds, $h,k,i,j$ and a field code on $B_e$. Take the image of the field under (12), intersected with the indicated product. Every definable relation is obtained by coding its inverse image using (11). This works also on subfields. For a fixed cover, page 4 gives a represented section on the target by choosing witnesses. Only these individual sections are needed.
+
+\pg{07}{Constructing sets}{Graphs, copies and the power set}
+\begingroup\tight
+A graph consists of a field $X$, a coded relation $R\subseteq X^2$ and a root $u\in X$. Write $xRy$ for an edge from child to parent. Require every nonempty coded subset of $X$ to contain a vertex with no child in that subset. All these conditions are first-order on tuples. Code tuples by iterated pairing and check their reconstruction by the projections.
+\head{Equality and membership}
+Two graphs represent the same set if a coded relation between their fields contains the root pair and matches children in both directions at every related pair. Identity, converse and relational composition are definable and therefore coded. They make this bisimilarity an equivalence. Membership is bisimilarity to a repointing at some child of the other root. The matching clauses make it independent of representatives.
+
+If two roots have the same member classes, take all pairs of bisimilar repointings and add the root pair. Each pair of the first kind matches within the relation, since every pair in its witnessing bisimulation gives bisimilar repointings. The roots match by hypothesis. This proves Extensionality. For Foundation in a nonempty represented set take the vertices bisimilar on repointing to some child of the root. This nonempty definable subset has a minimal vertex. A common member of its class and the original set would give a child of that vertex in the same subset.
+\head{Copies and new layers}
+For fields in $B_A,B_B$, choose sections of the two individual covers on page 6 to embed both in $D=B_d$. Two product embeddings give $D^3$ inside a single bound. Choose distinct $r,r'\in D$. Use the four pairs of tags in $\{r,r'\}^2$ in the first two coordinates. Use two tags with the respective embeddings in the third coordinate for disjoint copies. Use the other two tags with $r$ for fresh vertices. The desired images and edges are definable, hence coded. Keep the old edges on copies. Add edges only into higher new layers. If a nonempty coded subset meets an old copy, pull back to find a minimal vertex. Otherwise use its lowest occupied new layer. Copy maps give coded bisimulations. An isolated vertex gives Empty Set, a new root over two old roots gives Pairing, and a root over the grandchildren of one gives Union.
+\head{Power Set}
+For $X\subseteq B_A$ choose $d,w,r$ for unary coding on $B_A$. Copy $X$ together with the index field $B_d$ by the preceding construction, using fresh copying parameters. Give index $s\in B_d$ exactly the copied children $x$ of $u$ passing the test (11) with the original $w,r,s$. Put a fresh root above all indices. Every index gives a subset. For any represented subset $Y$, the predicate that $x$ is a child of $u$ and its repointing belongs to $Y$ is definable. A single $s\in B_d$ codes it by (11). Every member of $Y$ occurs by the subset hypothesis, so Extensionality identifies its index vertex with $Y$. This includes the empty subset.
+\par\endgroup
+\pg{08}{The size of a bound}{Some bound must be infinite}
+\begingroup\tight
+Closure of $C_d$ in (10) gives an injection into a proper subclass. We need an infinite field inside a \emph{single} bound. Since a reader can change with the slice, this requires a further argument.
+
+\head{Finiteness expressed by codes}
+Call a field finite if it admits a coded linear order in which every nonempty coded subset has both a least and a greatest element. Call such an order finite as well. Finiteness quantifies only over the fixed codes on page 6. It can be internal to the point structure. We never infer external finiteness from this definition.
+
+Here are the elementary facts we need. Definable subsets and relations in these arguments are coded by page 6. In particular, induction along a finite order works for every definable property, by taking the least failure.
+\begin{itemize}\tightlist
+\item Subfields inherit finiteness. An injection transfers it from its target by pulling the order back. Finite products are finite using the lexicographic order on a copy from (12). Find the extreme occupied first coordinate and then the extreme second coordinate in that fibre.
+\item Two finite orders are comparable by initial segments. For two nonempty orders take the greatest endpoint in the first whose closed initial segment is isomorphic to a closed initial segment in the second. Least endpoints start the comparison. Unless one segment exhausts its order, both can be extended by the least unused elements. This contradicts maximality. Thus one field injects into the other.
+\item A definable total preorder on a nonempty finite field has a maximum. Induct on the closed initial segments of a witnessing finite order, comparing the previous maximum with the next element.
+\item An injective endomap of a finite field is onto. Induct on closed initial segments for this assertion about all coded injections. At the last element, compose with the transposition of its image and itself. The resulting map fixes the last element and restricts to the preceding segment. The singleton case is immediate.
+\end{itemize}
+
+\head{Bounding every fibre at once}
+Suppose every bound is finite. In (10) start with a bound $B_A$ and use a constant action with value $A$. Put $D=B_d$. For $s\in D$, the fibre $B_s$ is a singleton or a finite bound. On the indices of nonsingletons compare fibres by existence of a coded injection. This is a definable total preorder on a subfield of $D$. If nonempty, choose a maximum and call its fibre $M$. Otherwise take $M=D$.
+
+For each nonsingleton fibre there is a code of an injection into $M$. The witness operation on page 4 selects such a code as a represented function of $s$. For singleton fibres send the only element to a fixed point of $M$. This gives a definable family $f_s$ of injections. For each $v\in C_d$ select an $s(v)\in D$ with $v\in B_{s(v)}$, again by the witness operation.
+\par\endgroup
+
+\pg{09}{The interpreted model}{Infinity and full Separation}
+The map $v\mapsto(s(v),f_{s(v)}(v))$ injects $C_d$ into $D\times M$. Use a represented section of (12) to realize the product in a bound. The image of $C_d$ there is definable, hence a finite field under our supposition.
+
+Choose distinct $r,r'\in B_A$ and any $w\in C_d$. Prefixing $r$ maps $C_d$ injectively into itself by (10), missing $[r',w]\in C_d$. Transfer this map to the image field. Its graph is definable and coded, contradicting the final property on page 8. Thus some bound $B$ is infinite in the stated sense.
+
+\head{A graph of all finite order types}
+Use (12) for $B\times B$ and (11) on the covering bound. This gives a single bound of indices coding every definable relation on $B$ with fixed other parameters. Keep exactly those indices coding reflexive linear orders on subsets of $B$ that are finite in the sense of page 8. Read each domain off the diagonal, requiring no pairs outside the domain. These conditions define a field $L$.
+
+On $L$ put $uRv$ if the order at $u$ is isomorphic to a strict initial segment of the order at $v$, cut just before some element. This is coded, using coded isomorphisms. Any nonempty coded subfield has a minimal element. Choose a member $v$. If there is a predecessor in the subfield, take the least cut point in $v$ representing such a predecessor. A member realizing this cut has no predecessor in the subfield, since composing initial segment isomorphisms would give an earlier cut.
+
+Isomorphic orders represent bisimilar vertices. Matching cut points give isomorphic segments, and all such segments have codes in $L$. The empty order gives the empty set. A finite order always omits some element of $B$, since otherwise it witnesses finiteness of $B$. Adjoin an omitted element on top. Every nonempty coded subset of the extension still has both extremes, and the new cuts are precisely the old cuts together with the whole old order. The new vertex therefore represents the von Neumann successor. A fresh root over a copy of $L$ witnesses Infinity.
+
+\head{All Separation instances}
+Each fixed formula in the set language translates to a point formula by the graph definitions. In a graph with root $u$, take just those children of $u$ whose repointings pass this formula with the specified parameters. This is a definable predicate on the old bound. By (11) it is coded. A new root above their copies represents the required subset.
+
+For the internal version, construct the point and graph quotients in $\Z$ using least numerical representatives. Obtain the maximal congruence by enumerating pairs of names, admitting each pair and closing under congruence precisely when $p,q$ stay apart. The union is maximal since any allowable extension containing an omitted pair would have permitted that pair at its step. Each closure is an intersection of relations in a fixed power set. Recursion into any fixed set $B$ uses finite histories in $\mathcal P(\omega\times B)$ and Separation to extract the graph. This handles both the sequence of congruences and the truth tables on page 10.
+
+\pg{10}{The consistency implications}{Why the background theory suffices}
+\head{From no derivation to consistency}
+Let $Y$ be the host set of least representatives of graph classes with its interpreted membership. For assignments use $Y^\omega$. Satisfaction to successive formula depths is obtained in the fixed bound $\mathcal P(\omega\times Y^\omega)$, with formulas coded by natural numbers. The atomic and immediate-subformula clauses give compatible truth tables, whose union gives satisfaction.
+
+For each formula code and each tuple length exceeding the variable indices, host induction on formula depth supplies a positive label testing satisfaction on tuples of valid graph representatives. The atomic tests are the fixed predicates for graph membership and bisimilarity. Boolean operations were given on page 4. For an existential clause use pairing and projections to replace the indicated coordinate by a candidate point. Conjoin validity of that graph code with the subformula test and apply the represented existential operation. Each element of $Y$ has a valid representative. No simultaneous choice of labels is required.
+
+In an internally coded Separation instance insert the repointing at the tested child into that tuple, conjoining the child test. Apply (11) with the represented predicate just obtained. This verifies the entire axiom predicate in the structure. Induction on finite proofs therefore gives
+\[
+             \Z\vdash \neg\Alarm\ \longrightarrow\ \Con(\Z).
+\]
+\head{From consistency to no derivation}
+We use the following published metatheorem of A. R. D. Mathias, \emph{The strength of Mac Lane set theory}, Introduction, Theorem 5, with the argument in 2.46, 5.27 and 5.33.
+\[
+ \Con(\Z)\quad\Longrightarrow\quad\Con(\KLZ),\qquad
+ \KLZ=\Z+\mathsf{KP}+(V=L).
+\]
+Here KP is ordinary Kripke--Platek set theory. Mathias's $\Z$ has full Separation and set Foundation. It assumes neither Choice nor transitive containment. Existence of $\omega$ is equivalent here to the inductive-set formulation by Separation.
+
+Assume $\Con(\Z)$ and by completeness take a model of $\KLZ$. Use its elements as points. All the following set constructions are internal to it. The model need not be externally well founded. The definable constructible enumeration by ordinals covers the model. For any fixed definable nonempty class, take a witnessing index $\eta$, separate the witnessing indices in $\eta+1$ and use the least. Thus preimages on the range of any fixed definable map can be chosen definably.
+
+\head{A closure requiring only bounded Collection}
+For any fixed tagged pairing $\pair{x}{y}$ built by a finite number of Kuratowski pairings, close a set $B$ by $X_0=B$ and $X_{n+1}=X_n\cup\{\pair{x}{y}:x,y\in X_n\}$. A proposed finite history is checked by a bounded formula. For each step require all input elements and all their pairs to occur in the output and every other element to be absent. Values are bounded by two unions of the history graph. Induction gives a history for each $n$ by finite products. Apply KP's $\Delta_0$-Collection on $\omega$, separate the correct histories and take their union. They agree on overlaps. The union of the levels is the required set closed under pairing.
+
+\pg{11}{The model in constructible sets}{The table and its numerical names}
+\begingroup\tight
+Let $o=\varnothing$. Use disjoint tags $\pair{x}{y}=(0,(x,y))$, $K(i,A,e)=(1,(i,(A,e)))$ and $\gamma(A,\sigma)=(2,(A,\sigma))$ with ordinary ordered pairs. Tables require $o\in A$. Let $G(A)$ consist of codes $\gamma(A,\sigma)$ for self-maps of $A$ when $o\in A$. This is a set by Power Set and Separation on relations in $A^2$, then products with singleton tag fields.
+\head{A reader fixed before the names}
+Define $\mathcal T(w,y)$ on the entire model with default $o$. Each case also has a set $O(w)$ containing every possible output.
+\begin{itemize}\tightlist
+\item For $w=\pair{x}{t}$ return $t$ when $x=y$ and $o$ otherwise. Take $O(w)=\{o,t\}$.
+\item For a table $w=K(i,A,e)$ return $g$ if $y$ is a table whose entry is $(w,g)$ with $g\in G(A)$. Otherwise return $o$. Take $O(w)=\{o\}\cup G(A)$.
+\item For $w=\gamma(A,\sigma)\in G(A)$ return $\sigma(y)$ on $A$ and $o$ elsewhere. Take $O(w)=A$.
+\item Otherwise use $o$ and $O(w)=\{o\}$.
+\end{itemize}
+Thus $\mathcal T(\mathcal T(K(i,A,e),y),z)\in A$ for all $y,z$. No recursive check of earlier tables is used.
+\head{The induction on names}
+For each standard numerical name $n$ assign its point $p_n$, definable action $F_n$ and then table $K_n$ by external induction. Put $p_0=o$, $F_0(\pair{x}{y})=\mathcal T(x,y)$ and $F_0=o$ off pairs. For a positive even $n=fx$ put $p_n=F_f(p_x)$. If $x>0$ assign $F_n=F_f\circ F_x$. If $x=0$, this is $H(f)$ with $f>0$. On $\pair{t}{y}$ choose the least preimage of $t$ under $F_f$ when possible and return $o$ in all other cases. For $n=[x,y]$ with $x>0$ use point pairing and pointwise pairing of the actions. Give $Q(i)$ point $K_i$ and action $t\mapsto\pair{p_i}{t}$, including $i=0$. All positive codes exceed both components.
+
+After fixing $p_n,F_n$, let $A_n$ be the pairing closure from page 10 starting at
+\[
+                  \{o\}\cup O(F_n(F_n(p_n)))\cup O(F_n(o)).
+\]
+Set $K_n=K(n,A_n,e_n)$, with $e_n=o$ unless $n=\lambda$ for a pair $c>0,b\ge0$ as on page 2. Such a pair is unique and $n>c,b$. The inner pair $[c,cb]$ is genuine since $c>0$. Thus $p_h=F_c(p_c)$ if $p_b=p_c$, and $p_h=o$ otherwise. This applies also to $b=0$, when $p_{cb}=F_c(o)$. All required values are available from earlier names.
+Define $J_x(t)=\pair{x}{t}$ and form
+\[
+ \sigma_{cb}(x)=J_{\mathcal T(F_c(p_h),F_b(x))}(x)\quad(x\in A_c),\qquad
+ e_n=(K_c,\gamma(A_c,\sigma_{cb})).
+\]
+The label lies in $O(F_c(p_h))\subseteq A_c$. Pair closure gives a self-map. Its graph exists by full Separation in $A_c^2$, without forming $F_b[A_c]$. The double reading defining $v$ lands in $A_c$, and $s$ denotes this self-map's code. Thus $T(s,v)$ has the required value. The numerical first arguments of all $T$ terms are positive, so they implement $\mathcal T$. The outer pair in row 1 is genuine as $v,u>0$.
+
+Rows 2 and 6 follow by testing equality of points in the pair clause. Rows 3, 4 and 7 follow from pointwise pairing, composition and prefixing. In row 5, $p_b$ witnesses a preimage of $F_c(p_b)$, so applying $F_c$ after the chosen inverse restores it. Row 8 and POPWIP preserve truth. The target asserts $o=K_0$, impossible. This proves the converse as an external consistency implication.
+\par\endgroup
+
+\pg{12}{From proof codes to halting}{How the machine searches}
+The verification archive includes two longer arguments, \code{verify/Unary.md} for arbitrary register files and \code{verify/Bridge.md} for the enumeration. This page gives the main invariants.
+\head{A finite control check}
+A stack with first entry $x$ and tail $y$ uses the code
+\[
+     P(x,y)=(x+y)(x+y+1)/2+y,\qquad I(x,y)=2P(y,x).
+\]
+The interpreter performs unary increments and tested decrements. The decoder walks a binary parse of the program with a separate header, sharing repeated subtrees. Two different branches can even use the same state when their incoming bits let the machine distinguish them by looking back. The 151- and 150-state layouts have the same word and 67 distinct forks each, including the header. The latter uses 73 fork and arrival-bit combinations. These require 56 decoder states plus one comparison state. Of the 388 expanded branches, 329 look back no positions, 58 look back one and one looks back two. See \code{layout\_stats.py}.
+
+After startup, a 50-cell instruction window controls each register call. The first replay propagates possible nonzero registers by joining supports. The second tracks instruction and support pairs separately, with a different encoding of the tape. Each checks the required next selector, its window and the returns from the operation. Extra tested decrements are allowed only when the register is known empty. Both outcomes of tests on potentially nonempty registers are accounted for. The local unary laws then extend the finite checks by induction to arbitrary file lengths.
+\head{From successful comparisons to proofs}
+For example, row 8 at $a=b=c=1$ starts as the number $88{,}523$. The atom $1\sim1$ has code 8. Both premises have that code. Two comparisons, each using the same proved atom, give
+\[
+ E(8,E(8,8))=88{,}523\quad\longrightarrow\quad E(8,8)=289\quad\longrightarrow\quad 8.
+\]
+The command language has operations for observing the cache, comparing a proved premise with a pending sequent, and generating blocks of axiom instances. The arithmetic comparison yields $y$ on a successful match between top $x$ and cache $E(x,y)$, and zero on failure. An observation of 2 triggers the halt edge.
+
+Call a live code safe if it is derivable or formed by adding finitely many headers $E(0,-)$ to a derivable code. The only even safe codes are derivable. In a genuine conditional sequent the first premise is an equation, so a matching safe top proves that premise. For an added header the comparison simply unwraps a safe code. Failure gives the initial fact. The hidden stack bottom is consumed by the reset before an observation. This proves soundness after the separately checked startup.
+\head{Why a finite proof is eventually tried}
+For physical row $r$ at $(a,b,c)$, generate a block of $8(a+c)$ outputs indexed from 1. The target has index $8(c-1)+r$. The last output is discarded, exactly excluding the last row at $a=0$. The other outputs can be moved through the cache individually. The proof in \code{Bridge.md} constructs a sequence building each allowed axiom and composes such sequences to realize detachment.
+
+The cursor argument there shows that any given finite command sequence occurs with sufficient stack space before a reset. Thus a derivation of 2 forces a halt. A simulation of a long finite prefix alone could not establish this assertion.
+
+\pg{13}{Reproduction}{The 150-state table}\small
+The physical word uses A, B, C and Z for the three parameters and zero. The star forms $I(x,y)$ on two stack arguments in written order. The plus increments the top. Each line returns one value. Numbers refer to the schemata on page 2, in the order executed.
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rrl@{}}\toprule
+Row & Length & Postfix expression\\\midrule
+\textcolor{green}{\textbf{1}} & 82 & {\scriptsize\texttt{BACZ*+*+Z**+Z*BC*Z*+CZ*+*+Z**+Z*BACZ*+*+Z**+Z*BACZ*+*+Z**+Z*B*BBC*C*+*+Z*C**+Z**+*}} \\
+\textcolor{green}{\textbf{3}} & 15 & {\scriptsize\texttt{BA*BC**+BAC*+**}} \\
+\textcolor{green}{\textbf{4}} & 11 & {\scriptsize\texttt{BCA**BC*A**}} \\
+\textcolor{green}{\textbf{2}} & 23 & {\scriptsize\texttt{BCA*C*+*+Z*BBA*C*+*+Z**}} \\
+\textcolor{green}{\textbf{5}} & 16 & {\scriptsize\texttt{BC*ABC**+ZC*C***}} \\
+\textcolor{green}{\textbf{6}} & 16 & {\scriptsize\texttt{BC*ABAC*+*+Z***+}} \\
+\textcolor{green}{\textbf{7}} & 16 & {\scriptsize\texttt{CA*BAZ*+*BC*+**+}} \\
+\textcolor{green}{\textbf{8}} & 13 & {\scriptsize\texttt{CA*BA*BC**+*+}} \\
+\bottomrule\end{tabular}}
+\end{center}
+\head{Counts and reproducibility}
+There are 192 symbols excluding line breaks, 93 retained states, 57 decoder states and 300 transitions. Start in state 0 on a two-way all-zero tape. The sole halt edge leaves state 44 on zero and enters state 150. The first checkpoint after 433,500 transitions has state 127, head $-10$, address 342, padding 444 and registers $(0,0,9,0,31,0,49)$.
+
+Both replays cover 2,622 arithmetic instruction sites and 3,850 controller paths including entry. The separate support replay covers 174,380 instruction and support pairs. The longest controller path has 351 transitions. The check includes 80 shifted observations before the second epoch.
+
+From the root of the extracted archive run
+\begin{quote}
+\ttfamily python3 -B verify/verify.py machine\\
+sh search/reproduce.sh
+\end{quote}
+The first command uses the Python standard library and reconstructs the table from the checked layout. The second uses a C++20 compiler to rebuild the wiring from the program parse. The full search is optional. The literal \code{machine/machine.tm} has SHA-256
+\begin{center}\small\ttfamily b3dea23f8f236dba590719c92ae0e58dbba0bf11c9a8ea9ffd03f0b35ef0efa5\end{center}
+\head{Sources and scope}
+A. R. D. Mathias, \href{https://doi.org/10.1016/S0168-0072(00)00031-2}{\emph{The strength of Mac Lane set theory}}, Annals of Pure and Applied Logic 110 (2001), 107--234, Introduction, Theorem 5. This is the relative consistency input on page 10.
+
+R. Gutin, \href{https://github.com/wlad-svennik/notes/tree/149f332fb84dfb1ba59ae2cac7aed308d2e6c690/fusion}{\emph{Eight rows for PA, second-order arithmetic and ZF}}. The common rows, point construction and machine architecture are adapted from that work. The graph argument also draws on \href{https://github.com/elliotglazer/busy-beaver/blob/c42bdcd792d222ca9397780b501e80af9118ae57/research-notes/records-20261220/Z194/paper.tex}{E. Glazer's Z194 construction} and the earlier thirteen-row treatment of $\Z$.
+
+The conclusion is an equivalence in ordinary mathematics. Page 10 identifies the direction justified internally in $\Z$. The note makes no claim of a completed formal transfer over elementary arithmetic.
+\end{document}

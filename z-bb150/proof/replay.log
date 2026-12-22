@@ -1,0 +1,379 @@
+=== machine ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+b3dea23f8f236dba590719c92ae0e58dbba0bf11c9a8ea9ffd03f0b35ef0efa5 machine.tm
+ec6af58df175ae59216e52067e8e0efbff66253809539e587e195bc53602a168 word.txt
+SYMBOLS=192 STATES=150 COUNT=2622 ENTRY=2577 STEPS=433500
+858a6588e59e68f753d244f64c361cc209b4c7c16a53be2f642579f6496096fe sources.sha256
+1/107 Literal
+2/107 Boot
+3/107 BinaryTM
+4/107 Symbols
+5/107 Compose
+6/107 Unary
+7/107 Published
+8/107 Gate42
+9/107 Projection
+10/107 Micro
+11/107 Trail22
+12/107 Trail21
+13/107 Trail20
+14/107 Trail19
+15/107 Trail18
+16/107 Trail17
+17/107 Trail15
+18/107 Trail16
+19/107 Trail14
+20/107 Trail13
+21/107 Trail12
+22/107 Trail10
+23/107 Trail11
+24/107 Trail09
+25/107 Trail08
+26/107 Trail07
+27/107 Trail06
+28/107 Trail04
+29/107 Trail05
+30/107 Local
+31/107 Trail03
+32/107 Port133
+33/107 Trail02
+34/107 Move
+35/107 Quartic
+36/107 Blocks
+37/107 Join133
+38/107 Trail00
+39/107 Start133
+40/107 Trail01
+41/107 Actions133
+42/107 Pair
+43/107 Duple
+44/107 Unpair
+45/107 Startup
+46/107 Reentry
+47/107 Route
+48/107 March133
+49/107 Tiles
+50/107 Compile133
+51/107 Progress
+52/107 Scanner
+53/107 Bands133
+54/107 File
+55/107 Carry133
+56/107 Graph
+57/107 Store133
+58/107 Trace
+59/107 Image
+60/107 Late133
+61/107 Range
+62/107 Ops
+63/107 Seed
+64/107 Ready133
+65/107 Slice20
+66/107 Slice18
+67/107 Slice19
+68/107 Slice17
+69/107 Classic
+70/107 Slice16
+71/107 Slice13
+72/107 Slice14
+73/107 Slice15
+74/107 Slice12
+75/107 Slice11
+76/107 Slice10
+77/107 Slice09
+78/107 Slice08
+79/107 Slice07
+80/107 Slice06
+81/107 Slice05
+82/107 Slice04
+83/107 Slice03
+84/107 Count
+85/107 Observe
+86/107 Reset
+87/107 Compare
+88/107 Short
+89/107 Origin
+90/107 MicroShort
+91/107 Slice02
+92/107 Install
+93/107 Slice01
+94/107 Batch
+95/107 Commands
+96/107 Dispatch
+97/107 Clock
+98/107 Prefix
+99/107 Launch
+100/107 Slice00
+101/107 Closed
+102/107 Transit
+103/107 Physical
+104/107 Correspondence
+105/107 Numerical
+106/107 Verify
+107/107 POPWIP
+Clean build passed.
+'Published.file_matches' does not depend on any axioms
+'Published.literal' depends on axioms: [Quot.sound]
+'FusionSearch.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSearch.roundtrip' does not depend on any axioms
+'FusionSearch.word_matches' does not depend on any axioms
+'FusionSearch.halt_instruction' does not depend on any axioms
+'FusionSearch.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSearch.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionSearch.table_checked :
+  compact.states = 150 ∧
+    validRows compact = true ∧
+      haltEdges compact = 1 ∧
+        (∀ (q : Nat), q ≤ compact.states → Accessible compact q) ∧
+          (Halts compact { q := 0, left := 0, right := 0 } ↔ Gate42.Generated 2)
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed.
+replaying Micro
+replaying Projection
+replaying Gate42
+replaying Boot
+replaying Symbols
+replaying Literal
+replaying BinaryTM
+replaying Classic
+replaying Move
+replaying Quartic
+replaying Port133
+replaying Compose
+replaying Unary
+replaying Published
+replaying Trail17
+replaying Trail18
+replaying Trail19
+replaying Trail20
+replaying Trail21
+replaying Trail22
+replaying Local
+replaying Trail10
+replaying Trail11
+replaying Trail12
+replaying Trail13
+replaying Trail14
+replaying Trail15
+replaying Trail16
+replaying Trail03
+replaying Trail04
+replaying Trail05
+replaying Trail06
+replaying Trail07
+replaying Trail08
+replaying Trail09
+replaying Pair
+replaying Start133
+replaying Actions133
+replaying Join133
+replaying Trail00
+replaying Trail01
+replaying Trail02
+replaying March133
+replaying Compile133
+replaying Startup
+replaying Blocks
+replaying Reentry
+replaying Duple
+replaying Unpair
+replaying File
+replaying Scanner
+replaying Carry133
+replaying Progress
+replaying Bands133
+replaying Route
+replaying Tiles
+replaying Range
+replaying Ready133
+replaying Trace
+replaying Image
+replaying Late133
+replaying Graph
+replaying Store133
+replaying Slice16
+replaying Slice17
+replaying Slice18
+replaying Slice19
+replaying Slice20
+replaying Seed
+replaying Ops
+replaying Slice09
+replaying Slice10
+replaying Slice11
+replaying Slice12
+replaying Slice13
+replaying Slice14
+replaying Slice15
+replaying Slice02
+replaying Slice03
+replaying Slice04
+replaying Slice05
+replaying Slice06
+replaying Slice07
+replaying Slice08
+replaying Short
+replaying Compare
+replaying Observe
+replaying Reset
+replaying Count
+replaying Slice00
+replaying Slice01
+replaying Transit
+replaying Commands
+replaying Install
+replaying Batch
+replaying MicroShort
+replaying Closed
+replaying Origin
+replaying Numerical
+replaying Correspondence
+replaying Launch
+replaying Prefix
+replaying Clock
+replaying Physical
+replaying Dispatch
+replaying POPWIP
+replaying Verify
+Kernel replay passed for all 107 modules.
+Lean rejected one changed byte of machine.tm in Published.
+Lean rejected one changed byte of word.txt in Verify.
+Verification complete.
+Model modules: 29
+Model source digest: d68218361a0c3eda604fbbe49c6bda2eaa07025e1a4cb826a9453423d64e87e0
+Checking Points
+'Points.asWritten' does not depend on any axioms
+'Points.literal_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Points.storagePoint' depends on axioms: [propext, Quot.sound]
+Checking World
+Checking Tests
+Checking Axes
+Checking Definable
+'Internal.Language.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Language.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Language.function' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Maximal
+'FusionModel.Sep.world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.Sep.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Common
+'FusionModel.nonhalt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.popwip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.named_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Valuation
+'FusionModel.guarded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.of_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.valuation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowTruth
+'FusionModel.shrink' depends on axioms: [propext, Quot.sound]
+Checking Assignment
+Checking PrefixRows
+'FusionModel.PrefixLaws.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tables
+'FusionModel.Tables.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.has_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Storage
+'FusionModel.Sep.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Small
+'Internal.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Codes
+'Internal.storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fields
+Checking Bisim
+Checking Bundle
+'Internal.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZSyntax
+'Zermelo.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZAxioms
+'Zermelo.no_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SetValues
+Checking Schemas
+Checking Power
+'Internal.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Orbit
+'Internal.Seed.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Comparable
+'Internal.compareBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Inductive
+'Internal.totalSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FromMachine
+'Internal.infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transfer
+'FusionModel.from_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.refutation_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.from_nonhalt (h : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  ∃ X r, Zermelo.Laws r
+FusionModel.refutation_halts (h : Zermelo.Proof Zermelo.Formula.bot) :
+  NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+FusionModel.remaining :
+  (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Zermelo.Inconsistent) ↔
+    ¬Zermelo.Inconsistent → FusionModel.HasValuation
+Checking Converse
+'FusionModel.consistency_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.runs_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.halting_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.halts_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.popwip_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.small_model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.verified150' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.halting_refutes (h : NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  Zermelo.Proof Zermelo.Formula.bot
+FusionModel.literal_iff : Published.Halts Published.machine ↔ Zermelo.Proof Zermelo.Formula.bot
+FusionModel.runs_forever : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+FusionModel.small_model_iff :
+  ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ X r, Zermelo.Laws r
+FusionModel.verified150 :
+  String.ofList (FusionSearch.spelling NFCS.Binary.compact) =
+      "0 0 1 R 38\n0 1 0 L 22\n1 0 1 R 1\n1 1 1 L 46\n2 0 1 R 4\n2 1 0 L 47\n3 0 0 R 26\n3 1 1 L 4\n4 0 0 R 6\n4 1 0 R 5\n5 0 0 R 32\n5 1 1 L 5\n6 0 0 R 3\n6 1 1 R 6\n7 0 0 L 47\n7 1 1 L 7\n8 0 0 L 7\n8 1 1 L 8\n9 0 0 L 8\n9 1 1 L 9\n10 0 0 L 9\n10 1 1 L 10\n11 0 0 L 10\n11 1 1 L 11\n12 0 0 L 11\n12 1 1 L 12\n13 0 0 L 12\n13 1 1 L 13\n14 0 0 L 13\n14 1 1 L 14\n15 0 0 L 14\n15 1 1 L 15\n16 0 0 L 3\n16 1 1 L 16\n17 0 0 L 16\n17 1 1 L 17\n18 0 0 L 17\n18 1 1 L 18\n19 0 0 L 18\n19 1 1 L 19\n20 0 0 L 19\n20 1 1 L 20\n21 0 0 L 20\n21 1 1 L 21\n22 0 0 L 21\n22 1 1 L 22\n23 0 0 L 22\n23 1 1 L 23\n24 0 0 L 23\n24 1 1 L 24\n25 0 0 R 28\n25 1 1 R 25\n26 0 1 R 27\n26 1 1 R 26\n27 0 1 R 27\n27 1 0 L 25\n28 0 0 L 29\n28 1 1 R 25\n29 0 0 R 30\n29 1 1 L 31\n30 0 0 R 29\n30 1 1 R 29\n31 0 0 L 45\n31 1 1 L 28\n32 0 1 R 31\n32 1 1 L 2\n33 0 1 R 13\n33 1 0 R 24\n34 0 1 L 14\n34 1 0 L 17\n35 0 1 L 13\n35 1 0 L 17\n36 0 0 R 115\n36 1 1 L 125\n37 0 0 L 35\n37 1 1 L 0\n38 0 1 R 8\n38 1 1 R 38\n39 0 1 R 35\n39 1 1 L 37\n40 0 0 L 149\n40 1 1 L 119\n41 0 0 L 34\n41 1 1 L 36\n42 0 0 L 33\n42 1 1 L 51\n43 0 1 L 22\n43 1 0 L 44\n44 0 0 L 150\n44 1 1 L 39\n45 0 0 R 25\n45 1 1 L 65\n46 0 0 L 43\n46 1 0 L 21\n47 0 1 L 2\n47 1 1 L 47\n48 0 0 L 61\n48 1 1 L 1\n49 0 1 L 9\n49 1 0 L 20\n50 0 1 R 49\n50 1 0 L 13\n51 0 0 L 50\n51 1 0 R 75\n52 0 0 R 12\n52 1 1 L 66\n53 0 0 L 54\n53 1 0 L 9\n54 0 1 L 22\n54 1 1 L 57\n55 0 0 L 18\n55 1 1 L 92\n56 0 0 R 37\n56 1 0 L 18\n57 0 0 L 56\n57 1 1 L 0\n58 0 0 L 34\n58 1 1 L 53\n59 0 1 L 15\n59 1 0 L 17\n60 0 0 L 58\n60 1 1 L 33\n61 0 0 L 42\n61 1 1 R 83\n62 0 0 L 68\n62 1 1 L 41\n63 0 0 L 118\n63 1 1 L 148\n64 0 0 L 51\n64 1 1 L 60\n65 0 0 L 65\n65 1 1 L 127\n66 0 1 R 75\n66 1 1 R 58\n67 0 1 L 10\n67 1 0 L 66\n68 0 0 L 67\n68 1 1 R 60\n69 0 0 L 92\n69 1 1 L 64\n70 0 0 L 69\n70 1 1 L 69\n71 0 0 L 52\n71 1 1 L 62\n72 0 0 L 71\n72 1 1 L 60\n73 0 0 L 60\n73 1 1 L 71\n74 0 0 L 62\n74 1 1 L 73\n75 0 0 R 93\n75 1 1 L 22\n76 0 0 L 40\n76 1 0 L 19\n77 0 0 R 138\n77 1 1 L 72\n78 0 0 L 77\n78 1 1 L 61\n79 0 0 L 74\n79 1 1 L 78\n80 0 0 L 79\n80 1 1 L 70\n81 0 0 L 62\n81 1 1 L 61\n82 0 0 R 131\n82 1 1 R 86\n83 0 0 R 84\n83 1 1 L 72\n84 0 0 L 98\n84 1 1 L 80\n85 0 0 L 84\n85 1 1 L 80\n86 0 0 L 95\n86 1 1 L 85\n87 0 0 L 86\n87 1 1 L 83\n88 0 0 L 52\n88 1 1 L 81\n89 0 0 L 74\n89 1 1 L 88\n90 0 0 R 134\n90 1 1 R 89\n91 0 0 L 71\n91 1 1 L 90\n92 0 1 R 52\n92 1 0 L 22\n93 0 0 L 49\n93 1 1 R 22\n94 0 0 L 70\n94 1 1 R 137\n95 0 0 L 82\n95 1 1 R 137\n96 0 0 L 139\n96 1 1 L 94\n97 0 0 R 96\n97 1 1 L 96\n98 0 0 L 62\n98 1 1 R 137\n99 0 0 L 69\n99 1 1 L 61\n100 0 0 L 106\n100 1 1 L 98\n101 0 0 L 105\n101 1 1 L 97\n102 0 0 L 101\n102 1 1 L 91\n103 0 0 L 69\n103 1 1 L 95\n104 0 0 L 103\n104 1 1 L 62\n105 0 0 L 100\n105 1 1 R 138\n106 0 0 R 141\n106 1 1 R 137\n107 0 0 L 94\n107 1 1 L 106\n108 0 0 L 107\n108 1 1 L 105\n109 0 0 L 103\n109 1 1 L 106\n110 0 0 L 109\n110 1 1 L 108\n111 0 0 L 48\n111 1 1 L 76\n112 0 0 L 126\n112 1 1 L 113\n113 0 1 L 126\n113 1 0 L 55\n114 0 0 L 39\n114 1 0 L 24\n115 0 0 L 59\n115 1 1 L 114\n116 0 0 L 92\n116 1 1 L 115\n117 0 0 L 147\n117 1 0 L 12\n118 0 1 L 19\n118 1 1 L 117\n119 0 0 L 63\n119 1 0 L 19\n120 0 0 L 112\n120 1 1 L 62\n121 0 0 L 36\n121 1 1 L 55\n122 0 0 L 58\n122 1 1 L 121\n123 0 0 L 122\n123 1 0 L 123\n124 0 0 L 116\n124 1 1 L 123\n125 0 1 R 46\n125 1 1 R 68\n126 0 1 R 1\n126 1 1 L 49\n127 0 1 L 120\n127 1 1 L 128\n128 0 0 L 129\n128 1 1 L 124\n129 0 0 L 111\n129 1 1 L 116\n130 0 0 L 82\n130 1 1 L 110\n131 0 0 L 90\n131 1 1 L 130\n132 0 0 L 131\n132 1 1 L 102\n133 0 0 L 81\n133 1 1 L 132\n134 0 0 L 133\n134 1 1 L 89\n135 0 0 L 134\n135 1 1 L 87\n136 0 0 L 135\n136 1 1 L 82\n137 0 0 L 70\n137 1 1 L 104\n138 0 0 L 89\n138 1 1 L 137\n139 0 0 L 71\n139 1 1 R 109\n140 0 0 L 99\n140 1 1 L 139\n141 0 0 L 140\n141 1 1 L 138\n142 0 0 L 83\n142 1 1 L 94\n143 0 0 L 148\n143 1 1 L 142\n144 0 0 L 97\n144 1 1 L 140\n145 0 0 L 144\n145 1 1 L 143\n146 0 0 L 145\n146 1 1 L 141\n147 0 0 L 146\n147 1 1 L 136\n148 0 0 L 88\n148 1 1 R 77\n149 0 0 L 120\n149 1 1 L 69\n" ∧
+    String.ofList (List.flatMap (fun l => List.map FusionSearch.glyph l ++ ['\n']) FusionSearch.programRows) =
+        "BACZ*+*+Z**+Z*BC*Z*+CZ*+*+Z**+Z*BACZ*+*+Z**+Z*BACZ*+*+Z**+Z*B*BBC*C*+*+Z*C**+Z**+*\nBA*BC**+BAC*+**\nBCA**BC*A**\nBCA*C*+*+Z*BBA*C*+*+Z**\nBC*ABC**+ZC*C***\nBC*ABAC*+*+Z***+\nCA*BAZ*+*BC*+**+\nCA*BA*BC**+*+\n" ∧
+      FusionSearch.programRows.length = 8 ∧
+        Gate42.word.length = 192 ∧
+          NFCS.Binary.compact.states = 150 ∧
+            NFCS.Binary.validRows NFCS.Binary.compact = true ∧
+              NFCS.Binary.haltEdges NFCS.Binary.compact = 1 ∧
+                (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Gate42.Generated 2) ∧
+                  (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔
+                      FusionSequents.Proves [] (0, 1)) ∧
+                    (¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ X r, Zermelo.Laws r) ∧
+                      (Published.Halts Published.machine ↔ Zermelo.Proof Zermelo.Formula.bot) ∧
+                        ∀ (k : Nat), (NFCS.Binary.run NFCS.Binary.compact k { q := 0, left := 0, right := 0 }).q ≠ 150
+Model axiom audit passed.
+replaying Converse
+replaying Transfer
+replaying FromMachine
+replaying Inductive
+replaying Comparable
+replaying Orbit
+replaying Power
+replaying Schemas
+replaying SetValues
+replaying ZAxioms
+replaying ZSyntax
+replaying Bundle
+replaying Bisim
+replaying Fields
+replaying Codes
+replaying Small
+replaying Storage
+replaying Tables
+replaying PrefixRows
+replaying Assignment
+replaying RowTruth
+replaying Valuation
+replaying Common
+replaying Maximal
+replaying Definable
+replaying Axes
+replaying Tests
+replaying World
+replaying Points
+Kernel replay passed for all 29 model modules.
+PASS Z150
