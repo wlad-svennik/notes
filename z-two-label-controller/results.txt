@@ -1,0 +1,8 @@
+Local match: codes 165 244, residual failures 403, first 1
+Local match: codes 311 244, residual failures 404, first 0
+Local match: codes 331 244, residual failures 466, first 0
+Local match: codes 391 244, residual failures 445, first 1
+Tried 355216 successive passes 38727 1718 1702 1192 4 0 
+0 1125899906582059 1125899906713131 254 111111111111111100000001
+count 0 39772 143 1
+count 1 39919 100 0
