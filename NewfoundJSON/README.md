@@ -158,6 +158,12 @@ They do not cap input bytes, string length, total memory or elapsed time.
 Use separate process limits for untrusted input. This implementation makes
 no claim of a strong normalization proof for the full language.
 
-## License
+## License and credit
 
-[MIT](LICENSE)
+Copyright © 2026 R. Gutin. NewfoundJSON is distributed under the
+[BSD 3-Clause License](LICENSE).
+
+If you use NewfoundJSON in a project or publication, a credit to
+[NewfoundJSON by R. Gutin](https://github.com/wlad-svennik/notes/tree/main/NewfoundJSON)
+is appreciated. This request is voluntary. The license sets out the notices
+required when redistributing the software.

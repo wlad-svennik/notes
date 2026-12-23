@@ -1,3 +1,6 @@
+# Copyright (c) 2026 R. Gutin
+# SPDX-License-Identifier: BSD-3-Clause
+
 """Regression tests for the parser, the two static checks, evaluation and the CLI."""
 
 import json
