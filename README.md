@@ -185,6 +185,7 @@ The project README states the consistency and soundness assumptions separately a
 
 | Project | Contents |
 | --- | --- |
+| [NewfoundJSON](NewfoundJSON/) | A Python interpreter for JSON with stratified functions, configuration overlays and optional evaluation limits. |
 | [Laguerre transformations](https://github.com/wlad-svennik/laguerre_transformations) | Python code and animations for Laguerre geometry. |
 | [Linear algebra visualisations](https://github.com/wlad-svennik/la-vis) | A Pygame demonstration of iterative matrix dynamics. |
 | [Hyperbolic Laguerre transformations](https://github.com/wlad-svennik/hyperbolic_laguerre_transformations) | Python experiments with transformations of hyperbolic cycles. |
