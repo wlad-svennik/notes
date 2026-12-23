@@ -34,7 +34,8 @@ NewfoundJSON: A JSON expression language inspired by NF + AxCount.
 - $-prefixed variables ($f): higher-order variables (strictly stratified in O(n)).
 - Uppercase names (BASE): top-level acyclic definitions and built-in combinators.
 - Bare primitive operators: ==, !=, +, -, *, /, unary -.
-- Angle brackets (<f> x, a <$f> b): reserved strictly for application and infix calls.
+- Prefix application associates to the right: <f> <g> x means <f> (<g> x).
+- Infix calls a <f> b pass [a, b] to f.
 """
 from __future__ import annotations
 
@@ -44,7 +45,7 @@ import json
 import math
 import re
 import sys
-from typing import Any
+from typing import Any, TypeGuard
 
 # =============================================================================
 # 1. Lexer & Exceptions
@@ -271,8 +272,8 @@ def fmt(e: Expr) -> str:
     if isinstance(e, Lam):
         return "{" + f"{fmt_pat(e.pat)}: {fmt(e.body)}" + "}"
     if isinstance(e, App):
-        arg_s = f"({fmt(e.arg)})" if isinstance(e.arg, (App, BinOp)) else fmt(e.arg)
-        return f"<{fmt(e.fn)}> {arg_s}"
+        # Prefix calls group to the right. BinOp already supplies its own parentheses.
+        return f"<{fmt(e.fn)}> {fmt(e.arg)}"
     raise TypeError(e)
 
 
@@ -431,12 +432,12 @@ class Parser:
         return left
 
     def parse_prefix(self) -> Expr:
+        """Parse <f> <g> x as <f> (<g> x), leaving infix operators to the caller."""
         if self.peek().kind == "<":
             self.eat("<")
             fn = self.parse_expr()
             self.eat(">")
-            arg = self.parse_prefix()
-            return App(fn, arg)
+            return App(fn, self.parse_prefix())
         if self.peek().kind == "OP" and self.peek().text == "-":
             self.eat("OP")
             return UnaryOp("-", self.parse_prefix())
@@ -791,8 +792,20 @@ def free_vars(e: Expr) -> set[str]:
     raise TypeError(e)
 
 
+def _is_partial_map(e: Expr) -> TypeGuard[App]:
+    return isinstance(e, App) and isinstance(e.fn, Var) and e.fn.is_global and e.fn.name == "Map"
+
+
+def _is_callable(e: Expr) -> bool:
+    return (
+        isinstance(e, (Obj, Lam))
+        or (isinstance(e, Var) and e.is_global and e.name in BUILTINS)
+        or _is_partial_map(e)
+    )
+
+
 def is_value(e: Expr) -> bool:
-    return isinstance(e, (Lit, Array, Obj, Lam))
+    return isinstance(e, (Lit, Array)) or _is_callable(e)
 
 
 def check_output_size(e: Expr, limit: int) -> int:
@@ -943,12 +956,37 @@ def is_num(v: Any) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
+def _equal_values(a: Expr, b: Expr) -> bool:
+    """Compare evaluated data without changing syntax equality or display order."""
+    if isinstance(a, Obj) and isinstance(b, Obj):
+        # Lookup also uses the last occurrence of each key.
+        left, right = dict(a.pairs), dict(b.pairs)
+        return (
+            a.fallback == b.fallback
+            and left.keys() == right.keys()
+            and all(_equal_values(value, right[key]) for key, value in left.items())
+        )
+    if isinstance(a, Array) and isinstance(b, Array):
+        return len(a.items) == len(b.items) and all(
+            _equal_values(x, y) for x, y in zip(a.items, b.items)
+        )
+    # Literal equality is type-sensitive. Function bodies remain unevaluated.
+    return a == b
+
+
 def eval_eq(a: Expr, b: Expr) -> bool | None:
     if isinstance(a, Lit) and isinstance(b, Lit):
         return a == b
     if not free_vars(a) and not free_vars(b):
-        return a == b
+        return _equal_values(a, b)
     return None
+
+
+def _stuck_call(fn: Expr, arg: Expr, reason: str) -> App:
+    """Only open terms can still acquire an argument or callee via substitution."""
+    if free_vars(fn) or free_vars(arg):
+        return App(fn, arg)
+    raise EvalErr(f"{reason}: {fmt(App(fn, arg))}")
 
 
 def eval_expr(
@@ -1076,15 +1114,16 @@ def eval_expr(
             bindings = bind_pat(fn.pat, arg)
             if bindings is not None:
                 return eval_expr(subst(fn.body, bindings, budget), genv, budget, _depth + 1)
-            return App(fn, arg)
+            return _stuck_call(fn, arg, "argument does not match parameter pattern")
 
-        if (
-            isinstance(fn, App)
-            and isinstance(fn.fn, Var)
-            and fn.fn.is_global
-            and fn.fn.name == "Map"
-            and isinstance(arg, Array)
-        ):
+        if isinstance(fn, Var) and fn.is_global and fn.name == "Map":
+            if _is_callable(arg):
+                return App(fn, arg)
+            return _stuck_call(fn, arg, "Map requires a function or object")
+
+        if _is_partial_map(fn):
+            if not isinstance(arg, Array):
+                return _stuck_call(fn, arg, "Map requires an array as its second argument")
             if budget is not None:
                 budget.alloc(len(arg.items) + 1)
             return Array(
@@ -1101,10 +1140,10 @@ def eval_expr(
                 bindings = bind_pat(fb_pat, arg)
                 if bindings is not None:
                     return eval_expr(subst(fb_body, bindings, budget), genv, budget, _depth + 1)
-                return App(fn, arg)
+                return _stuck_call(fn, arg, "argument does not match fallback pattern")
             if isinstance(arg, Lit) and isinstance(arg.val, str):
                 raise EvalErr(f"missing JSON key {arg.val!r}")
-            return App(fn, arg)
+            return _stuck_call(fn, arg, "object lookup requires a string key")
 
         if isinstance(fn, Var) and fn.is_global and fn.name == "Not":
             if isinstance(arg, Lit) and isinstance(arg.val, bool):
@@ -1146,7 +1185,9 @@ def eval_expr(
                     if fn.name == "GE":
                         return Lit(a.val >= b.val)
 
-        return App(fn, arg)
+        if isinstance(fn, Var) and fn.is_global and fn.name in BUILTINS:
+            return _stuck_call(fn, arg, f"invalid argument to {fn.name}")
+        return _stuck_call(fn, arg, "expected a function or object")
     raise TypeError(e)
 
 
@@ -1213,8 +1254,8 @@ def run_self_tests() -> None:
     assert fmt(run('{"a": [-1], "b": [true, null, "ok"]}')) == '{"a": [-1], "b": [true, null, "ok"]}'
     assert fmt(run("(2 + 3) * 4 - 2-1")) == "17"
     assert fmt(run("""
-        TWO   = {$f: {$x: <$f> (<$f> $x)}};
-        THREE = {$f: {$x: <$f> (<$f> (<$f> $x))}};
+        TWO   = {$f: {$x: <$f> <$f> $x}};
+        THREE = {$f: {$x: <$f> <$f> <$f> $x}};
         INC   = {x: x + 1};
         <<<THREE> TWO> INC> 0
     """)) == "8"
