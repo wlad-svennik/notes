@@ -1,0 +1,110 @@
+NF+CS 142 — verification on 30 December 2026
+
+7769807d05aa9a287212a9b75adcd5185a66535e0dd55b98cbbd44c857a32c70  machine.tm
+
+Clean replay of the standalone machine and calculus
+Checking 137 Lean modules for Early142
+25/137 (267 s)
+50/137 (480 s)
+75/137 (945 s)
+100/137 (1023 s)
+125/137 (1104 s)
+137/137 (1152 s)
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CompactCS.packReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalt_of_reader_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.system_of_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.
+'CheckWord.ordered' does not depend on any axioms
+'CheckWord.exact_text' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Full source build in dependency order with pinned Mathlib and Lean 4.35.0
+Each local module was compiled from source using lean -j1 -DElab.async=false and the package module options.
+457 sources matched the staged Lean project, compiled with no sorry and no stale dependencies.
+
+Kernel replay of selected modules and the word check
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+leanchecker -v Budget142 TinyCache142 Shift142 Padding142 Crossing142 Epoch142 Late133
+replaying Late133
+replaying Epoch142
+replaying Crossing142
+replaying Padding142
+replaying Shift142
+replaying TinyCache142
+replaying Budget142
+passed Budget142 TinyCache142 Shift142 Padding142 Crossing142 Epoch142 Late133
+leanchecker -v Store133 Compare Reentry Reset Dispatch Ready133 Correspondence
+replaying Correspondence
+replaying Ready133
+replaying Dispatch
+replaying Reset
+replaying Reentry
+replaying Compare
+replaying Store133
+passed Store133 Compare Reentry Reset Dispatch Ready133 Correspondence
+leanchecker -v Classic Numerical Serialize FiberModel PackReader Early142
+replaying Early142
+replaying PackReader
+replaying FiberModel
+replaying Serialize
+replaying Numerical
+replaying Classic
+passed Classic Numerical Serialize FiberModel PackReader Early142
+'CheckWord.ordered' does not depend on any axioms
+'CheckWord.exact_text' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+passed CheckWord
+leanchecker -v PackedGraph FromSurjection
+replaying FromSurjection
+replaying PackedGraph
+passed PackedGraph FromSurjection
+leanchecker -v InjectionTower146 NFCSModelReadback
+replaying NFCSModelReadback
+replaying InjectionTower146
+passed InjectionTower146 NFCSModelReadback
+leanchecker -v NFCSLower143 EndToEnd
+replaying EndToEnd
+replaying NFCSLower143
+passed NFCSLower143 EndToEnd
+leanchecker -v Verified142
+replaying Verified142
+passed Verified142
+
+Closed
+'Wall.ready' depends on axioms: [propext, Quot.sound]
+
+Startup
+'Boot.startup' does not depend on any axioms
+
+Late133
+'Ranked133.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranked133.allLate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Numerical
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verified142
+Fiber.halt_iff_nfcs_refutation : Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗔 ⊢ ⊥
+Fiber.nonhalting_iff_consistent_nfcs :
+  ¬Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Entailment.Consistent 𝗡𝗙𝗔
+'Fiber.file142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.generated_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
