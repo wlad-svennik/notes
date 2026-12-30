@@ -4,7 +4,7 @@ import argparse, os, sys, subprocess, hashlib, zipfile, shutil
 root = Path(__file__).resolve().parent
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--jobs', type=int, default=1)
-p.add_argument('--target', choices=['Numerical','Early142','EndToEnd','NFCSLower143','Verified142'],default='Verified142')
+p.add_argument('--target', choices=['Numerical','Early142','EndToEnd','NFCSLower143','Verified142','FiniteMahlo142'],default='Verified142')
 p.add_argument('--prepared',action='store_true',help='use the Mathlib environment already on LEAN_PATH')
 p.add_argument('--unpack-only',action='store_true',help='verify the manifests and materialise the exact Lean sources, then stop')
 p.add_argument('--out',type=Path,default=root/'build')
@@ -66,9 +66,11 @@ if args.target=='Numerical':
     subprocess.run(['leanchecker','Serialize'],env=env,cwd=src,check=True)
 subprocess.run(['lean','-j1','-DElab.async=false',str(root/'CheckWord.lean')],env=env,cwd=root,check=True)
 
-if args.target=='Verified142':
+if args.target in ('Verified142','FiniteMahlo142'):
     checks=['Numerical','Serialize','Epoch142','Late133','FiberModel','PackReader','PackedGraph',
             'FromSurjection','NFCSLower143','InjectionTower146','Verified142']
+    if args.target=='FiniteMahlo142':
+        checks += ['FiniteLevels146','NFUIAConsistent']
     for m in checks:
         if m==args.target: continue
         if args.prepared:

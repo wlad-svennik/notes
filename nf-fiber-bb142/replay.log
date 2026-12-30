@@ -23,7 +23,7 @@ Lean source and leanchecker passed.
 
 Full source build in dependency order with pinned Mathlib and Lean 4.35.0
 Each local module was compiled from source using lean -j1 -DElab.async=false and the package module options.
-457 sources matched the staged Lean project, compiled with no sorry and no stale dependencies.
+492 sources matched the staged Lean project, compiled with no sorry and no stale dependencies.
 
 Kernel replay of selected modules and the word check
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
@@ -73,6 +73,13 @@ passed NFCSLower143 EndToEnd
 leanchecker -v Verified142
 replaying Verified142
 passed Verified142
+leanchecker -v FiniteLevels146 NFUIAConsistent
+replaying NFUIAConsistent
+replaying FiniteLevels146
+passed FiniteLevels146 NFUIAConsistent
+leanchecker -v FiniteMahlo142
+replaying FiniteMahlo142
+passed FiniteMahlo142
 
 Closed
 'Wall.ready' depends on axioms: [propext, Quot.sound]
@@ -108,3 +115,29 @@ Fiber.nonhalting_iff_consistent_nfcs :
 'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FiniteMahlo142
+Fiber.halt_iff_nfcs_refutation : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗔 ⊢ ⊥
+Fiber.halt_iff_zfcm_refutation : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗭𝗙𝗖𝗠 ⊢ ⊥
+Fiber.halts_iff_some_mahlo_level : Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ n, level n ⊢ ⊥
+Fiber.nonhalting_iff_all_mahlo_levels :
+  ¬Halts Binary.compact { q := 0, left := 0, right := 0 } ↔ ∀ (n : ℕ), Entailment.Consistent (level n)
+'Fiber.halt_iff_zfcm_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Published.file_matches' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_implies_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.injection_nf_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactCS.surjection_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_of_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halt_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.published_halts_iff_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.has_model_iff_consistent_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.checked_nfcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.SetTheory.consistent_nfa_iff_consistent_zfcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.FiniteMahlo.provable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.halts_iff_some_mahlo_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalting_iff_all_mahlo_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.verified142' depends on axioms: [propext, Classical.choice, Quot.sound]
