@@ -1,0 +1,17 @@
+LT161  387606 transitions
+359e7ab5bbb02c00de2bec775b514933ce7f48e6515037031c85b526cb0fc024  machine.tm
+63c5aa05cf2756178d171b060c616bce4124ffbfe2499234d416254be80795ce  word.txt
+'FusionOT.exact_table' does not depend on any axioms
+'FusionOT.replay' does not depend on any axioms
+'FusionOT.live' does not depend on any axioms
+'FusionOT.residual' depends on axioms: [propext]
+'FusionOT.changed' does not depend on any axioms
+'FusionOT.agrees' does not depend on any axioms
+'FusionOT.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.calculus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker  OTLiteral OTReplay
+leanchecker  Correspondence OTMatch OTMutation Origin POPWIP Physical Verify
+leanchecker  ModelAudit
+leanchecker  OTFinal

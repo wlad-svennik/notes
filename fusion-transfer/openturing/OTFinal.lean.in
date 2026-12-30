@@ -1,0 +1,22 @@
+import POPWIP
+import OTMatch
+@@MODEL_IMPORT@@
+
+namespace FusionOT
+open OpenTuring.Machine.Packed OpenTuring.PartialRun
+
+theorem calculus : TenMachines.Stops machine ↔ FusionSequents.Proves [] (0,1) :=
+  equivalent.trans FusionSequents.blank_popwip
+
+theorem verified :
+    TenMachines.Exact machine @@N@@ (include_str "../source/machine.tm") ∧
+    advance (step machine) blank @@STEPS@@ = some checkpoint ∧
+    checkpoint.state < machine.workingStates ∧
+    (TenMachines.Stops machine ↔ Gate42.Generated 2) ∧
+    (TenMachines.Stops machine ↔ FusionSequents.Proves [] (0,1)) :=
+  ⟨exact_table, replay, live, equivalent.trans FusionSearch.table_checked.2.2.2.2, calculus⟩
+
+#print axioms calculus
+#print axioms verified
+@@RESULT@@
+end FusionOT

@@ -27,6 +27,8 @@ For every table, [FusionSearch.verified](full/templates/Verify.lean) checks the 
 * **LT161.** Lean reaches the eleven-row calculus. For the proposed connection with unbounded first-row periods of classical Laver tables, see [LT162](../lt-bb162/). The weak-base arguments involving PRA, EFA and $\mathrm{I}\Sigma_1+\mathrm{LT}$ remain outside this theorem.
 * **SOLO172.** Lean equates nonhalting with existence of [a realization of the point algebra](models/SOLO172/Upper.lean). The comparison with NF + Small Ordinals + Large Ordinals uses the [earlier paper arguments](../nf-so-lo-bb173/). This release makes no formal claim equating the machine with consistency of that theory.
 
+[OpenTuring verification](openturing/) checks the eight tables again with a separate packed-tape interpreter. The unbounded proofs use OpenTuring’s startup certificates directly. The same verifier proves that the attempted 146-state Z patch runs forever.
+
 ## Why the transfer works
 
 The key issue is which proofs the machine will eventually try. Suppose the number stored under the stack is $n+1=6$, and the top and unconsumed cursor at reset are $t=3$ and $r=0$. The old reset discards the 3. The new reset gives $n'=9$ while the next cursor is still $w'=6$. Merely counting upward no longer proves that every proof script will occur.

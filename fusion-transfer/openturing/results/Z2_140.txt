@@ -1,0 +1,22 @@
+Z2_140  393570 transitions
+c735fcfa658fa0607ddba250ce91a5efc30ff4d80bf6662c69d2ee5cc9f44461  machine.tm
+ddb701138458ca9cc12709625cbde69bc72c5f6f3cf5e82e29925ef2b4bf6c7f  word.txt
+'FusionOT.exact_table' does not depend on any axioms
+'FusionOT.replay' does not depend on any axioms
+'FusionOT.live' does not depend on any axioms
+'FusionOT.residual' depends on axioms: [propext]
+'FusionOT.changed' does not depend on any axioms
+'FusionOT.agrees' does not depend on any axioms
+'FusionOT.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.calculus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionOT.refutation : TenMachines.Stops machine ↔ Arith.Inconsistent true
+'FusionOT.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionOT.model : ¬TenMachines.Stops machine ↔ ∃ M, M.Laws true
+'FusionOT.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.runs_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker  OTLiteral OTReplay
+leanchecker  Correspondence OTMatch OTMutation Origin POPWIP Physical Verify
+leanchecker  ArithSyntax Arithmetic Assignment Axes Common Converse Definable Interpret Iteration Maximal ModelAudit Orbit Paths Points PrefixRows RowTruth Storage Tests Transfer Valuation World
+leanchecker  OTFinal

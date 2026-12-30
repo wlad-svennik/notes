@@ -1,0 +1,19 @@
+SOLO172  386602 transitions
+1c10ae16039c47f405c9ba0aa228c466dbd9030699e1a00bb8073bae777e528d  machine.tm
+12553a18ba8af06c2ef92c96e3580dc3839931d2cd02efcbda0857c9a8f5292e  word.txt
+'FusionOT.exact_table' does not depend on any axioms
+'FusionOT.replay' does not depend on any axioms
+'FusionOT.live' does not depend on any axioms
+'FusionOT.residual' depends on axioms: [propext]
+'FusionOT.changed' does not depend on any axioms
+'FusionOT.agrees' does not depend on any axioms
+'FusionOT.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.calculus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionOT.point_algebra : ¬TenMachines.Stops machine ↔ Nonempty Upper.Realization
+'FusionOT.point_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker  OTLiteral OTReplay
+leanchecker  Correspondence OTMatch OTMutation Origin POPWIP Physical Verify
+leanchecker  Algebra Comprehension Conclusion Counters Equivalence Maximal ModelAudit Ordering Points RawModel Simple Upper
+leanchecker  OTFinal

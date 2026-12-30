@@ -1,0 +1,5 @@
+theorem point_algebra : (¬ TenMachines.Stops machine) ↔ Nonempty Upper.Realization :=
+  (not_congr equivalent).trans MeasuredMachine.machine_iff_model
+
+#check point_algebra
+#print axioms point_algebra

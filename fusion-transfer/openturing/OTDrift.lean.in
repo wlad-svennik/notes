@@ -1,0 +1,42 @@
+import OTReplay
+
+namespace FusionOT
+open OpenTuring.Machine.Packed OpenTuring.PartialRun
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+def trapped (s : Configuration) := (s.state = 29 ∨ s.state = 30) ∧ s.right = 0
+
+theorem drift {s : Configuration} (h : trapped s) :
+    ∃ t, step machine s = some t ∧ trapped t ∧ t.left = 2 * s.left := by
+  rcases s with ⟨q,l,r⟩
+  change (q = 29 ∨ q = 30) ∧ r = 0 at h
+  rcases h with ⟨e,rfl⟩
+  rcases e with rfl | rfl
+  · have action : machine.table.lookup (2*29+0%2) = 121 := by decide +kernel
+    have live29 : ¬ machine.workingStates ≤ 29 := by decide
+    refine ⟨⟨30,2*l,0⟩, ?_, ⟨Or.inr rfl,rfl⟩, rfl⟩
+    simp only [step, ite_eq_right live29, action]
+    rfl
+  · have action : machine.table.lookup (2*30+0%2) = 117 := by decide +kernel
+    have live30 : ¬ machine.workingStates ≤ 30 := by decide
+    refine ⟨⟨29,2*l,0⟩, ?_, ⟨Or.inl rfl,rfl⟩, rfl⟩
+    simp only [step, ite_eq_right live30, action]
+    rfl
+
+theorem never_halts : ¬ TenMachines.Stops machine := by
+  rw [residual]
+  rintro ⟨k,t,run,dead⟩
+  have start : trapped checkpoint := ⟨Or.inl rfl,rfl⟩
+  have preserved : ∀ {u v}, trapped u → step machine u = some v → trapped v := by
+    intro u v hu edge
+    obtain ⟨w,hw,good,_⟩ := drift hu
+    rw [hw] at edge
+    exact Option.some.inj edge ▸ good
+  obtain ⟨_,edge,_⟩ := drift (invariant preserved start run)
+  rw [dead] at edge
+  contradiction
+
+#print axioms drift
+#print axioms never_halts
+end FusionOT

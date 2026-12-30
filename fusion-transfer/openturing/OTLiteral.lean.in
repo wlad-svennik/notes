@@ -1,0 +1,19 @@
+module
+public import TenMachines.Files
+
+@[expose] public section
+namespace FusionOT
+open OpenTuring.Machine.Packed
+
+def machine : Machine ⟨8⟩ := Machine.ofLiteral ⟨8⟩ @@N@@
+  @@PACKED@@
+def checkpoint : Configuration := ⟨@@Q@@, @@LEFT@@, @@RIGHT@@⟩
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+theorem exact_table : TenMachines.Exact machine @@N@@ (include_str "machine.tm") := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
+  rfl
+
+#print axioms exact_table
+end FusionOT

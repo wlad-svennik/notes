@@ -1,0 +1,22 @@
+ZF144  391582 transitions
+d0128616b6a3bab15d9658fb4332503a9b58cf722687f36b8a55252730b42be8  machine.tm
+55b4303ec31e5aef73da3d2d7e9437955efdc32c018d5f24866f8b2b6d5cb049  word.txt
+'FusionOT.exact_table' does not depend on any axioms
+'FusionOT.replay' does not depend on any axioms
+'FusionOT.live' does not depend on any axioms
+'FusionOT.residual' depends on axioms: [propext]
+'FusionOT.changed' does not depend on any axioms
+'FusionOT.agrees' does not depend on any axioms
+'FusionOT.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wall.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.calculus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionOT.refutation : TenMachines.Stops machine ↔ ZF150.Inconsistent
+'FusionOT.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionOT.model : ¬TenMachines.Stops machine ↔ ∃ X r, ZF150.Laws r
+'FusionOT.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionOT.runs_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker  OTLiteral OTReplay
+leanchecker  Correspondence OTMatch OTMutation Origin POPWIP Physical Verify
+leanchecker  Assignment Axes Bisim Bundle Codes Common Converse Definable Fields FromMachine Inductive150 Maximal ModelAudit Points Power150 PrefixRows RowTruth Schemas SetValues Small Storage Tables Tests Transfer Valuation World ZFAxioms ZFSyntax
+leanchecker  OTFinal

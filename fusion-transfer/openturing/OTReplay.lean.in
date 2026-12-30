@@ -1,0 +1,22 @@
+module
+public import OTLiteral
+public meta import OTLiteral
+public import OpenTuring.Verification.PackedReplay
+
+@[expose] public section
+namespace FusionOT
+open OpenTuring.Machine.Packed OpenTuring.PartialRun
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+theorem replay : advance (step machine) blank @@STEPS@@ = some checkpoint := by
+  replay_segment 128 balanced
+
+theorem live : checkpoint.state < machine.workingStates := by decide
+theorem residual : TenMachines.Stops machine ↔ Halts (step machine) checkpoint :=
+  halts_iff_of_advance replay
+
+#print axioms replay
+#print axioms live
+#print axioms residual
+end FusionOT

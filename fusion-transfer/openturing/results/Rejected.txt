@@ -1,0 +1,11 @@
+Rejected  434 transitions
+a5240617f6872a02e2c033d49ac7fbe91ed252308ed6e299ca27688081d02322  machine.tm
+'FusionOT.exact_table' does not depend on any axioms
+'FusionOT.replay' does not depend on any axioms
+'FusionOT.live' does not depend on any axioms
+'FusionOT.residual' depends on axioms: [propext]
+'FusionOT.changed' does not depend on any axioms
+'FusionOT.drift' depends on axioms: [propext]
+'FusionOT.never_halts' depends on axioms: [propext]
+leanchecker  OTLiteral OTReplay
+leanchecker  OTDrift OTMutation

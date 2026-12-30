@@ -1,0 +1,29 @@
+import Seed
+import OTMatch
+
+namespace Wall
+open Unary
+set_option maxRecDepth 50000
+set_option maxHeartbeats 5000000
+
+-- The translated tape has no absolute head coordinate. The continuation
+-- works at every origin, so recover only the coordinate of the actual run.
+private theorem restore (s : Boot.Ray)
+    (h : TenMachines.Bridge.embed (NFCS.Binary.erase s) =
+         TenMachines.Bridge.embed (NFCS.Binary.erase (lift start 0))) :
+    ∃ p, s = lift start p :=
+  ⟨s.head, congrArg (fun c : OpenTuring.Machine.Packed.Configuration =>
+    (⟨c.state,s.head,c.left,c.right⟩ : Boot.Ray)) h⟩
+
+theorem seed : ∃ p, Boot.run @@STEPS@@ blank = lift start p := by
+  have h := (TenMachines.Bridge.sameRun FusionOT.agrees ⟨0,0,0⟩
+    (Nat.zero_le _) @@STEPS@@ FusionOT.checkpoint FusionOT.replay).1
+  have e := NFCS.Binary.same_run @@STEPS@@ blank (Nat.zero_le _)
+  rw [Published.trace] at e
+  have target : TenMachines.Bridge.embed (NFCS.Binary.erase (lift start 0)) =
+      FusionOT.checkpoint := by decide +kernel
+  apply restore
+  exact (congrArg TenMachines.Bridge.embed e).trans (h.trans target.symm)
+
+#print axioms seed
+end Wall

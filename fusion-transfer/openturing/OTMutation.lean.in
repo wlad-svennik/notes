@@ -1,0 +1,12 @@
+import OTLiteral
+namespace FusionOT
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+-- Only the first write bit differs in this copy of the table.
+theorem changed : TenMachines.render machine ≠ (include_str "changed.tm") := by
+  rw [exact_table.bytes]
+  decide +kernel
+
+#print axioms changed
+end FusionOT

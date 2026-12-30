@@ -1,0 +1,17 @@
+import Classic
+import OTReplay
+import TenMachines.Bridge
+
+namespace FusionOT
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+theorem agrees : TenMachines.Bridge.Agrees NFCS.Binary.compact machine :=
+  ⟨rfl, by decide +kernel⟩
+
+theorem equivalent : TenMachines.Stops machine ↔ NFCS.Binary.Halts NFCS.Binary.compact ⟨0,0,0⟩ :=
+  (TenMachines.Bridge.blank_equivalence agrees).symm
+
+#print axioms agrees
+#print axioms equivalent
+end FusionOT

@@ -1,0 +1,14 @@
+theorem refutation : TenMachines.Stops machine ↔ @@INCONSISTENT@@ :=
+  equivalent.trans FusionModel.halts_iff_refutation
+
+theorem model : (¬ TenMachines.Stops machine) ↔ @@MODEL@@ :=
+  (not_congr equivalent).trans FusionModel.small_model_iff
+
+theorem runs_forever : ¬ TenMachines.Stops machine :=
+  mt equivalent.mp FusionModel.runs_forever
+
+#check refutation
+#print axioms refutation
+#check model
+#print axioms model
+#print axioms runs_forever
