@@ -1,0 +1,31 @@
+Offline restore test on Linux x86-64 with Lean 4.35.0
+662 distinct module builds across three target closures.
+Each run used a new output directory. No previous LEAN_PATH was set.
+Times exclude one-time archive extraction. The two sibling release
+times also exclude the separate --unpack-only step.
+
+NF+CS 141
+Verified 15728 dependency files
+Verified 15728 cached dependency files
+FirstOrder141: 444/444 modules restored, 0 compiled.
+Kernel replay Check141
+Kernel replay Verified141
+Kernel replay FirstOrder141
+'CS141.stops_iff_nfcs_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS141.file141' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for FirstOrder141
+real	1m58.642s
+nf-bb129
+Verified 15728 cached dependency files
+EndToEnd: 282/282 modules restored, 0 compiled.
+Kernel replay EndToEnd
+'PureMachine.file129' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for EndToEnd
+real	0m47.887s
+nf-axcount-bb134
+Verified 15728 cached dependency files
+EndToEnd: 358/358 modules restored, 0 compiled.
+Kernel replay EndToEnd
+'CountingMachine.file134' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for EndToEnd
+real	0m35.421s

@@ -2,9 +2,13 @@
 
 R. Gutin · 30 December 2026
 
-**Experimental branch.** The [machine](machine.tm) saves one working state over [142](../nf-fiber-bb142/). The Lean proof establishes that it halts on the blank tape exactly when the NF+CS calculus generates code 2. The same criterion holds for the packed OpenTuring machine.
+**Experimental branch.** The [machine](machine.tm) uses one fewer working state than [the preceding release](../nf-fiber-bb142/). Lean and OpenTuring verify the following criterion for the exact 141-state file on a blank tape.
 
-The first-order interpretation uses the previous release's [`Fiber.generated_iff_nfcs_refutation`](../nf-fiber-bb142/proof/Verified142.lean). Its statement refers only to the calculus and the theory. The 141-state proof uses the same `Gate42.Generated` definition. The separate first-order build has not been replayed in full for this branch.
+$$
+M_{141}\downarrow \iff \mathrm{NF}+\mathrm{CS}\vdash\bot .
+$$
+
+[The combined theorem](proof/FirstOrder141.lean) connects the packed OpenTuring table to the first-order theory. The proof factors through `Gate42.Generated 2`. The [first-order replay](first-order.log) checks both directions with Lean 4.35.0 and `leanchecker`. The only axioms reported for the final theorems are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## What saves the state
 
@@ -31,6 +35,7 @@ The [rank argument](proof/RankEpoch.lean) proves that the search reaches encodin
 | [`CountingMachine141.literal_program`](proof/Numerical141.lean) | Controller closure, both simulation directions and script coverage |
 | [`CS141.verified`](proof/Bridge141.lean) | OpenTuring's exact table, startup and agreement with the other semantics at every run length |
 | [`CS141.stops_iff_generated`](proof/Check141.lean) | OpenTuring halts if and only if the calculus generates code 2 |
+| [`CS141.file141`](proof/FirstOrder141.lean) | Exact OpenTuring table, halting iff first-order NF+CS proves a contradiction, and nonhalting iff NF+CS is consistent |
 
 The only halting row is `44 0 0 L 141`. Accessibility refers to the transition graph. The proof leaves the actual outcome of the blank run open.
 
@@ -47,7 +52,7 @@ python3 -B reproduce.py --jobs 4 --out build
 
 This reconstructs the binary table, regenerates the controller, checks the Lean and OpenTuring proofs, and runs kernel replay on the principal modules. Add `--clean` for an independent source build. [The replay log](replay.log) records the checks. The four OpenTuring modules and [MIT license](OpenTuring/LICENSE) are from [James Chang's OpenTuring](https://github.com/jamesyc/OpenTuring/tree/a7c69d95ed063587a2d5d934a70c5a40b7faa0a6). The renderer and replay follow the [134-state NF+AxCount adapter](../nf-axcount-bb134/replay/openturing134).
 
-The optional first-order target uses the support archive, pinned dependencies and model constructions of the preceding release. Its first build can take hours. Subsequent runs use the same [incremental cache](#reusing-the-lean-build) as the machine check. Use `--unpack-only` to inspect the generated sources or `--prepared` with the dependencies already on `LEAN_PATH`.
+The full first-order target uses the support archive, pinned dependencies and model constructions of the preceding release. Its first build can take hours. Subsequent runs use the same [incremental cache](#reusing-the-lean-build) as the machine check. Use `--unpack-only` to inspect the generated sources or `--prepared` with the dependencies already on `LEAN_PATH`.
 
 ```sh
 python3 -B full.py --jobs 2 --out full-build
@@ -55,15 +60,26 @@ python3 -B full.py --jobs 2 --out full-build
 
 ## Reusing the Lean build
 
+The [restore test](restore.log) used 662 distinct compiled modules across all three releases, plus their pinned dependencies. Each new output directory required zero compilations.
+
+| Theory | Working states | Modules restored | Time including kernel replay |
+| --- | ---: | ---: | ---: |
+| NF | 129 | 282 of 282 | 48 s |
+| NF+AxCount | 134 | 358 of 358 | 35 s |
+| NF+CS | 141 | 444 of 444 | 119 s |
+
+These timings exclude one-time cache extraction and the two sibling source unpacking steps. They describe one run on Linux x86-64. The module counts overlap.
+
 The two scripts save each successfully compiled module as soon as it finishes. On the next run choose a fresh output directory. A build interrupted halfway through can reuse the completed work. Set `NF_LEAN_CACHE` to change the shared cache directory. The default is `$XDG_CACHE_HOME/nf-lean`, normally `~/.cache/nf-lean`. Keep the cache outside the source and output trees.
 
 Each key covers the exact Lean version and platform, the module name, source, compiler flags, literal files such as `machine.tm`, and the keys of the modules it imports. For external imports the key also covers the pinned package manifests, import order and checksums of the compiled dependencies. Both scripts check file digests and run `leanchecker` on the endpoints even on a cache hit. The cache stores private and server objects, intermediate representation files and build logs alongside the main Lean objects.
 
-Only restore an archive from a trusted build. A checksum can detect damage but cannot certify a third-party binary. An archive containing `nf-lean/v1/` can be unpacked into an empty directory with the following commands, run from the release directory.
+Only restore an archive from a trusted build. A checksum can detect damage but cannot certify a third-party binary. To use the private Linux x86-64 checkpoint with Lean 4.35.0, run the following commands from the release directory. Choose an empty restore directory. The cache contains the precompiled Mathlib dependencies and works offline.
 
 ```sh
 mkdir -p ../restored
 tar --zstd -xf /path/to/NFLean435-Cache.tar.zst -C ../restored
+bash ../restored/nf-lean/restore.sh
 export NF_LEAN_CACHE="$(cd ../restored/nf-lean && pwd)"
 python3 -B full.py --jobs 2 --out restored-build
 ```
