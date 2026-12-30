@@ -19,7 +19,9 @@ listed theory proves a contradiction. All counts exclude the halt state.
 | --- | ---: | --- |
 | [Pure NF](nf-bb129/) | [129](nf-bb129/machine.tm) | Lean verified [the exact table and both directions](nf-bb129/proof/EndToEnd.lean). |
 | [NF + full Rosser Axiom of Counting (AxCount)](nf-axcount-bb134/) | [134](nf-axcount-bb134/machine.tm) | [Lean](nf-axcount-bb134/proof/EndToEnd.lean) and [OpenTuring](nf-axcount-bb134/replay/openturing134/Verified134.lean) verify the blank-tape equivalence. |
-| [NF + full Cantorian Sets (CS)](nf-fiber-bb142/) | [142](nf-fiber-bb142/machine.tm) | Lean verified the [blank-tape equivalence](nf-fiber-bb142/proof/Verified142.lean) and the [finite Mahlo transfer](nf-fiber-bb142/proof/FiniteMahlo142.lean). |
+| [NF + full Cantorian Sets (CS)](nf-fiber-bb141/) | [141](nf-fiber-bb141/machine.tm) | [Lean and OpenTuring](nf-fiber-bb141/proof/FirstOrder141.lean) verify the exact table and the blank-tape equivalence. |
+
+The [141-state CS machine](nf-fiber-bb141/) decodes one field per command and stores the rank in register R. A change to the reset path lets startup reuse state 125, saving one working state over the [142-state release](nf-fiber-bb142/). The [verification log](nf-fiber-bb141/first-order.log) records the kernel checks.
 
 The [134-state Counting machine](nf-axcount-bb134/) saves one state over the [135-state release](nf-axcount-bb135/). A [change to the generator equation](nf-axcount-bb134/Calculus.md) lets the decoder share more of its program. The [search and replay instructions](nf-axcount-bb134/replay/) reproduce the machine from the earlier layout.
 
@@ -28,8 +30,8 @@ The [OpenTuring proofs for ten machines](openturing-machines/) verify a one-row 
 The [137-state Counting variant](nf-axcount-bb137/) uses a reversed test and a shorter program.
 The earlier [138-state Counting machine](nf-axcount-bb138/) includes a Lean and Nanoda certificate.
 
-The [142-state table](nf-fiber-bb142/), the [143-state table](nf-fiber-bb143/), the [144-state table](nf-fiber-bb144/), the [145-state table](nf-fiber-bb145/), the [146-state table](nf-fiber-bb146/) and the two earlier [147-state tables](nf-cs-bb147/) halt exactly when, for some natural number *n*,
-ZFC plus the existence of an *n*-Mahlo cardinal proves a contradiction.
+The [141-state table](nf-fiber-bb141/), the [142-state table](nf-fiber-bb142/), the [143-state table](nf-fiber-bb143/), the [144-state table](nf-fiber-bb144/), the [145-state table](nf-fiber-bb145/), the [146-state table](nf-fiber-bb146/) and the two earlier [147-state tables](nf-cs-bb147/) halt exactly when, for some natural number *n*,
+ZFC plus the existence of an *n*-Mahlo cardinal proves a contradiction. For 141 states this follows by combining the blank-tape equivalence with the [finite Mahlo transfer for 142 states](nf-fiber-bb142/proof/FiniteMahlo142.lean).
 
 The [14 December numerical transfer paper](nf-efa-bounds-20261214/NF_EFA_numerical_bounds.md)
 covers NF 130, NF+AxCount 141 and NF+CS 149. Its [Lean supplement](nf-efa-bounds-20261214/formal/)

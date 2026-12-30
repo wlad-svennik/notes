@@ -1,0 +1,162 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+OpenTuring/LICENSE: OK
+OpenTuring/Machine/PartialRun.lean: OK
+OpenTuring/Machine/Packed.lean: OK
+OpenTuring/Machine/Packed/Format.lean: OK
+OpenTuring/Verification/PackedReplay.lean: OK
+Unused slots [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 1978, 2048, 2049, 2050]
+Literal
+OpenTuring.Machine.Packed.Format
+Words
+Rising
+OpenTuring.Machine.PartialRun
+BinaryTM
+Cascade
+Correct
+RisingQuot
+Boot
+Crossing142
+OpenTuring.Machine.Packed
+Convert
+Chain145
+Fresh
+Published
+Compose
+Literal141
+Unary
+Retrieve
+Cursor
+OpenTuring.Verification.PackedReplay
+Local
+Exact141
+Bridge
+Letters
+Startup
+Micro
+Blocks
+Move
+Route
+Replay141
+Pair
+Unpair
+Emitter
+Duple
+Progress
+Classic
+Reentry
+CascadeWord
+Projection
+File
+Tiles
+Scanner
+CascadeProof
+Quartic
+CascadeCanon
+Graph
+CascadeSelector
+Image
+Trace
+Range
+Ops
+Raw
+Slice00
+Slice01
+Slice03
+Position141
+Serialize
+Slice02
+Slice04
+Slice07
+Slice06
+Slice08
+Slice05
+Slice09
+Slice11
+Slice12
+Slice14
+Slice16
+RankReset
+Compare
+Count
+Enter141
+Loose
+Slice13
+Formula
+Bridge141
+Slice10
+Head141
+LooseRetrieve
+LooseBridge
+LooseRaw
+Covers
+Weak143
+Gate42
+FiberRows
+ArgZero
+FiberLogic
+SharedWord
+PackReader
+FiberModel
+Port133
+Actions133
+Compile133
+March133
+Bands133
+Batch
+Carry133
+Store133
+Budget142
+TinyCache142
+Slice15
+Shift142
+RankOps
+Closed
+RankObserve
+RankSweep
+RankPad
+RankPlay
+RankBuild
+RankPort
+RankLock
+RankDispatch
+RankGuard
+RankCross
+RankEpoch
+RankReady
+RankTransfer
+RankBridge
+Numerical141
+Early141
+Check141
+Compiled 123 modules
+Kernel replay Classic
+Kernel replay RankTransfer
+Kernel replay RankBridge
+Kernel replay Enter141
+Kernel replay Closed
+Kernel replay Numerical141
+Kernel replay Early141
+Kernel replay Exact141
+Kernel replay Replay141
+Kernel replay Position141
+Kernel replay Bridge141
+Kernel replay Head141
+Kernel replay Check141
+'CountingMachine141.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine141.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'CountingMachine141.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CompactCS.packReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.nonhalt_of_reader_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.system_of_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.transfer141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.early141' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'CS141.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS141.signed_startup' depends on axioms: [propext, Quot.sound]
+'CS141.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS141.stops_iff_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber.early141' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean and OpenTuring machine checks passed.
