@@ -15,7 +15,7 @@
 \fancyhead[L]{\small\scshape Random partial Boolean matrices}
 \fancyhead[R]{\small R. Gutin}
 \fancyfoot[C]{\small\thepage}
-\ifpublicdraft\fancyfoot[L]{\footnotesize\color{accent}Research draft \quad 30 December 2026}\fi
+\ifpublicdraft\fancyfoot[L]{\footnotesize\color{accent}Research draft 2 \quad 30 December 2026}\fi
 \renewcommand{\headrulewidth}{.3pt}
 \setlength{\parindent}{1.3em}
 \setlength{\emergencystretch}{1.8em}
@@ -42,7 +42,7 @@
 \thispagestyle{plain}
 \begin{center}
 \ifpublicdraft
-{\small\color{accent}\scshape Research draft for comment \quad$\cdot$\quad Not peer reviewed}\par\medskip
+{\small\color{accent}\scshape Research draft 2 for comment \quad$\cdot$\quad Not peer reviewed}\par\medskip
 \fi
 {\LARGE\bfseries Sharp thresholds and resilience for\\[3pt] random partial Boolean matrices\par}
 \bigskip
@@ -51,7 +51,7 @@
 30 December 2026
 \end{center}
 \begin{abstract}
-Independently prescribe each entry of an $n\times n$ matrix to be zero with probability $q$, one with probability $\pi$, and otherwise leave it free. Let $T$ be the minimum Boolean rank over its completions. Put $\ell=\ln(n\pi)$ and $A=(\ln 2)^2$. Suppose $\ell/\ln\ln n\to\infty$ and $q\ell\to\gamma$. The ratio $T/n$ converges in probability to $\min\{1,\gamma/A\}$. For $\gamma>A$, with high probability $T=n$ and every minimum rectangle cover consists entirely of row stars or entirely of column stars. Lowering the rank and destroying this rigidity both require $(n\pi)^{1-A/\gamma+o(1)}$ erasures. At $q=A/\ell$ we prove a rank deficit of at least a constant times $n/\ell$ by a second moment argument on affine lines. The rigidity proof counts disjoint local obstructions even when a cover uses almost $n$ row supports.
+Independently prescribe each entry of an $n\times n$ matrix to be zero with probability $q$, one with probability $\pi$, and otherwise leave it free. Let $T$ be the minimum Boolean rank over its completions. Put $\ell=\ln(n\pi)$ and $A=(\ln 2)^2$. Suppose $\ell/\ln\ln n\to\infty$ and $q\ell\to\gamma$. The ratio $T/n$ converges in probability to $\min\{1,\gamma/A\}$. For $\gamma>A$, with high probability $T=n$ and every minimum rectangle cover consists entirely of row stars or entirely of column stars. Lowering the rank and destroying this rigidity both require $(n\pi)^{1-A/\gamma+o(1)}$ erasures. At $q=A/\ell$ we show that $n-T=\Theta(n\ln\ln n/\ell)$ with high probability. We obtain the saving by stopping a random row colouring early and covering the missed ones in groups selected from matchings.
 \end{abstract}
 \noindent{\small\textbf{Keywords.} Boolean rank, random matrices, rectangle covers, resilience, group testing.}
 
@@ -100,15 +100,16 @@ There are absolute constants $c,C>0$ such that the following hold with high prob
 \end{enumerate}
 \end{thm}
 
-\begin{cor}[The central choice]\label{central}
-Suppose $\ell/\ln L\to\infty$ and $q=A/\ell$. For absolute $c_1,C_1>0$, with high probability
+\begin{cor}[Rank deficit at the critical choice]\label{central}
+Suppose $\ell/\ln L\to\infty$ and $q=A/\ell$. With high probability,
 \[
-              c_1\frac n\ell \le n-T\le C_1\frac{n\ln L}{\ell}.
+       (1-o(1))\frac{n\ln L}{\ell}
+       \ \le\ n-T\ \le\ 16\frac{n\ln L}{\ell}.
 \]
-In particular $T<n$ even though $T/n\wh1$.
+Thus $n-T=\Theta(n\ln\ln n/\ell)$ with high probability, even though $T/n\wh1$.
 \end{cor}
 
-The condition $q\ell\to A$ by itself does not determine exact rank. For example, take $\pi=n^{-1/2}$. The choice $q=A/\ell$ gives $F=1$, whereas $q=A/(\ell-16\ln L)$ gives $F=L^{16}$ and forces canonical covers. The constants in Theorem~\ref{window} leave a gap within the scale $\ell-A/q=O(\ln\ln n)$.
+The condition $q\ell\to A$ by itself does not determine exact rank. For example, take $\pi=n^{-1/2}$. The choice $q=A/\ell$ gives $F=1$ and a saving of order $n\ln\ln n/\ln n$, whereas $q=A/(\ell-16\ln L)$ gives $F=L^{16}$ and forces canonical covers. The constants in Theorem~\ref{window} leave a gap within the scale $\ell-A/q=O(\ln\ln n)$.
 
 \begin{example}\label{power}
 If $\pi=n^{\theta-1+o(1)}$, $0<\theta\le1$, and $q=c/\ln n$ with $c\theta>A$, both distances are $n^{\theta-A/c+o(1)}$ with high probability. For the sample $\pi=(\ln n)^{-2}$ and $q=1/\ln n$, the exponent is $1-(\ln2)^2=0.519546\ldots$. In the fully specified model $\pi=1-q$, the choice $q=A/\ln n$ gives $F=1-q$, so Theorem~\ref{window}(i) applies.
@@ -127,12 +128,16 @@ The closest antecedents are Zhang's preprint~\cite{Z} on the completion question
 \item The \srcA{441-L474}{full-rank argument in file 02} and the \srcB{114-L145}{prime-certificate argument in file 07} of~\cite{V} give exact rank and rigidity for large constants. Their sample has $q=1024/(\theta L)$ and $\pi=n^{\theta-1}/4$ for $0<\theta<1$. The \srcB{150-L174}{resilience argument in file 07} permits $n^\xi$ erasures for any fixed $\xi<1$ by choosing the sampling parameters accordingly. Its dense result gives linear resilience at fair density. At that density our exponent alone is weaker. Our statements locate the sharp leading constant for rigidity and give matching exponents at the given sampling probabilities.
 \end{itemize}
 
+At $q=A/\ell$ the upper bound on the \emph{deficit} is a quantitative refinement of the obstruction in~\cite[Section~3]{Z} and \srcA{568-L576}{file 02} of~\cite{V}. The other direction requires a cover that saves rectangles. We adapt Zhang's colouring and use a matching to group the missed ones. The compatibility graph on a matching occurs in Pourmoradnasseri and Theis~\cite[Section~5.3]{PT}. They seek a cross-free submatching, whereas we seek entries that fit into one legal rectangle. We use the greedy argument of Alon, Krivelevich and Sudakov~\cite[proof of Corollary~2.2]{AKS} and its application to matchings by Alon et al.~\cite[proof of Lemma~4.12]{ACD}. Sarkar and Colbourn~\cite{SC} likewise colour conflicts among uncovered interactions in a covering array construction.
+
 The probability calculation is related to the event that an item is disguised in every pool containing it. See Agarwal, Jaggi and Mazumdar~\cite{AJM}, Aldridge~\cite[Lemma~4]{Ald}, Coja-Oghlan, Gebhard, Hahn-Klimroth and Loick~\cite[Section~3]{CO} and Bay, Scarlett and Price~\cite{BSP}. Here a cover can be chosen after seeing all entries. We therefore need a simultaneous assertion over possible families of pools on both axes.
 
 \subsection{Proof strategy}
 Suppose $n-1$ rectangles are specified by their row sets, leaving the column sets unrestricted. A single uncovered row may suffice to refute the proposed cover, but a union bound over all $n-1$ row sets spends far too much on this event. The earlier archive already counts lists local to a row. Our argument selects several disjoint local lists and records them together with the few sets on the other axis. Testing only columns untouched by the latter sets makes the cost of the record proportional, up to logarithmic factors, to the number of selected rows. The same tests survive adversarial erasures.
 
-For the reverse bound we use a family of affine lines on a small grid of rows. The lines through a point have disjoint sets of other points. At the critical scale a predetermined grid may fail. We estimate correlations between overlapping copies of the grid to find many disjoint copies on which all required cells are covered.
+For Theorem~\ref{window} we use affine lines on a small grid of rows. Lines through a point have disjoint sets of other points. Estimating correlations between overlapping grids lets us find many disjoint grids on which every required cell is covered.
+
+For Corollary~\ref{central} we colour all rows. Stopping early saves about $n\ln L/\ell$ rectangles but may leave as many as $2nL$ ones uncovered. A density bound that holds for every large square submatrix allows us to cover these ones with only $O(n/\ell)$ more rectangles, however the colouring was chosen.
 
 \section{Lower bounds from local tests}\label{lower}
 In this section fix $\kappa>0$ and suppose $\kappa/L\le q<1$. Define
@@ -341,43 +346,98 @@ Now choose $c_2\le1/(2B)$. Then $m=O(L^2\sqrt n)=o(n)$. The events of finding a 
 \end{proof}
 
 \section{Consequences}\label{concl}
+\subsection{The transition and the limiting rank}
 \begin{proof}[Proof of Theorem~\ref{window}]
 For $q=1$ we have $\pi=0$ and the assertions are immediate. Part (i) follows from Propositions~\ref{up} and~\ref{saving}. If $F\ge L^{16}$, then $q>A/L$ for large $n$, since $\mu\le n$. Apply Proposition~\ref{lowerprop} with $\kappa=A/2$ and Proposition~\ref{up} to get (ii). In this range (iii) follows by taking logarithms. For $F<L^{16}$, both $\ln(1+F)$ and $\ln(1+\Dr)$ are $O(\ln L)$ by Proposition~\ref{up}, and $0\le\Ds\le\Dr$.
+\end{proof}
+
+The following Boolean version of Zhang's colouring argument~\cite[Lemma~3]{Z} will be used twice. Only prescribed zeros can prevent a colour class from covering a given one.
+
+\begin{lem}[Row colouring]\label{colour}
+Let a partial matrix have $N$ prescribed ones and at most $z$ prescribed zeros in any column. For $b=\lceil z/\lambda\rceil+1$ and each positive integer $m$, some family of at most $bm$ legal rectangles misses at most $N2^{-m}$ prescribed ones.
+\end{lem}
+\begin{proof}
+If $z=0$ one rectangle suffices. Otherwise colour the rows independently and uniformly with $b$ colours in each of $m$ independent rounds. Pair each colour class with the set of all columns in which its rows contain no zero, omitting empty rectangles. In one round a given one is covered with probability at least
+\[
+ (1-1/b)^z\ge \exp(-z/(b-1))\ge 1/2,
+\]
+since the rows with a zero in its column must avoid its colour. The expected number of misses is at most $N2^{-m}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
 For the lower bound on the ratio assume $\gamma>0$ and fix $0<\alpha<\min(1,\gamma/A)$. We have $q\ge\kappa/L$ for some fixed $\kappa>0$ since $\ell\le L$ and $q\ell$ is bounded away from zero. Moreover $\ln F_\alpha=\ell-\alpha A/q$ is at least a positive constant times $\ell$ for large $n$, so $F_\alpha\ge L^{16}$. Thus $T>\alpha n$ with high probability.
 
-For the upper bound $T\le n$ suffices if $\gamma\ge A$. Otherwise use a Boolean version of the colouring argument in~\cite[Lemma~3]{Z}. With high probability the largest column zero count $z$ is at most $nq+O(\sqrt{n L})$ and the number of required ones is at most $2n\mu$, by the usual binomial bounds. Condition on such a matrix. If $z=0$, one rectangle suffices. Otherwise colour rows independently and uniformly with
+For the upper bound $T\le n$ suffices if $\gamma\ge A$. Otherwise, by binomial tail bounds, with high probability the largest column zero count $z$ is at most $nq+O(\sqrt{nL})$ and the number of prescribed ones is at most $2n\mu$. Apply Lemma~\ref{colour} with $m=\lceil(\ell+\ln\ell)/\lambda\rceil$. There are at most $2n/\ell$ misses. Repairing them singly gives
 \[
-      b=\lceil z/\lambda\rceil+1\quad\text{colours in each of}\quad
-      m=\left\lceil(\ell+\ln\ell)/\lambda\right\rceil
-      \quad\text{independent rounds}.
+       T\le bm+2n/\ell\le(\gamma/A+o(1))n,
 \]
-For each colour take the rectangle on its rows and all compatible columns. The probability of covering a fixed required one in one round is at least $(1-1/b)^z\ge\exp(-z/(b-1))\ge1/2$. Only rows prescribed zero in the same column must avoid its colour. Some outcome misses at most $2n\mu\,2^{-m}\le2n/\ell$ ones. Repair them singly to obtain
-\[
-               T\le bm+2n/\ell\le(\gamma/A+o(1))n.
-\]
-This also handles $\gamma=0$.
+since $\ell\le L$ and $q\ell\to\gamma$. This also handles $\gamma=0$.
 
 For $\gamma>A$, we have $\ln F/\ell\to1-A/\gamma>0$. In particular $F\ge L^{16}$ eventually, so $\Ds>0$ with high probability. Divide Theorem~\ref{window}(iii) by $\ell$.
 \end{proof}
 
+\subsection{The rank deficit at the critical choice}\label{critproof}
+Call two prescribed ones \emph{compatible} if neither of their two cross entries is a prescribed zero. Every nonempty pairwise compatible family lies in a legal rectangle. Indeed, every entry in the product of its row and column sets is either a member of the family or a cross entry. A \emph{matching} is a set of entries with distinct rows and distinct columns.
+
+\begin{lem}[Covering the missed entries]\label{repair}
+Suppose $A/L\le q\le 1/10$ and put $k=\lfloor L/(80q)\rfloor$. With high probability, every subset $U$ of the prescribed ones can be covered by at most
+\[
+                         |U|/k+2\sqrt n
+\]
+legal rectangles, even if $U$ is chosen after seeing the matrix.
+\end{lem}
+\begin{proof}
+With high probability, every square submatrix of order $s\ge n^{1/4}$ contains at most $2qs^2$ prescribed zeros. Indeed, a binomial upper-tail bound and a union bound give failure probability at most
+\[
+ \sum_{s=\lceil n^{1/4}\rceil}^{n} n^{2s}\exp(-qs^2/3)=o(1),
+\]
+since $qn^{1/4}/L\to\infty$. Fix any matrix satisfying this condition.
+
+Take a matching of at least $\sqrt n$ entries of $U$, if one exists. Form a graph on the matched entries by joining incompatible pairs. Any $s\ge n^{1/4}$ vertices induce at most $2qs^2$ edges. In fact, every edge has a zero witness in the corresponding $s\times s$ submatrix, and each zero witnesses at most one pair because the entries form a matching.
+
+Select a vertex of minimum degree, remove it and its neighbours, and repeat on the remaining graph. As long as $s\ge n^{1/4}$, the minimum degree is at most $4qs$, so at least $(1-5q)s$ vertices remain, using $qs\ge1$ for large $n$. After any $j\le k$ steps the inductive lower bound on the number remaining is
+\[
+ \sqrt n(1-5q)^j\ge\sqrt n\,e^{-10qk}\ge n^{3/8},
+\]
+using $5q\le1/2$. Thus all $k$ steps are possible and the selected entries are pairwise compatible.
+
+Cover these $k$ entries by one rectangle and remove them from $U$. Repeat while a matching of size at least $\sqrt n$ exists. This uses at most $|U|/k$ rectangles, with $|U|$ measured initially. Finally, the endpoints of a maximal matching in the remaining set meet every remaining entry. Fewer than $2\sqrt n$ row and column stars therefore suffice.
+\end{proof}
+
 \begin{proof}[Proof of Corollary~\ref{central}]
-Here $F=1$ and $q=A/\ell\ge A/L$. Proposition~\ref{saving} gives $n-T=\Omega(n/\ell)$. Take $\alpha=1-16\ln L/\ell$. Eventually $0<\alpha\le1-1/L$, and $F_\alpha=L^{16}$. Proposition~\ref{lowerprop}(i) gives the upper bound.
+For the upper bound on the deficit take $\alpha=1-16\ln L/\ell$. Eventually $0<\alpha\le 1-1/L$ since $\ell/\ln L\to\infty$ and $\ell\le L$. We have $q=A/\ell\ge A/L$ and
+\[
+             F_\alpha=\mu e^{-\alpha A/q}=e^{(1-\alpha)\ell}=L^{16}.
+\]
+Proposition~\ref{lowerprop}(i) with $\kappa=A$ gives $T>\alpha n$ with high probability.
+
+For the saving, work on the intersection of the event in Lemma~\ref{repair} and the two binomial bounds used in the proof of Theorem~\ref{main}. This event has probability tending to one since $q\to0$. Apply Lemma~\ref{colour} with
+\[
+           b=\lceil z/\lambda\rceil+1,\qquad
+           m=\lceil(\ell-\ln L)/\lambda\rceil .
+\]
+The number of missed ones is at most $2n\mu\,2^{-m}\le 2nL$. The initial rectangles cost at most
+\[
+ \begin{aligned}
+ bm &\le \frac{nq}{A}(\ell-\ln L)+O(nq+\ell\sqrt{nL}+\ell)\\
+    &= n-\frac{n\ln L}{\ell}+O(n/\ell),
+ \end{aligned}
+\]
+where $\ell\le L$ implies $\ell\sqrt{nL}=o(n/\ell)$. Lemma~\ref{repair} covers all misses with at most $2nL/k+2\sqrt n=O(nq)=O(n/\ell)$ further rectangles. Thus $n-T\ge(n/\ell)(\ln L-O(1))$, as required.
 \end{proof}
 
 \subsection*{Further questions}
-The estimates leave open the transition between $F$ of order $\ln n$ and $F=(\ln n)^{16}$. The first scale arises from searching among row subsets. The second is a sufficient condition from counting short sides and extracting disjoint tests. It would be useful to determine whether there is a constant $c_*$ for which the transition occurs at $F\sim c_*\ln n$, even just for complete matrices. At $q=A/\ell$ it is also open from these bounds whether the factor $\ln\ln n$ in Corollary~\ref{central} can be removed.
+For $q=A/\ell$, does $(n-T)\ell/(n\ln L)$ converge in probability to a universal constant? Corollary~\ref{central} places any such constant in $[1,16]$. A separate question is where exact rank first becomes typical between $F=cL$ and $F=L^{16}$. Is there a constant $c_*$ giving a transition at $F\sim c_*\ln n$, even for complete matrices?
 
 \section*{Acknowledgements and disclosures}
-OpenAI's ChatGPT (Codex) was used extensively in developing the arguments, including the disjoint tests, the erasure estimates and the affine-grid second moment, in searching the literature and checking calculations, and in drafting the manuscript. The distinction between the signed preprint~\cite{Z} and the separately archived notes~\cite{V} is intentional.
+OpenAI's ChatGPT (Codex) was used extensively to develop the proofs, search the literature, check calculations and draft the manuscript. Its contributions include the disjoint tests, erasure estimates, affine-grid second moment and matching argument.
 \ifpublicdraft
-This is a working draft. The mathematical arguments are offered for scrutiny and have not been peer reviewed.
+This draft has not been peer reviewed.
 \fi
 
 \smallskip\noindent\textbf{Data availability.} This theoretical work uses no empirical data.
 
+\clearpage
 \begin{thebibliography}{99}
 \small
 \bibitem{AJM}
@@ -391,6 +451,18 @@ M. Aldridge,
 \emph{Individual testing is optimal for nonadaptive group testing in the linear regime},
 IEEE Trans. Inform. Theory \textbf{65} (2019), no.~4, 2058--2061.
 \doi{10.1109/TIT.2018.2873136}.
+
+\bibitem{ACD}
+N. Alon, J. D. Cohen, B. Dey, T. Griffiths, S. Musslick, K. \"Ozcimder,
+D. Reichman, I. Shinkar and T. Wagner,
+\emph{A graph-theoretic approach to multitasking},
+\arxiv{1611.02400v2} (2017), pp.~17--18.
+
+\bibitem{AKS}
+N. Alon, M. Krivelevich and B. Sudakov,
+\emph{List coloring of random and pseudo-random graphs},
+Combinatorica \textbf{19} (1999), no.~4, 453--472.
+\doi{10.1007/s004939970001}.
 
 \bibitem{BSP}
 W. H. Bay, J. Scarlett and E. Price,
@@ -434,6 +506,12 @@ M. Pourmoradnasseri and D. O. Theis,
 Electron. J. Combin. \textbf{24} (2017), no.~2, Paper P2.37.
 \doi{10.37236/5576}.
 
+\bibitem{SC}
+K. Sarkar and C. J. Colbourn,
+\emph{Two-stage algorithms for covering array construction},
+J. Combin. Des. \textbf{27} (2019), no.~8, 475--505.
+\doi{10.1002/jcd.21657}. See also \arxiv{1606.06730}, Section~3.3.
+
 \bibitem{Sh}
 Y. Shitov, \emph{Almost all Boolean matrices are prime},
 preprint, 19 December 2024. \doi{10.13140/RG.2.2.28902.33603}.
@@ -455,7 +533,7 @@ VonEquinox/Math, \emph{Research archive on nonnegative matrix completion, Questi
 (descriptive title, in Chinese), GitHub, 29 November 2026,
 \href{https://github.com/VonEquinox/Math/commit/75d8b5687eed44c1148b98677de04fe5ddc1c539}{commit 75d8b5687eed}.
 See \srcA{441-L474}{02-q4-asymptotic.md, lines 441--474} and
-\srcA{543-L578}{543--578}, and \srcB{114-L172}{07-treewidth.md, lines 114--172}.
+\srcA{543-L578}{543--578}, and \srcB{114-L174}{07-treewidth.md, lines 114--174}.
 The links identify the archived revision.
 
 \bibitem{Z}
