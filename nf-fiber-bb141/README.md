@@ -45,12 +45,41 @@ sha256sum -c SHA256SUMS
 python3 -B reproduce.py --jobs 4 --out build
 ```
 
-This reconstructs the binary table, regenerates the controller, checks the Lean and OpenTuring proofs from source, and runs kernel replay on the principal modules. [The replay log](replay.log) records the checks. The four OpenTuring modules and [MIT license](OpenTuring/LICENSE) are from [James Chang's OpenTuring](https://github.com/jamesyc/OpenTuring/tree/a7c69d95ed063587a2d5d934a70c5a40b7faa0a6). The renderer and replay follow the [134-state NF+AxCount adapter](../nf-axcount-bb134/replay/openturing134).
+This reconstructs the binary table, regenerates the controller, checks the Lean and OpenTuring proofs, and runs kernel replay on the principal modules. Add `--clean` for an independent source build. [The replay log](replay.log) records the checks. The four OpenTuring modules and [MIT license](OpenTuring/LICENSE) are from [James Chang's OpenTuring](https://github.com/jamesyc/OpenTuring/tree/a7c69d95ed063587a2d5d934a70c5a40b7faa0a6). The renderer and replay follow the [134-state NF+AxCount adapter](../nf-axcount-bb134/replay/openturing134).
 
-The optional first-order target uses the support archive, pinned dependencies and model constructions of the preceding release. It can take hours. Use `--unpack-only` to inspect the generated sources or `--prepared` with the dependencies already on `LEAN_PATH`.
+The optional first-order target uses the support archive, pinned dependencies and model constructions of the preceding release. Its first build can take hours. Subsequent runs use the same [incremental cache](#reusing-the-lean-build) as the machine check. Use `--unpack-only` to inspect the generated sources or `--prepared` with the dependencies already on `LEAN_PATH`.
 
 ```sh
 python3 -B full.py --jobs 2 --out full-build
+```
+
+## Reusing the Lean build
+
+The two scripts save each successfully compiled module as soon as it finishes. On the next run choose a fresh output directory. A build interrupted halfway through can reuse the completed work. Set `NF_LEAN_CACHE` to change the shared cache directory. The default is `$XDG_CACHE_HOME/nf-lean`, normally `~/.cache/nf-lean`. Keep the cache outside the source and output trees.
+
+Each key covers the exact Lean version and platform, the module name, source, compiler flags, literal files such as `machine.tm`, and the keys of the modules it imports. For external imports the key also covers the pinned package manifests, import order and checksums of the compiled dependencies. Both scripts check file digests and run `leanchecker` on the endpoints even on a cache hit. The cache stores private and server objects, intermediate representation files and build logs alongside the main Lean objects.
+
+Only restore an archive from a trusted build. A checksum can detect damage but cannot certify a third-party binary. An archive containing `nf-lean/v1/` can be unpacked into an empty directory with the following commands, run from the release directory.
+
+```sh
+mkdir -p ../restored
+tar --zstd -xf /path/to/NFLean435-Cache.tar.zst -C ../restored
+export NF_LEAN_CACHE="$(cd ../restored/nf-lean && pwd)"
+python3 -B full.py --jobs 2 --out restored-build
+```
+
+For a source-only audit use `--clean` with either command. The full clean build uses Lake's standard pinned dependency download. To test file and flag changes, rollback, and detection of damaged objects, run `python3 -B test_cache.py`.
+
+### NF and NF+AxCount
+
+Run these commands from this release directory to use the cache with the two sibling releases. Choose a fresh directory for each run. Use `Numerical` instead of `EndToEnd` for a check of the machine without the model theory.
+
+```sh
+for release in nf-bb129 nf-axcount-bb134
+do
+  python3 -B "../$release/reproduce.py" --unpack-only --out "$release-build"
+  python3 -B lean_cache.py "$release-build/NF_CS_Full_Lean" EndToEnd --jobs 2
+done
 ```
 
 The machine construction is by R. Gutin. The companion work on NF and NFU is by R. Gutin and E. Glazer. AI assistance was used for construction and verification.

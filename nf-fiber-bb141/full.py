@@ -2,13 +2,13 @@
 from pathlib import Path
 import argparse
 import hashlib
-import os
 import shutil
 import subprocess
 import sys
 import zipfile
 
 from prepare import BASE, ROOT, prepare
+from lean_cache import replay
 
 
 def digest(path):
@@ -34,6 +34,8 @@ def materialize(out):
     for p in (BASE/'tower').glob('*.lean'):
         shutil.copyfile(p,src/p.name)
     prepare(src)
+    subprocess.run(['sha256sum','-c','OpenTuring.sha256'],cwd=ROOT,check=True)
+    shutil.copytree(ROOT/'OpenTuring',src/'OpenTuring')
     # Keep the published first-order construction. Only update the machine imports,
     # its namespace and literal size. No changes to formulae or model operations.
     for module in ('NFCSLower143','EndToEnd','Verified142'):
@@ -53,16 +55,19 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,default=ROOT/'full-build')
     parser.add_argument('--jobs',type=int,default=2)
-    parser.add_argument('--prepared',action='store_true')
+    parser.add_argument('--prepared',action='store_true',help='rebuild with dependencies already on LEAN_PATH')
+    parser.add_argument('--clean',action='store_true',help='ignore local module cache and run source replay')
     parser.add_argument('--unpack-only',action='store_true')
     opt=parser.parse_args()
     base=materialize(opt.out.resolve())
     if opt.unpack_only:
         print(base)
         sys.exit(0)
-    run=[sys.executable,str(base/'replay.py'),'Verified141','--jobs',str(opt.jobs)]
+    run=[sys.executable,str(base/'replay.py'),'FirstOrder141','--jobs',str(opt.jobs)]
     if opt.prepared:
         subprocess.run(run,cwd=base,check=True)
+    elif not opt.clean:
+        replay(base,'FirstOrder141',opt.jobs)
     else:
         lake=base/'deps/nf-interp/standalone'
         targets=(base/'mathlib-targets.txt').read_text().splitlines()
