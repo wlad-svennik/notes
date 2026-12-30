@@ -1,0 +1,42 @@
+Wed Dec 30 15:36:55 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Identical 134-state table aecc2dc9e7d4bddfad9a2c591910fe7a171128ba46ebb2f8e86ed2e49ae3d840
+Controller {'phases': 2769, 'gates': 2804, 'return_25': 1883, 'return_26': 885, 'longest_phase': 558, 'dummy_L': 12, 'dummy_O': 22, 'dummy_R': 1, 'halt_routes': 1, 'dummy_C': 1, 'instructions': 1883}
+Unary register test cases {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+Checking 358 Lean modules for EndToEnd
+25/358 (32 s)
+50/358 (47 s)
+75/358 (58 s)
+100/358 (74 s)
+125/358 (111 s)
+150/358 (119 s)
+175/358 (137 s)
+200/358 (202 s)
+225/358 (376 s)
+250/358 (568 s)
+275/358 (715 s)
+300/358 (923 s)
+325/358 (976 s)
+350/358 (1030 s)
+358/358 (1073 s)
+'CompactCount.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountingMachine.blank_halts_iff_counting_refutes : Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗖 ⊢ ⊥
+CountingMachine.blank_nonhalting_iff_consistent :
+  ¬Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Entailment.Consistent 𝗡𝗙𝗖
+'CountingMachine.file134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Binary.render_exact' does not depend on any axioms
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.blank_halts_iff_counting_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source and leanchecker passed.
+'CheckWord.ordered' does not depend on any axioms
+'CheckWord.exact_text' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wed Dec 30 15:55:50 UTC 2026
+The clean build and all requested module checks exited successfully.
+Separate script experiment, using the same build
+'SingleField.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleField compilation and leanchecker passed.

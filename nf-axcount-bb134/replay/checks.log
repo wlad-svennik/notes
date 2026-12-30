@@ -1,0 +1,27 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking OpenTuring/Machine/PartialRun
+Checking OpenTuring/Machine/Packed/Format
+Checking OpenTuring/Machine/Packed
+Checking OpenTuring/Verification/PackedReplay
+Checking Literal134
+Checking Exact134
+'Ax134.exact_text' does not depend on any axioms
+Checking Replay134
+'Ax134.startup' does not depend on any axioms
+Checking Adapter
+Checking Verified134
+'Ax134.exact_text' does not depend on any axioms
+'Ax134.agrees' does not depend on any axioms
+'Ax134.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checks passed.
+'Obstruction.excluded' depends on axioms: [propext, Quot.sound]
+Rebuilt the 135-state predecessor from the initial layout
+Rebuilt all 42 decoder states from the winning parse tree
+Checked 134 working states, 130 letters and 2769 controller phases
+machine.tm  aecc2dc9e7d4bddfad9a2c591910fe7a171128ba46ebb2f8e86ed2e49ae3d840
+word.txt    bf0ef61434451615e0100530b4faa1906791489a6e8b2062cb9287e6b736f4c8
+Reference files match byte for byte
+94 matching search outputs from the 26,200,000-evaluation replay.
+SHA-256 of the 94 lines including newlines
+13d2d43808d7f35a597ff443523bcd59312a1ff3650eda715e3ed997742bea21
+Output line 90 matches winning.layout.

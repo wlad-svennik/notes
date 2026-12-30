@@ -1,0 +1,5 @@
+/build*/
+__pycache__/
+/replay/rebuilt/
+/replay/openturing134/out/
+/replay/obstruction/*.olean

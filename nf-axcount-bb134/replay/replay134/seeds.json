@@ -1,0 +1,16 @@
+{
+  "theory": "axcount",
+  "initial_layout": "BBOptimiser/data/axcount.layout",
+  "variants": "ax-s.v",
+  "decoder_ceiling": 43,
+  "random_seed": 572932,
+  "original_evaluations": 38000000,
+  "original_cpu_fraction": 0.47,
+  "replay_evaluations": 26200000,
+  "winning_line": 90,
+  "row_choices": [[0, 0], [5, 22], [2, 0], [3, 0], [4, 0], [1, 0], [6, 0]],
+  "winning_layout": "winning.layout",
+  "expected_states": 134,
+  "expected_table_sha256": "aecc2dc9e7d4bddfad9a2c591910fe7a171128ba46ebb2f8e86ed2e49ae3d840",
+  "expected_word_sha256": "bf0ef61434451615e0100530b4faa1906791489a6e8b2062cb9287e6b736f4c8"
+}

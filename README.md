@@ -4,7 +4,7 @@ Research notes and computational projects in geometry, linear algebra, automatic
 
 ## NF-family machines
 
-**Machines and reductions by R. Gutin · Updated 20 December 2026**
+**Machines and reductions by R. Gutin · Updated 30 December 2026**
 
 The companion paper, *Choice and Consistency Strength in NF and NFU*,
 is by R. Gutin and E. Glazer.
@@ -17,16 +17,18 @@ listed theory proves a contradiction. All counts exclude the halt state.
 
 | Theory and release | Working states | Verification |
 | --- | ---: | --- |
-| [Pure NF](nf-bb130/) | [130](nf-bb130/Pure_NF_130.tm) | The [full Lean replay](nf-efa-bounds-20261214/formal/reports/nf130-full-theory-build.log) passed, including `PureMachine.checked_machine`. |
-| [NF + full Rosser Axiom of Counting (AxCount)](nf-axcount-bb136/) | [136](nf-axcount-bb136/machine.tm) | [Lean 4.35.0 and leanchecker](nf-axcount-bb136/replay.log) verified the blank-tape equivalence. |
-| [NF + full Cantorian Sets (CS)](nf-fiber-bb143/) | [143](nf-fiber-bb143/machine.tm) | Lean verified the [blank-tape equivalence](nf-fiber-bb143/proof/Verified143.lean) and the [finite Mahlo transfer](nf-fiber-bb143/proof/FiniteMahlo143.lean). |
+| [Pure NF](nf-bb129/) | [129](nf-bb129/machine.tm) | Lean verified [the exact table and both directions](nf-bb129/proof/EndToEnd.lean). |
+| [NF + full Rosser Axiom of Counting (AxCount)](nf-axcount-bb134/) | [134](nf-axcount-bb134/machine.tm) | [Lean](nf-axcount-bb134/proof/EndToEnd.lean) and [OpenTuring](nf-axcount-bb134/replay/openturing134/Verified134.lean) verify the blank-tape equivalence. |
+| [NF + full Cantorian Sets (CS)](nf-fiber-bb142/) | [142](nf-fiber-bb142/machine.tm) | Lean verified the [blank-tape equivalence](nf-fiber-bb142/proof/Verified142.lean) and the [finite Mahlo transfer](nf-fiber-bb142/proof/FiniteMahlo142.lean). |
 
-The [OpenTuring proofs for ten machines](openturing-machines/) verify a one-row change that preserves blank-tape halting and the final tape. Each of the three NF machines reaches its startup checkpoint 44,298 steps earlier with the same number of working states.
+The [134-state Counting machine](nf-axcount-bb134/) saves one state over the [135-state release](nf-axcount-bb135/). A [change to the generator equation](nf-axcount-bb134/Calculus.md) lets the decoder share more of its program. The [search and replay instructions](nf-axcount-bb134/replay/) reproduce the machine from the earlier layout.
+
+The [OpenTuring proofs for ten machines](openturing-machines/) verify a one-row change that preserves blank-tape halting and the final tape. The earlier [NF 130](nf-bb130/), [Counting 136](nf-axcount-bb136/) and [CS 143](nf-fiber-bb143/) tables each reach their startup checkpoint 44,298 steps earlier with this change.
 
 The [137-state Counting variant](nf-axcount-bb137/) uses a reversed test and a shorter program.
 The earlier [138-state Counting machine](nf-axcount-bb138/) includes a Lean and Nanoda certificate.
 
-The [143-state table](nf-fiber-bb143/), the [144-state table](nf-fiber-bb144/), the [145-state table](nf-fiber-bb145/), the [146-state table](nf-fiber-bb146/) and the two earlier [147-state tables](nf-cs-bb147/) halt exactly when, for some natural number *n*,
+The [142-state table](nf-fiber-bb142/), the [143-state table](nf-fiber-bb143/), the [144-state table](nf-fiber-bb144/), the [145-state table](nf-fiber-bb145/), the [146-state table](nf-fiber-bb146/) and the two earlier [147-state tables](nf-cs-bb147/) halt exactly when, for some natural number *n*,
 ZFC plus the existence of an *n*-Mahlo cardinal proves a contradiction.
 
 The [14 December numerical transfer paper](nf-efa-bounds-20261214/NF_EFA_numerical_bounds.md)
