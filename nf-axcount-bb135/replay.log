@@ -1,0 +1,70 @@
+135-state verification on 30 December 2026
+
+70fa59a811cf45846712f32e20d1b293b067f101850f9c5e0aeda5e23ebd6f47  machine.tm
+All 358 local Lean sources matched the reassembled project.
+Compiled 123 modules against 235 already checked local modules.
+Reuse required matching source bytes, module options and recursive imports.
+All objects came from Lean 4.35.0, with per-module package flags and -j1 -DElab.async=false.
+No sorry declaration or stale dependency in the checked closure.
+
+Startup
+'Boot.startup' does not depend on any axioms
+
+Closed
+'Wall.ready' depends on axioms: [propext, Quot.sound]
+
+Late133
+'Ranked133.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranked133.allLate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Numerical
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EndToEnd
+'CompactCount.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountingMachine.blank_halts_iff_counting_refutes : Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ 𝗡𝗙𝗖 ⊢ ⊥
+CountingMachine.blank_nonhalting_iff_consistent :
+  ¬Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Entailment.Consistent 𝗡𝗙𝗖
+'CountingMachine.file135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NFCS.Binary.render_exact' does not depend on any axioms
+'Published.file_matches' does not depend on any axioms
+'CountingMachine.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.checked_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingMachine.blank_nonhalting_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Kernel replay and word check
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'CheckWord.ordered' does not depend on any axioms
+'CheckWord.exact_text' does not depend on any axioms
+'NFCS.Binary.render_exact' does not depend on any axioms
+'CountingMachine.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+passed CheckWord
+replaying Numerical
+replaying Serialize
+replaying Classic
+passed Classic Serialize Numerical
+replaying Late133
+replaying Epoch142
+replaying Crossing142
+replaying Padding142
+replaying TinyCache142
+replaying Shift142
+replaying Budget142
+passed Budget142 Shift142 TinyCache142 Padding142 Crossing142 Epoch142 Late133
+replaying Correspondence
+replaying Ready133
+replaying Dispatch
+replaying Reset
+replaying Reentry
+replaying Compare
+replaying Store133
+passed Store133 Compare Reentry Reset Dispatch Ready133 Correspondence
+replaying Chart
+replaying BuildChart
+replaying Lower
+replaying CountingReadback
+passed CountingReadback Lower BuildChart Chart
+replaying EndToEnd
+passed EndToEnd
