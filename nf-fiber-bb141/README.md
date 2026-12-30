@@ -1,0 +1,56 @@
+# NF + Cantorian Sets in 141 working states
+
+R. Gutin · 30 December 2026
+
+**Experimental branch.** The [machine](machine.tm) saves one working state over [142](../nf-fiber-bb142/). The Lean proof establishes that it halts on the blank tape exactly when the NF+CS calculus generates code 2. The same criterion holds for the packed OpenTuring machine.
+
+The first-order interpretation uses the previous release's [`Fiber.generated_iff_nfcs_refutation`](../nf-fiber-bb142/proof/Verified142.lean). Its statement refers only to the calculus and the theory. The 141-state proof uses the same `Gate42.Generated` definition. The separate first-order build has not been replayed in full for this branch.
+
+## What saves the state
+
+The old machine unpaired two fields from the cursor for each command. The new one unpairs a single number and keeps a rank in register R. Let the value in R before the command be \(p\).
+
+| Field | Condition | Command |
+| --- | --- | --- |
+| 0 | Any \(p\) | MAN checks whether C is 2, increments R if C is positive, then pops the stack |
+| \(d+1\) | \(p=0\) | MODE tests the argument \(d\) |
+| \(d+1\) | \(p>0\) | AX emits the proof rows for argument \(d\), beginning at rank \(p-1\) |
+
+For example, starting with R zero, two zero fields with positive cache values other than 2 leave R equal to 2. If the stack stays live, the next field 6 requests AX with argument 5 and rank 1. MODE and AX consume the accumulated rank.
+
+The final saving came from the reset. On an empty stack, the increment of T now returns through address 16. From there the controller tests C and hands off to address 20. On a nonempty stack it restores S through address 0. These paths free the zero transition of old state 125 for startup. Old state 124 disappears. [prepare.py](prepare.py) gives the fourteen edits before relabelling.
+
+The [rank argument](proof/RankEpoch.lean) proves that the search reaches encodings of the required scripts even though R survives a reset. [RankTransfer](proof/RankTransfer.lean) handles a second difficulty. The first rank-zero F instance goes directly into the cache. The proof recovers its effect with positive-rank instances and X.
+
+## Verification
+
+| Lean theorem | What it checks |
+| --- | --- |
+| [`Fiber.early141`](proof/Early141.lean) | Exact file round trip, state count, valid rows, one halt edge, graph accessibility and the equivalence with code 2 |
+| [`Wall.physical141`](proof/Enter141.lean) | Blank startup and transfer to the register program, given closure of its controller table |
+| [`CountingMachine141.literal_program`](proof/Numerical141.lean) | Controller closure, both simulation directions and script coverage |
+| [`CS141.verified`](proof/Bridge141.lean) | OpenTuring's exact table, startup and agreement with the other semantics at every run length |
+| [`CS141.stops_iff_generated`](proof/Check141.lean) | OpenTuring halts if and only if the calculus generates code 2 |
+
+The only halting row is `44 0 0 L 141`. Accessibility refers to the transition graph. The proof leaves the actual outcome of the blank run open.
+
+After **17,548 steps** the machine is in state 127 with the head at −10. The register order is O, T, R, B, C, L, S, W. Their values are 0, 8, 3, 1, 0, 0, 10, 0. There are 33 padding marks. Of the 2,051 register program slots, 14 are unused copies of slot 1974. Keeping the old numbering lets the proofs for unchanged routines carry over.
+
+## Reproduction
+
+Use a checkout containing the sibling `nf-fiber-bb142` directory, Python 3.11 or newer, GNU coreutils, and Lean 4.35.0 with `leanchecker`. Run from this directory. Each output directory must be new.
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -B reproduce.py --jobs 4 --out build
+```
+
+This reconstructs the binary table, regenerates the controller, checks the Lean and OpenTuring proofs from source, and runs kernel replay on the principal modules. [The replay log](replay.log) records the checks. The four OpenTuring modules and [MIT license](OpenTuring/LICENSE) are from [James Chang's OpenTuring](https://github.com/jamesyc/OpenTuring/tree/a7c69d95ed063587a2d5d934a70c5a40b7faa0a6). The renderer and replay follow the [134-state NF+AxCount adapter](../nf-axcount-bb134/replay/openturing134).
+
+The optional first-order target uses the support archive, pinned dependencies and model constructions of the preceding release. It can take hours. Use `--unpack-only` to inspect the generated sources or `--prepared` with the dependencies already on `LEAN_PATH`.
+
+```sh
+python3 -B full.py --jobs 2 --out full-build
+```
+
+The machine construction is by R. Gutin. The companion work on NF and NFU is by R. Gutin and E. Glazer. AI assistance was used for construction and verification.
