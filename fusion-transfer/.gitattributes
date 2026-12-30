@@ -1,0 +1,7 @@
+*.tm text eol=lf
+*.txt text eol=lf
+*.lean text eol=lf
+*.log text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+SHA256SUMS text eol=lf

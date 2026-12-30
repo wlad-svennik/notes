@@ -65,6 +65,10 @@ an otherwise blank tape.
 
 ## Fusion machines for PA, Z₂, Z and ZF
 
+The [30 December controller transfer](fusion-transfer/) gives **PA 139, Z₂ 138 and ZF 142** with end-to-end Lean proofs. The Z₂ and ZF reductions use Lokesh’s seven-row programs. The same change gives [LT161](fusion-transfer/machines/LT161/) and [the 172-state NF + SO + LO candidate](fusion-transfer/machines/SOLO172/). The linked [proof summary](fusion-transfer/#what-the-proofs-establish) distinguishes the formal results for each theory.
+
+### Earlier eight-row tables
+
 R. Gutin’s [Fusion architecture](fusion/) uses one register interpreter for
 four eight-row programs. Each machine starts on a blank tape and halts
 exactly when its theory is inconsistent. The halt label is excluded from the counts.

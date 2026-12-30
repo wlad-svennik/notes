@@ -1,0 +1,146 @@
+=== ZF144 ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+d0128616b6a3bab15d9658fb4332503a9b58cf722687f36b8a55252730b42be8 machine.tm
+55b4303ec31e5aef73da3d2d7e9437955efdc32c018d5f24866f8b2b6d5cb049 word.txt
+SYMBOLS=165 STATES=144 COUNT=2285 ENTRY=2240 STEPS=391582
+88ffefe518c6c79d6751ea178b3648a96ad9df60723ae241aea4002492122e38 sources.sha256
+1/108 Literal
+2/108 Boot
+3/108 BinaryTM
+4/108 Crossing142
+5/108 Symbols
+6/108 Unary
+7/108 Compose
+8/108 Published
+9/108 Micro
+10/108 Gate42
+11/108 Local
+12/108 Projection
+13/108 Trail20
+14/108 Trail19
+15/108 Trail18
+16/108 Trail16
+17/108 Trail17
+18/108 Trail15
+19/108 Trail14
+20/108 Trail13
+21/108 Trail12
+22/108 Trail11
+23/108 Trail10
+24/108 Trail08
+25/108 Trail09
+26/108 Trail07
+27/108 Trail06
+28/108 Trail05
+29/108 Trail04
+30/108 Trail03
+31/108 Trail02
+32/108 Move
+33/108 Port133
+34/108 Blocks
+35/108 Pair
+36/108 Trail01
+37/108 Trail00
+38/108 Quartic
+39/108 Unpair
+40/108 Duple
+41/108 Join133
+42/108 Reentry
+43/108 Start133
+44/108 Startup
+45/108 Actions133
+46/108 Route
+47/108 Tiles
+48/108 March133
+49/108 Progress
+50/108 Compile133
+51/108 Scanner
+52/108 Bands133
+53/108 Budget142
+54/108 File
+55/108 Carry133
+56/108 TinyCache142
+57/108 Shift142
+58/108 Graph
+59/108 Store133
+60/108 Trace
+61/108 Padding142
+62/108 Image
+63/108 Seed
+64/108 Range
+65/108 Ops
+66/108 Origin
+67/108 Short
+68/108 Epoch142
+69/108 Slice17
+70/108 Slice15
+71/108 Slice14
+72/108 Classic
+73/108 Slice16
+74/108 Slice13
+75/108 Slice12
+76/108 Slice09
+77/108 Slice10
+78/108 Slice11
+79/108 Slice08
+80/108 Slice07
+81/108 Slice06
+82/108 Slice05
+83/108 Slice04
+84/108 Count
+85/108 Reset
+86/108 Observe
+87/108 Compare
+88/108 Install
+89/108 Slice03
+90/108 Late133
+91/108 MicroShort
+92/108 Slice02
+93/108 Slice00
+94/108 Ready133
+95/108 Slice01
+96/108 Closed
+97/108 Batch
+98/108 Transit
+99/108 Commands
+100/108 Physical
+101/108 Dispatch
+102/108 Clock
+103/108 Prefix
+104/108 Launch
+105/108 Correspondence
+106/108 Numerical
+107/108 Verify
+108/108 POPWIP
+Clean build passed.
+'Published.file_matches' does not depend on any axioms
+'Published.literal' depends on axioms: [Quot.sound]
+'FusionSearch.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSearch.roundtrip' does not depend on any axioms
+'FusionSearch.word_matches' does not depend on any axioms
+'FusionSearch.halt_instruction' does not depend on any axioms
+'FusionSearch.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSearch.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionSearch.table_checked :
+  compact.states = 144 ∧
+    validRows compact = true ∧
+      haltEdges compact = 1 ∧
+        (∀ (q : Nat), q ≤ compact.states → Accessible compact q) ∧
+          (Halts compact { q := 0, left := 0, right := 0 } ↔ Gate42.Generated 2)
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed.
+replaying Ready133
+replaying Late133
+replaying Reset
+replaying Compare
+replaying Startup
+replaying Closed
+replaying Published
+replaying POPWIP
+replaying Numerical
+replaying Correspondence
+Kernel replay passed for 10 of 108 modules.
+Lean rejected one changed byte of machine.tm in Published.
+Lean rejected one changed byte of word.txt in Verify.
+Verification complete.

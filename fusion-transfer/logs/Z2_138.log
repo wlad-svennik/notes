@@ -1,0 +1,238 @@
+=== Z2_138 ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+a2f06d9187a5988efc00d4c704d8f29988b00e9751a0f5842a6085dfddc63ff2 machine.tm
+d93cc2d6a73dbb2ea670cb0ed9acc04596ff5c257dd56954fc1f8b33b0a0ce62 word.txt
+SYMBOLS=129 STATES=138 COUNT=1840 ENTRY=1795 STEPS=387606
+e398207ca8f504e06cfd758cf82d4b00a5d132b1ff00a507eb62d9d7ce8f1c1c sources.sha256
+1/105 Literal
+2/105 Boot
+3/105 BinaryTM
+4/105 Compose
+5/105 Symbols
+6/105 Crossing142
+7/105 Unary
+8/105 Published
+9/105 Trail20
+10/105 Trail14
+11/105 Trail19
+12/105 Trail17
+13/105 Trail18
+14/105 Trail16
+15/105 Trail13
+16/105 Trail15
+17/105 Trail11
+18/105 Trail12
+19/105 Trail05
+20/105 Trail09
+21/105 Trail10
+22/105 Trail07
+23/105 Trail06
+24/105 Gate42
+25/105 Trail08
+26/105 Trail04
+27/105 Trail03
+28/105 Projection
+29/105 Trail00
+30/105 Local
+31/105 Micro
+32/105 Port133
+33/105 Quartic
+34/105 Join133
+35/105 Trail02
+36/105 Move
+37/105 Blocks
+38/105 Start133
+39/105 Pair
+40/105 Actions133
+41/105 Duple
+42/105 Unpair
+43/105 March133
+44/105 Tiles
+45/105 Reentry
+46/105 Route
+47/105 Trail01
+48/105 Budget142
+49/105 Bands133
+50/105 Compile133
+51/105 Startup
+52/105 Carry133
+53/105 Progress
+54/105 Store133
+55/105 Shift142
+56/105 TinyCache142
+57/105 File
+58/105 Scanner
+59/105 Graph
+60/105 Padding142
+61/105 Trace
+62/105 Image
+63/105 Epoch142
+64/105 Seed
+65/105 Ops
+66/105 Range
+67/105 Late133
+68/105 Origin
+69/105 Observe
+70/105 Short
+71/105 Compare
+72/105 Reset
+73/105 Count
+74/105 Slice14
+75/105 Slice12
+76/105 Slice13
+77/105 Classic
+78/105 Slice09
+79/105 Slice10
+80/105 Slice11
+81/105 Slice08
+82/105 Slice05
+83/105 Slice06
+84/105 Slice07
+85/105 Ready133
+86/105 Install
+87/105 Slice02
+88/105 MicroShort
+89/105 Slice03
+90/105 Batch
+91/105 Commands
+92/105 Dispatch
+93/105 Slice04
+94/105 Clock
+95/105 Slice00
+96/105 Slice01
+97/105 Prefix
+98/105 Closed
+99/105 Transit
+100/105 Launch
+101/105 Physical
+102/105 Correspondence
+103/105 Numerical
+104/105 Verify
+105/105 POPWIP
+Clean build passed.
+'Published.file_matches' does not depend on any axioms
+'Published.literal' depends on axioms: [Quot.sound]
+'FusionSearch.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSearch.roundtrip' does not depend on any axioms
+'FusionSearch.word_matches' does not depend on any axioms
+'FusionSearch.halt_instruction' does not depend on any axioms
+'FusionSearch.table_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSearch.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionSearch.table_checked :
+  compact.states = 138 ∧
+    validRows compact = true ∧
+      haltEdges compact = 1 ∧
+        (∀ (q : Nat), q ≤ compact.states → Accessible compact q) ∧
+          (Halts compact { q := 0, left := 0, right := 0 } ↔ Gate42.Generated 2)
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed.
+replaying Projection
+replaying Gate42
+replaying Boot
+replaying Crossing142
+replaying Symbols
+replaying Literal
+replaying BinaryTM
+replaying Move
+replaying Quartic
+replaying Port133
+replaying Compose
+replaying Unary
+replaying Published
+replaying Micro
+replaying Trail16
+replaying Trail17
+replaying Trail18
+replaying Trail19
+replaying Trail20
+replaying Local
+replaying Classic
+replaying Trail09
+replaying Trail10
+replaying Trail11
+replaying Trail12
+replaying Trail13
+replaying Trail14
+replaying Trail15
+replaying Trail02
+replaying Trail03
+replaying Trail04
+replaying Trail05
+replaying Trail06
+replaying Trail07
+replaying Trail08
+replaying Unpair
+replaying Pair
+replaying Start133
+replaying Actions133
+replaying Join133
+replaying Trail00
+replaying Trail01
+replaying Tiles
+replaying Compile133
+replaying March133
+replaying Startup
+replaying Blocks
+replaying Reentry
+replaying Duple
+replaying Shift142
+replaying TinyCache142
+replaying Carry133
+replaying Progress
+replaying Budget142
+replaying Bands133
+replaying Route
+replaying Image
+replaying Epoch142
+replaying Graph
+replaying Padding142
+replaying Store133
+replaying File
+replaying Scanner
+replaying Slice14
+replaying Ready133
+replaying Seed
+replaying Ops
+replaying Range
+replaying Late133
+replaying Trace
+replaying Slice07
+replaying Slice08
+replaying Slice09
+replaying Slice10
+replaying Slice11
+replaying Slice12
+replaying Slice13
+replaying Slice00
+replaying Slice01
+replaying Slice02
+replaying Slice03
+replaying Slice04
+replaying Slice05
+replaying Slice06
+replaying Closed
+replaying Origin
+replaying Short
+replaying Compare
+replaying Observe
+replaying Reset
+replaying Count
+replaying Physical
+replaying Dispatch
+replaying Transit
+replaying Commands
+replaying Install
+replaying Batch
+replaying MicroShort
+replaying POPWIP
+replaying Verify
+replaying Numerical
+replaying Correspondence
+replaying Launch
+replaying Prefix
+replaying Clock
+Kernel replay passed for all 105 modules.
+Lean rejected one changed byte of machine.tm in Published.
+Lean rejected one changed byte of word.txt in Verify.
+Verification complete.

@@ -1,0 +1,11 @@
+The controller passes all 3845 phases at its intended entry.
+'Published.file_matches' does not depend on any axioms
+'Published.literal' depends on axioms: [Quot.sound]
+'Rejected.checkpoint' does not depend on any axioms
+'Rejected.forever' depends on axioms: [propext, Quot.sound]
+'Rejected.never_halts' depends on axioms: [propext, Quot.sound]
+replaying Drift
+replaying Published
+replaying Boot
+replaying Literal
+Rejected. From step 434 the head moves one cell right at every step.

@@ -1,0 +1,167 @@
+ddb701138458ca9cc12709625cbde69bc72c5f6f3cf5e82e29925ef2b4bf6c7f word.txt
+c735fcfa658fa0607ddba250ce91a5efc30ff4d80bf6662c69d2ee5cc9f44461 machine.tm
+Z2_140 interpretation and endpoint audit with Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Z2_140 model 1/21 Points
+'Points.codedInvariant' depends on axioms: [propext, Quot.sound]
+'Points.restrictInvariant' depends on axioms: [propext, Quot.sound]
+'Points.newEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Points.anchoredUnion' depends on axioms: [propext, Quot.sound]
+'Points.reachInduction' depends on axioms: [propext, Quot.sound]
+'Points.literal_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Points.compatibility' depends on axioms: [propext, Quot.sound]
+'Points.preimage' depends on axioms: [propext, Quot.sound]
+'Points.leftPair' depends on axioms: [propext, Quot.sound]
+'Points.rightName' depends on axioms: [propext, Quot.sound]
+'Points.inverseOnRange' depends on axioms: [propext, Quot.sound]
+'Points.storagePoint' depends on axioms: [propext, Quot.sound]
+Z2_140 model 2/21 World
+Z2_140 model 3/21 ArithSyntax
+'Arith.Structure.no_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 4/21 Axes
+Z2_140 model 5/21 Tests
+Z2_140 model 6/21 Maximal
+'FusionModel.Sep.world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.Sep.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 7/21 Definable
+'Internal.Language.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Language.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Language.function' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 8/21 Common
+'FusionModel.nonhalt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.popwip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.named_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 9/21 Iteration
+Z2_140 model 10/21 Storage
+'FusionModel.Sep.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 11/21 Valuation
+'FusionModel.guarded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.of_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.valuation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 12/21 Arithmetic
+'Internal.Numbers.ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 13/21 Paths
+'Internal.Paths.iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.Paths.subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 14/21 RowTruth
+'FusionModel.shrink' depends on axioms: [propext, Quot.sound]
+Z2_140 model 15/21 Interpret
+'Internal.Numbers.Ops.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 16/21 Assignment
+Z2_140 model 17/21 Transfer
+'FusionModel.from_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.refutation_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.from_nonhalt (h : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  ∃ M, M.Laws Bool.true
+FusionModel.refutation_halts (h : Arith.Proof Arith.Formula.bot) :
+  NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+FusionModel.remaining :
+  (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Arith.Inconsistent Bool.true) ↔
+    ¬Arith.Inconsistent Bool.true → FusionModel.HasValuation
+Z2_140 model 18/21 PrefixRows
+'FusionModel.PrefixLaws.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 19/21 Orbit
+'FusionModel.Orbit.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.has_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 model 20/21 Converse
+'FusionModel.consistency_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.runs_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.halting_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.halts_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.popwip_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.small_model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FusionModel.verified140' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.halting_refutes (h : NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  Arith.Proof Arith.Formula.bot
+FusionModel.literal_iff : Published.Halts Published.machine ↔ Arith.Proof Arith.Formula.bot
+FusionModel.runs_forever : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+FusionModel.small_model_iff :
+  ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ M, M.Laws Bool.true
+Z2_140 model 21/21 ModelAudit
+FusionSearch.literal_program : Published.Halts Published.machine ↔ Gate42.Generated 2
+'FusionSearch.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionSearch.verified :
+  String.ofList (FusionSearch.spelling NFCS.Binary.compact) =
+      "0 0 1 R 38\n0 1 1 R 22\n1 0 1 R 1\n1 1 1 L 46\n2 0 1 R 4\n2 1 0 L 47\n3 0 0 R 26\n3 1 1 L 4\n4 0 0 R 6\n4 1 0 R 5\n5 0 0 R 32\n5 1 1 L 2\n6 0 0 R 3\n6 1 1 R 6\n7 0 0 L 47\n7 1 1 L 7\n8 0 0 L 7\n8 1 1 L 8\n9 0 0 L 8\n9 1 1 L 9\n10 0 0 L 9\n10 1 1 L 10\n11 0 0 L 10\n11 1 1 L 11\n12 0 0 L 11\n12 1 1 L 12\n13 0 0 L 12\n13 1 1 L 13\n14 0 0 L 13\n14 1 1 L 14\n15 0 0 L 14\n15 1 1 L 15\n16 0 0 L 3\n16 1 1 L 16\n17 0 0 L 16\n17 1 1 L 17\n18 0 0 L 17\n18 1 1 L 18\n19 0 0 L 18\n19 1 1 L 19\n20 0 0 L 19\n20 1 1 L 20\n21 0 0 L 20\n21 1 1 L 21\n22 0 0 L 21\n22 1 1 L 22\n23 0 0 L 22\n23 1 1 L 23\n24 0 0 L 23\n24 1 1 L 24\n25 0 0 R 28\n25 1 1 R 25\n26 0 1 R 27\n26 1 1 R 26\n27 0 1 R 27\n27 1 0 L 25\n28 0 0 L 29\n28 1 1 R 25\n29 0 0 R 30\n29 1 1 L 31\n30 0 0 R 29\n30 1 1 R 29\n31 0 0 L 45\n31 1 1 L 28\n32 0 1 R 31\n32 1 1 L 2\n33 0 1 R 13\n33 1 0 R 24\n34 0 1 L 14\n34 1 0 L 17\n35 0 1 L 13\n35 1 0 L 17\n36 0 0 R 115\n36 1 0 L 23\n37 0 0 L 35\n37 1 1 L 92\n38 0 1 R 8\n38 1 1 R 38\n39 0 1 R 35\n39 1 1 L 37\n40 0 0 L 93\n40 1 1 L 119\n41 0 0 L 34\n41 1 1 L 36\n42 0 0 L 33\n42 1 1 L 51\n43 0 1 L 22\n43 1 0 L 44\n44 0 0 L 140\n44 1 1 L 39\n45 0 0 R 25\n45 1 1 L 65\n46 0 0 L 43\n46 1 1 R 42\n47 0 1 L 2\n47 1 1 L 47\n48 0 0 L 61\n48 1 1 L 1\n49 0 1 L 9\n49 1 0 L 20\n50 0 1 R 49\n50 1 0 L 13\n51 0 0 L 50\n51 1 0 R 75\n52 0 0 R 12\n52 1 1 R 38\n53 0 0 L 54\n53 1 0 L 9\n54 0 1 L 22\n54 1 1 L 57\n55 0 0 L 18\n55 1 1 L 58\n56 0 0 R 37\n56 1 0 L 18\n57 0 0 L 56\n57 1 1 L 92\n58 0 0 L 34\n58 1 1 L 53\n59 0 1 L 15\n59 1 0 L 17\n60 0 0 L 58\n60 1 1 L 33\n61 0 0 L 42\n61 1 1 R 110\n62 0 0 L 68\n62 1 1 L 41\n63 0 0 L 118\n63 1 1 L 139\n64 0 0 L 51\n64 1 1 L 60\n65 0 0 L 65\n65 1 1 L 127\n66 0 1 R 49\n66 1 1 R 58\n67 0 1 L 10\n67 1 0 L 66\n68 0 0 L 67\n68 1 1 R 60\n69 0 0 L 92\n69 1 1 L 64\n70 0 0 L 69\n70 1 1 L 61\n71 0 0 L 121\n71 1 1 L 62\n72 0 0 L 60\n72 1 1 L 71\n73 0 0 R 130\n73 1 1 L 72\n74 0 0 L 73\n74 1 1 L 71\n75 0 0 R 0\n75 1 1 L 22\n76 0 0 L 40\n76 1 0 L 19\n77 0 0 L 74\n77 1 1 R 97\n78 0 0 L 107\n78 1 1 L 70\n79 0 0 L 62\n79 1 1 R 108\n80 0 0 L 108\n80 1 1 L 79\n81 0 0 R 105\n81 1 1 R 91\n82 0 0 L 85\n82 1 1 L 81\n83 0 0 R 89\n83 1 1 L 62\n84 0 0 R 91\n84 1 1 R 132\n85 0 0 R 99\n85 1 1 L 69\n86 0 0 L 81\n86 1 1 L 84\n87 0 0 L 86\n87 1 1 R 102\n88 0 0 L 84\n88 1 1 L 87\n89 0 0 L 109\n89 1 1 L 88\n90 0 0 L 69\n90 1 1 L 85\n91 0 0 L 90\n91 1 1 L 79\n92 0 1 R 52\n92 1 0 L 22\n93 0 0 L 120\n93 1 1 L 69\n94 0 0 L 139\n94 1 1 L 91\n95 0 0 L 94\n95 1 1 R 104\n96 0 0 L 79\n96 1 1 L 60\n97 0 0 L 79\n97 1 1 L 96\n98 0 0 L 84\n98 1 1 L 91\n99 0 0 L 98\n99 1 1 L 97\n100 0 0 L 99\n100 1 1 L 95\n101 0 0 L 100\n101 1 1 L 89\n102 0 0 L 101\n102 1 1 L 82\n103 0 0 L 102\n103 1 1 L 80\n104 0 0 L 77\n104 1 1 L 103\n105 0 0 L 83\n105 1 1 L 104\n106 0 0 L 105\n106 1 1 L 78\n107 0 0 R 88\n107 1 1 R 138\n108 0 0 L 70\n108 1 1 R 73\n109 0 0 L 71\n109 1 1 R 97\n110 0 0 L 62\n110 1 1 L 109\n111 0 0 L 48\n111 1 1 L 76\n112 0 0 L 126\n112 1 1 L 113\n113 0 1 L 126\n113 1 0 L 55\n114 0 0 L 39\n114 1 0 L 24\n115 0 0 L 59\n115 1 1 L 114\n116 0 0 L 92\n116 1 1 L 115\n117 0 0 L 138\n117 1 0 L 12\n118 0 1 L 19\n118 1 1 L 117\n119 0 0 L 63\n119 1 0 L 19\n120 0 0 L 112\n120 1 1 L 62\n121 0 1 L 15\n121 1 1 L 125\n122 0 0 L 58\n122 1 1 L 121\n123 0 0 L 122\n123 1 0 L 125\n124 0 0 L 116\n124 1 1 L 123\n125 0 1 R 46\n125 1 0 L 9\n126 0 1 R 1\n126 1 1 L 49\n127 0 1 L 120\n127 1 1 L 128\n128 0 0 L 129\n128 1 1 L 124\n129 0 0 L 111\n129 1 1 L 116\n130 0 0 L 110\n130 1 1 L 83\n131 0 0 L 109\n131 1 1 L 69\n132 0 0 L 131\n132 1 1 L 130\n133 0 0 L 83\n133 1 1 L 132\n134 0 0 L 133\n134 1 1 L 108\n135 0 0 L 134\n135 1 1 L 107\n136 0 0 L 135\n136 1 1 L 106\n137 0 0 L 136\n137 1 1 L 77\n138 0 0 L 137\n138 1 1 L 78\n139 0 0 R 87\n139 1 1 R 95\n" ∧
+    String.ofList (List.flatMap (fun l => List.map FusionSearch.glyph l ++ ['\n']) FusionSearch.programRows) =
+        "CAZ*+*+Z*AZ*+*+Z*CAZ*+*+Z*A**\nBCA*C*+*+Z*BBA*C*+*+Z**\nBA*BC**+BAC*+**\nBCA**BC*A**\nBC*ABC**+ZC*C***\nBC*ABAC*+*+Z***+\nCA*BA*BC**+*+\nCA*BAZ*+*BC*+**+\n" ∧
+      FusionSearch.programRows.length = 8 ∧
+        FusionSearch.programRows.flatten = Gate42.word ∧
+          Gate42.word.length = 139 ∧
+            NFCS.Binary.compact.fetch 44 0 = { write := Bool.false, move := NFCS.Binary.Move.left, next := 140 } ∧
+              NFCS.Binary.compact.states = 140 ∧
+                NFCS.Binary.validRows NFCS.Binary.compact = Bool.true ∧
+                  NFCS.Binary.haltEdges NFCS.Binary.compact = 1 ∧
+                    (∀ (q : Nat), q ≤ NFCS.Binary.compact.states → NFCS.Binary.Accessible NFCS.Binary.compact q) ∧
+                      (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Gate42.Generated 2)
+'FusionSearch.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionSequents.blank_popwip :
+  NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ FusionSequents.Proves [] (0, 1)
+'FusionSequents.blank_popwip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Points.asWritten (a b c : Nat) :
+  Gate42.kept a b c = if a = 0 then Points.body a b c else Points.pref a b c :: Points.body a b c
+'Points.asWritten' does not depend on any axioms
+Points.literal_halts :
+  NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Points.pt 0 = Points.pt 1
+'Points.literal_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.from_nonhalt (h : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }) :
+  ∃ M, M.Laws Bool.true
+'FusionModel.from_nonhalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.refutation_halts (h : Arith.Proof Arith.Formula.bot) :
+  NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+'FusionModel.refutation_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.runs_forever : ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 }
+'FusionModel.runs_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.halts_iff_refutation :
+  NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Arith.Inconsistent Bool.true
+'FusionModel.halts_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.literal_iff : Published.Halts Published.machine ↔ Arith.Proof Arith.Formula.bot
+'FusionModel.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.popwip_iff_refutation : FusionSequents.Proves [] (0, 1) ↔ Arith.Proof Arith.Formula.bot
+'FusionModel.popwip_iff_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.small_model_iff :
+  ¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ M, M.Laws Bool.true
+'FusionModel.small_model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FusionModel.verified140 :
+  String.ofList (FusionSearch.spelling NFCS.Binary.compact) =
+      "0 0 1 R 38\n0 1 1 R 22\n1 0 1 R 1\n1 1 1 L 46\n2 0 1 R 4\n2 1 0 L 47\n3 0 0 R 26\n3 1 1 L 4\n4 0 0 R 6\n4 1 0 R 5\n5 0 0 R 32\n5 1 1 L 2\n6 0 0 R 3\n6 1 1 R 6\n7 0 0 L 47\n7 1 1 L 7\n8 0 0 L 7\n8 1 1 L 8\n9 0 0 L 8\n9 1 1 L 9\n10 0 0 L 9\n10 1 1 L 10\n11 0 0 L 10\n11 1 1 L 11\n12 0 0 L 11\n12 1 1 L 12\n13 0 0 L 12\n13 1 1 L 13\n14 0 0 L 13\n14 1 1 L 14\n15 0 0 L 14\n15 1 1 L 15\n16 0 0 L 3\n16 1 1 L 16\n17 0 0 L 16\n17 1 1 L 17\n18 0 0 L 17\n18 1 1 L 18\n19 0 0 L 18\n19 1 1 L 19\n20 0 0 L 19\n20 1 1 L 20\n21 0 0 L 20\n21 1 1 L 21\n22 0 0 L 21\n22 1 1 L 22\n23 0 0 L 22\n23 1 1 L 23\n24 0 0 L 23\n24 1 1 L 24\n25 0 0 R 28\n25 1 1 R 25\n26 0 1 R 27\n26 1 1 R 26\n27 0 1 R 27\n27 1 0 L 25\n28 0 0 L 29\n28 1 1 R 25\n29 0 0 R 30\n29 1 1 L 31\n30 0 0 R 29\n30 1 1 R 29\n31 0 0 L 45\n31 1 1 L 28\n32 0 1 R 31\n32 1 1 L 2\n33 0 1 R 13\n33 1 0 R 24\n34 0 1 L 14\n34 1 0 L 17\n35 0 1 L 13\n35 1 0 L 17\n36 0 0 R 115\n36 1 0 L 23\n37 0 0 L 35\n37 1 1 L 92\n38 0 1 R 8\n38 1 1 R 38\n39 0 1 R 35\n39 1 1 L 37\n40 0 0 L 93\n40 1 1 L 119\n41 0 0 L 34\n41 1 1 L 36\n42 0 0 L 33\n42 1 1 L 51\n43 0 1 L 22\n43 1 0 L 44\n44 0 0 L 140\n44 1 1 L 39\n45 0 0 R 25\n45 1 1 L 65\n46 0 0 L 43\n46 1 1 R 42\n47 0 1 L 2\n47 1 1 L 47\n48 0 0 L 61\n48 1 1 L 1\n49 0 1 L 9\n49 1 0 L 20\n50 0 1 R 49\n50 1 0 L 13\n51 0 0 L 50\n51 1 0 R 75\n52 0 0 R 12\n52 1 1 R 38\n53 0 0 L 54\n53 1 0 L 9\n54 0 1 L 22\n54 1 1 L 57\n55 0 0 L 18\n55 1 1 L 58\n56 0 0 R 37\n56 1 0 L 18\n57 0 0 L 56\n57 1 1 L 92\n58 0 0 L 34\n58 1 1 L 53\n59 0 1 L 15\n59 1 0 L 17\n60 0 0 L 58\n60 1 1 L 33\n61 0 0 L 42\n61 1 1 R 110\n62 0 0 L 68\n62 1 1 L 41\n63 0 0 L 118\n63 1 1 L 139\n64 0 0 L 51\n64 1 1 L 60\n65 0 0 L 65\n65 1 1 L 127\n66 0 1 R 49\n66 1 1 R 58\n67 0 1 L 10\n67 1 0 L 66\n68 0 0 L 67\n68 1 1 R 60\n69 0 0 L 92\n69 1 1 L 64\n70 0 0 L 69\n70 1 1 L 61\n71 0 0 L 121\n71 1 1 L 62\n72 0 0 L 60\n72 1 1 L 71\n73 0 0 R 130\n73 1 1 L 72\n74 0 0 L 73\n74 1 1 L 71\n75 0 0 R 0\n75 1 1 L 22\n76 0 0 L 40\n76 1 0 L 19\n77 0 0 L 74\n77 1 1 R 97\n78 0 0 L 107\n78 1 1 L 70\n79 0 0 L 62\n79 1 1 R 108\n80 0 0 L 108\n80 1 1 L 79\n81 0 0 R 105\n81 1 1 R 91\n82 0 0 L 85\n82 1 1 L 81\n83 0 0 R 89\n83 1 1 L 62\n84 0 0 R 91\n84 1 1 R 132\n85 0 0 R 99\n85 1 1 L 69\n86 0 0 L 81\n86 1 1 L 84\n87 0 0 L 86\n87 1 1 R 102\n88 0 0 L 84\n88 1 1 L 87\n89 0 0 L 109\n89 1 1 L 88\n90 0 0 L 69\n90 1 1 L 85\n91 0 0 L 90\n91 1 1 L 79\n92 0 1 R 52\n92 1 0 L 22\n93 0 0 L 120\n93 1 1 L 69\n94 0 0 L 139\n94 1 1 L 91\n95 0 0 L 94\n95 1 1 R 104\n96 0 0 L 79\n96 1 1 L 60\n97 0 0 L 79\n97 1 1 L 96\n98 0 0 L 84\n98 1 1 L 91\n99 0 0 L 98\n99 1 1 L 97\n100 0 0 L 99\n100 1 1 L 95\n101 0 0 L 100\n101 1 1 L 89\n102 0 0 L 101\n102 1 1 L 82\n103 0 0 L 102\n103 1 1 L 80\n104 0 0 L 77\n104 1 1 L 103\n105 0 0 L 83\n105 1 1 L 104\n106 0 0 L 105\n106 1 1 L 78\n107 0 0 R 88\n107 1 1 R 138\n108 0 0 L 70\n108 1 1 R 73\n109 0 0 L 71\n109 1 1 R 97\n110 0 0 L 62\n110 1 1 L 109\n111 0 0 L 48\n111 1 1 L 76\n112 0 0 L 126\n112 1 1 L 113\n113 0 1 L 126\n113 1 0 L 55\n114 0 0 L 39\n114 1 0 L 24\n115 0 0 L 59\n115 1 1 L 114\n116 0 0 L 92\n116 1 1 L 115\n117 0 0 L 138\n117 1 0 L 12\n118 0 1 L 19\n118 1 1 L 117\n119 0 0 L 63\n119 1 0 L 19\n120 0 0 L 112\n120 1 1 L 62\n121 0 1 L 15\n121 1 1 L 125\n122 0 0 L 58\n122 1 1 L 121\n123 0 0 L 122\n123 1 0 L 125\n124 0 0 L 116\n124 1 1 L 123\n125 0 1 R 46\n125 1 0 L 9\n126 0 1 R 1\n126 1 1 L 49\n127 0 1 L 120\n127 1 1 L 128\n128 0 0 L 129\n128 1 1 L 124\n129 0 0 L 111\n129 1 1 L 116\n130 0 0 L 110\n130 1 1 L 83\n131 0 0 L 109\n131 1 1 L 69\n132 0 0 L 131\n132 1 1 L 130\n133 0 0 L 83\n133 1 1 L 132\n134 0 0 L 133\n134 1 1 L 108\n135 0 0 L 134\n135 1 1 L 107\n136 0 0 L 135\n136 1 1 L 106\n137 0 0 L 136\n137 1 1 L 77\n138 0 0 L 137\n138 1 1 L 78\n139 0 0 R 87\n139 1 1 R 95\n" ∧
+    String.ofList (List.flatMap (fun l => List.map FusionSearch.glyph l ++ ['\n']) FusionSearch.programRows) =
+        "CAZ*+*+Z*AZ*+*+Z*CAZ*+*+Z*A**\nBCA*C*+*+Z*BBA*C*+*+Z**\nBA*BC**+BAC*+**\nBCA**BC*A**\nBC*ABC**+ZC*C***\nBC*ABAC*+*+Z***+\nCA*BA*BC**+*+\nCA*BAZ*+*BC*+**+\n" ∧
+      FusionSearch.programRows.length = 8 ∧
+        Gate42.word.length = 139 ∧
+          NFCS.Binary.compact.states = 140 ∧
+            NFCS.Binary.validRows NFCS.Binary.compact = Bool.true ∧
+              NFCS.Binary.haltEdges NFCS.Binary.compact = 1 ∧
+                (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ Gate42.Generated 2) ∧
+                  (NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔
+                      FusionSequents.Proves [] (0, 1)) ∧
+                    (¬NFCS.Binary.Halts NFCS.Binary.compact { q := 0, left := 0, right := 0 } ↔ ∃ M, M.Laws Bool.true) ∧
+                      (Published.Halts Published.machine ↔ Arith.Proof Arith.Formula.bot) ∧
+                        ∀ (k : Nat), (NFCS.Binary.run NFCS.Binary.compact k { q := 0, left := 0, right := 0 }).q ≠ 140
+'FusionModel.verified140' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z2_140 passed 59 axiom reports, including 13 required endpoints.
+replaying ModelAudit
+replaying Converse
+replaying Orbit
+replaying PrefixRows
+replaying Transfer
+replaying Assignment
+replaying Interpret
+replaying RowTruth
+replaying Paths
+replaying Arithmetic
+replaying Valuation
+replaying Storage
+replaying Iteration
+replaying Common
+replaying Definable
+replaying Maximal
+replaying Tests
+replaying Axes
+replaying ArithSyntax
+replaying World
+replaying Points
+Z2_140 kernel replay passed for all 21 model and audit modules.

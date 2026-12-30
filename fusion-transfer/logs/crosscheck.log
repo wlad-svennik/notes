@@ -1,0 +1,56 @@
+LT161: 162 -> 161 working states, 2 successor sites, 387606 blank steps to address 342
+  startup: 432506 original, 387598 shortcut alone, 387606 combined
+  11 rows, 217 symbols, 110 safe entries, 87 cache bits
+  2904 -> 2901 instructions, 195685 instruction/support pairs, 4261 paths
+  longest path 292 controller steps, extra zero tests {'C': 1, 'L': 40, 'O': 4, 'R': 1}
+  register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+  machine SHA-256 359e7ab5bbb02c00de2bec775b514933ce7f48e6515037031c85b526cb0fc024
+PA139: 140 -> 139 working states, 1 successor sites, 387606 blank steps to address 342
+  startup: 432506 original, 387598 shortcut alone, 387606 combined
+  8 rows, 133 symbols, 80 safe entries, 91 cache bits
+  1928 -> 1925 instructions, 128145 instruction/support pairs, 2828 paths
+  longest path 284 controller steps, extra zero tests {'C': 1, 'L': 23, 'O': 4, 'R': 1}
+  register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+  machine SHA-256 d3a693ae328a456cf6251ffdfd5907f1aa61082fe3f6b25d684c6aeedd3f734a
+SOLO172: 173 -> 172 working states, 2 successor sites, 386602 blank steps to address 1622
+  startup: 431502 original, 386594 shortcut alone, 386602 combined
+  12 rows, 292 symbols, 120 safe entries, 46 cache bits
+  3613 -> 3610 instructions, 238213 instruction/support pairs, 5291 paths
+  longest path 298 controller steps, extra zero tests {'C': 1, 'L': 70, 'O': 5, 'R': 1}
+  register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+  machine SHA-256 1c10ae16039c47f405c9ba0aa228c466dbd9030699e1a00bb8073bae777e528d
+Z149: 150 -> 149 working states, 2 successor sites, 388600 blank steps to address 342
+  startup: 433500 original, 388592 shortcut alone, 388600 combined
+  8 rows, 192 symbols, 80 safe entries, 44 cache bits
+  2622 -> 2619 instructions, 174369 instruction/support pairs, 3845 paths
+  longest path 262 controller steps, extra zero tests {'C': 1, 'L': 36, 'O': 4, 'R': 1}
+  register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+  machine SHA-256 becd87e1952cc9b72af88ba2b6338aab9d695bf6e77c2d8eec4a5c9a1effffcf
+Z2_138: 139 -> 138 working states, 2 successor sites, 387606 blank steps to address 342
+  startup: 432506 original, 387598 shortcut alone, 387606 combined
+  7 rows, 129 symbols, 70 safe entries, 46 cache bits
+  1840 -> 1837 instructions, 123041 instruction/support pairs, 2699 paths
+  longest path 278 controller steps, extra zero tests {'C': 1, 'L': 24, 'O': 4, 'R': 1}
+  register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+  machine SHA-256 a2f06d9187a5988efc00d4c704d8f29988b00e9751a0f5842a6085dfddc63ff2
+Z2_140: 141 -> 140 working states, 1 successor sites, 393570 blank steps to address 342
+  startup: 438470 original, 393562 shortcut alone, 393570 combined
+  8 rows, 139 symbols, 80 safe entries, 44 cache bits
+  1984 -> 1981 instructions, 131073 instruction/support pairs, 2910 paths
+  longest path 280 controller steps, extra zero tests {'C': 1, 'L': 25, 'O': 4, 'R': 1}
+  register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+  machine SHA-256 c735fcfa658fa0607ddba250ce91a5efc30ff4d80bf6662c69d2ee5cc9f44461
+ZF142: 143 -> 142 working states, 1 successor sites, 391582 blank steps to address 342
+  startup: 436482 original, 391574 shortcut alone, 391582 combined
+  7 rows, 155 symbols, 70 safe entries, 1385 cache bits
+  2141 -> 2138 instructions, 142241 instruction/support pairs, 3140 paths
+  longest path 270 controller steps, extra zero tests {'C': 1, 'L': 30, 'O': 4, 'R': 1}
+  register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+  machine SHA-256 20851cba4a5ba83f7f89042977bcc804d0fc7a76b45fc3d54eaa5aa6084e6ec8
+ZF144: 145 -> 144 working states, 1 successor sites, 391582 blank steps to address 342
+  startup: 436482 original, 391574 shortcut alone, 391582 combined
+  8 rows, 165 symbols, 80 safe entries, 44 cache bits
+  2285 -> 2282 instructions, 152257 instruction/support pairs, 3351 paths
+  longest path 268 controller steps, extra zero tests {'C': 1, 'L': 31, 'O': 4, 'R': 1}
+  register tests {'ordinary': 768, 'install': 600, 'invalid_borrow': 1}
+  machine SHA-256 d0128616b6a3bab15d9658fb4332503a9b58cf722687f36b8a55252730b42be8
