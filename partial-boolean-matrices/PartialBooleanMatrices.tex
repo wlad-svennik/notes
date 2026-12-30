@@ -15,7 +15,7 @@
 \fancyhead[L]{\small\scshape Random partial Boolean matrices}
 \fancyhead[R]{\small R. Gutin}
 \fancyfoot[C]{\small\thepage}
-\ifpublicdraft\fancyfoot[L]{\footnotesize\color{accent}Research draft 2 \quad 30 December 2026}\fi
+\ifpublicdraft\fancyfoot[L]{\footnotesize\color{accent}Research draft 3 \quad 30 December 2026}\fi
 \renewcommand{\headrulewidth}{.3pt}
 \setlength{\parindent}{1.3em}
 \setlength{\emergencystretch}{1.8em}
@@ -24,7 +24,6 @@
 \allowdisplaybreaks[2]
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{prop}[thm]{Proposition}
-\newtheorem{cor}[thm]{Corollary}
 \newtheorem{lem}[thm]{Lemma}
 \theoremstyle{definition}
 \newtheorem{example}[thm]{Example}
@@ -33,6 +32,9 @@
 \newcommand{\Ds}{D_{\rm star}}
 \newcommand{\Dr}{D_{\rm rank}}
 \newcommand{\wh}{\xrightarrow{\mathbb P}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gap}{\mathcal W}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\srcfile}[2]{\href{https://github.com/VonEquinox/Math/blob/75d8b5687eed44c1148b98677de04fe5ddc1c539/research/open-problems-2026-11/nmf_completion/proofs/#1}{#2}}
@@ -42,7 +44,7 @@
 \thispagestyle{plain}
 \begin{center}
 \ifpublicdraft
-{\small\color{accent}\scshape Research draft 2 for comment \quad$\cdot$\quad Not peer reviewed}\par\medskip
+{\small\color{accent}\scshape Research draft 3 for comment \quad$\cdot$\quad Not peer reviewed}\par\medskip
 \fi
 {\LARGE\bfseries Sharp thresholds and resilience for\\[3pt] random partial Boolean matrices\par}
 \bigskip
@@ -51,14 +53,14 @@
 30 December 2026
 \end{center}
 \begin{abstract}
-Independently prescribe each entry of an $n\times n$ matrix to be zero with probability $q$, one with probability $\pi$, and otherwise leave it free. Let $T$ be the minimum Boolean rank over its completions. Put $\ell=\ln(n\pi)$ and $A=(\ln 2)^2$. Suppose $\ell/\ln\ln n\to\infty$ and $q\ell\to\gamma$. The ratio $T/n$ converges in probability to $\min\{1,\gamma/A\}$. For $\gamma>A$, with high probability $T=n$ and every minimum rectangle cover consists entirely of row stars or entirely of column stars. Lowering the rank and destroying this rigidity both require $(n\pi)^{1-A/\gamma+o(1)}$ erasures. At $q=A/\ell$ we show that $n-T=\Theta(n\ln\ln n/\ell)$ with high probability. We obtain the saving by stopping a random row colouring early and covering the missed ones in groups selected from matchings.
+Independently prescribe each entry of an $n\times n$ matrix to be zero with probability $q$, one with probability $\pi$, and otherwise leave it free. Let $T$ be the minimum Boolean rank of a completion. Put $L=\ln n$, $\ell=\ln(n\pi)$ and $A=(\ln 2)^2$. Assume $\ell/\ln L\to\infty$. At $q=A/\ell$ we prove that $\ell(n-T)/n=\ln(L\ell)+O(1)$ with high probability. For fixed $\pi$ in $(0,1)$ this gives a deficit asymptotic to $2n\ln\ln n/\ln n$. The proof searches over partitions of the rows and bounds simultaneous failures in competing covers. More generally, if $q\ell\to\gamma$, then $T/n$ converges in probability to $\min\{1,\gamma/A\}$. For $\gamma>A$, with high probability $T=n$ and every minimum cover consists of row stars or of column stars. Lowering the rank and breaking this rigidity both require $(n\pi)^{1-A/\gamma+o(1)}$ erasures.
 \end{abstract}
 \noindent{\small\textbf{Keywords.} Boolean rank, random matrices, rectangle covers, resilience, group testing.}
 
 \section{Introduction}
-A row of a partial Boolean matrix can always be handled by a single rectangle. So can a column. When does a random instance force every optimal cover to follow one of these two prescriptions? A lower bound of $n-o(n)$ leaves this question open. Even a saving of one rectangle rules out both prescriptions.
+A row of a partial Boolean matrix can always be handled by a single rectangle. So can a column. When does a random instance force every optimal cover to follow one of these two prescriptions? A lower bound of $n-o(n)$ leaves this question open. Even a saving of one rectangle rules out both prescriptions. At the critical choice of the zero probability we determine how many rectangles can be saved, to within an additive $O(n/\ln(n\pi))$.
 
-Let $M$ have independent entries in $\{0,1,*\}$, with probabilities $q,\pi,1-q-\pi$, respectively. Both parameters may depend on $n$. A \emph{legal} rectangle $I\times J$ has nonempty sides in $[n]=\{1,\ldots,n\}$ and contains no prescribed zero. A cover is a list of legal rectangles covering all prescribed ones. We allow overlaps and count multiplicities. We omit empty rectangles. If there are no prescribed ones the empty cover suffices. The minimum size $T=T(M)$ equals the minimum Boolean rank of a completion. Indeed, the union of a cover defines one completion, and a Boolean factorisation of any completion gives a cover by taking supports.
+Let $M$ have independent entries in $\{0,1,*\}$, with probabilities $q,\pi,1-q-\pi$, respectively. Both parameters may depend on $n$. A \emph{legal} rectangle $I\times J$ has nonempty sides in $[n]=\{1,\ldots,n\}$ and contains no prescribed zero. A cover is a list of legal rectangles covering all prescribed ones. We allow overlaps and count multiplicities. We omit empty rectangles. If there are no prescribed ones, the empty cover suffices. The minimum size $T=T(M)$ equals the minimum Boolean rank of a completion. Indeed, the union of a cover defines one completion, and a Boolean factorisation of any completion gives a cover by taking supports.
 
 Call a cover \emph{canonical} if it has exactly $n$ members and, after reordering, they are $\{i\}\times J_i$ for $i\in[n]$, or $I_j\times\{j\}$ for $j\in[n]$. Free entries may be included or omitted. Rigidity concerns the orientation and the singleton sides. Even a rigid partial matrix can have many canonical covers.
 
@@ -66,6 +68,7 @@ An \emph{erasure} replaces a prescribed entry by $*$. Write $\Dr$ for the least 
 \[
                  0\le \Ds\le\Dr,\qquad T\le n.
 \]
+\newpage
 All logarithms are natural unless a base is indicated. With high probability means with probability tending to one as $n\to\infty$. Throughout, put
 \[
   L=\ln n,\quad \mu=n\pi,\quad \ell=\ln\mu,\quad
@@ -100,16 +103,21 @@ There are absolute constants $c,C>0$ such that the following hold with high prob
 \end{enumerate}
 \end{thm}
 
-\begin{cor}[Rank deficit at the critical choice]\label{central}
-Suppose $\ell/\ln L\to\infty$ and $q=A/\ell$. With high probability,
+\begin{thm}[Sharp critical rank deficit]\label{central}
+Suppose $\ell/\ln L\to\infty$ and $q=A/\ell$. There is an absolute constant $C$ such that with high probability
 \[
-       (1-o(1))\frac{n\ln L}{\ell}
-       \ \le\ n-T\ \le\ 16\frac{n\ln L}{\ell}.
+       \left|\frac{\ell}{n}(n-T)-\ln(L\ell)\right|\le C .
 \]
-Thus $n-T=\Theta(n\ln\ln n/\ell)$ with high probability, even though $T/n\wh1$.
-\end{cor}
+\end{thm}
 
-The condition $q\ell\to A$ by itself does not determine exact rank. For example, take $\pi=n^{-1/2}$. The choice $q=A/\ell$ gives $F=1$ and a saving of order $n\ln\ln n/\ln n$, whereas $q=A/(\ell-16\ln L)$ gives $F=L^{16}$ and forces canonical covers. The constants in Theorem~\ref{window} leave a gap within the scale $\ell-A/q=O(\ln\ln n)$.
+Thus $n-T\sim n\ln(L\ell)/\ell$ in probability. On the scale $n\ln L/\ell$ the coefficient depends on the density of prescribed ones. Indeed, with high probability
+\[
+       \frac{\ell(n-T)}{n\ln L}
+           =1+\frac{\ln\ell}{\ln L}+O\!\left(\frac{1}{\ln L}\right).
+\]
+This ratio tends in probability to $2$ when $\ell\asymp L$, in particular for fixed $\pi\in(0,1)$. For $\mu=\exp(L^\theta)$ with $0<\theta<1$ it tends to $1+\theta$, and for $\mu=\exp((\ln L)^2)$ it tends to $1$.
+
+The condition $q\ell\to A$ by itself does not determine exact rank. Take $\pi=n^{-1/2}$, so $\ell=L/2$. At $q=A/\ell$ we have $F=1$ and Theorem~\ref{central} gives $n-T\sim 4n\ln L/L$ in probability. Taking $q=A/(\ell-16\ln L)$ instead gives $F=L^{16}$ and forces canonical covers with high probability.
 
 \begin{example}\label{power}
 If $\pi=n^{\theta-1+o(1)}$, $0<\theta\le1$, and $q=c/\ln n$ with $c\theta>A$, both distances are $n^{\theta-A/c+o(1)}$ with high probability. For the sample $\pi=(\ln n)^{-2}$ and $q=1/\ln n$, the exponent is $1-(\ln2)^2=0.519546\ldots$. In the fully specified model $\pi=1-q$, the choice $q=A/\ln n$ gives $F=1-q$, so Theorem~\ref{window}(i) applies.
@@ -117,27 +125,35 @@ If $\pi=n^{\theta-1+o(1)}$, $0<\theta\le1$, and $q=c/\ln n$ with $c\theta>A$, bo
 \subsection{Relation to earlier work}
 For a fully specified matrix the cover number is also the biclique cover number of its bipartite graph. For a partial matrix the host graph consists of the ones and the free entries, and only the edges corresponding to ones need covering. In set-basis language, each column specifies a lower and an upper bound on a union of basis sets. Damaschke, Sheikh Muhammad and Wiener~\cite[Theorem~1]{DSW} connect exact set bases to strict group testing.
 
+There is also a formulation using cover-free families. Let $B_i$ be the set of labels of rectangles whose row set contains $i$, and $Z_j$ the zero set of column $j$. After extending each rectangle to all legal columns, a prescribed one at $(i,j)$ is covered precisely when
+\[
+                    B_i\setminus\bigcup_{h\in Z_j}B_h\ne\varnothing .
+\]
+Conversely, each used label gives a row set and hence a rectangle if it has any legal columns. For a complete matrix the test applies to every $i\notin Z_j$. This is the edge-identifying condition of Idalino and Moura~\cite[Definition~3.2]{IM} for one edge at a time on the hypergraph with edges $Z_j$. Parida~\cite[pp.~67--68]{Par} denotes the minimum number of labels for this hypergraph $H$ by $t_e(H)$. Free entries remove some of the tests.
+
 Pourmoradnasseri and Theis~\cite{PT} studied rectangle covers of fully specified random matrices, including dense matrices and fractional covers. For independent fair bits, Shitov~\cite[Lemmas 15 and 18]{Sh} proved the canonical-cover conclusion. It implies primeness in the Boolean matrix monoid. Indeed, in a Boolean factorisation $B C$ of order $n$ the $n$ terms give rectangles. A canonical cover makes $B$ or $C$ a permutation matrix. Conversely a noncanonical cover defines a completion by taking its union and gives a factorisation with neither factor a permutation, padding with empty terms if necessary. Thus, provided every row has at least two prescribed ones to exclude permutation completions, $\Ds>0$ is equivalent to primeness of every completion.
 
 On complete inputs $\Dr$ is the Hamming distance to the set of matrices of Boolean rank at most $n-1$. Erasing the changed entries proves one inequality, and completing the erased entries by the union of a cover proves the other. Distance to smaller Boolean rank also occurs in the approximation problem of Fomin, Golovach and Panolan~\cite[problem A3]{FGP}.
 
 The closest antecedents are Zhang's preprint~\cite{Z} on the completion question of Kubjas and Mets\"alampi~\cite{KM} and a separate public research archive~\cite{V}. We give precise locations because results for partial matrices can be missed if one searches only for Boolean rank.
 \begin{itemize}[leftmargin=1.5em,itemsep=4pt]
-\item Zhang~\cite[Lemmas 3 and 4 and Section 3]{Z} gives a colouring argument, the sharp scalar bound for the blocking probability and a random obstruction to $\alpha n$ rectangles for fixed $\alpha<1$. In the sample of Example~\ref{power} with $\pi=(\ln n)^{-2}$, the obstruction works when $c>A\alpha$. It is the intermediate support obstruction that gives a Boolean lower bound. A large nonnegative completion rank alone would not give it.
-\item The \srcA{543-L578}{positive-budget argument in file 02} of~\cite{V} already contains the general scale $\ell/\ln L\to\infty$. To see the lower bound on the limiting ratio, fix $0<\alpha<\min(1,\gamma/A)$ and take $r=\lfloor\alpha n\rfloor$, $P=\lfloor r\min(\mu,r)\rfloor$ and $\rho=P/r$. Then $\ln\rho=\ell+O(1)$. For $A\alpha<c'<\gamma$, thin the observations independently to zero and one probabilities $c'/\ln\rho$ and $\min\{P/(4n^2),L^{-2}\}$. Both probabilities are eventually available. The estimates there use $r\le\alpha n$ and preclude a cover of size $r$ in this thinned instance. Restoring observations cannot decrease $T$. The corresponding upper bound follows by adapting the colouring argument to avoid only the zeros. We include a proof of the ratio for completeness.
+\item Zhang~\cite[Lemmas 3 and 4 and Sections 3.1--3.3]{Z} gives a colouring argument, the sharp scalar bound for the blocking probability and a random obstruction to $\alpha n$ rectangles for fixed $\alpha<1$. In the sample of Example~\ref{power} with $\pi=(\ln n)^{-2}$, the obstruction works when $c>A\alpha$. It is the intermediate support obstruction that gives a Boolean lower bound. A large nonnegative completion rank alone would not give it.
+\item The \srcA{543-L578}{positive-budget argument in file 02} of~\cite{V} already contains the general scale $\ell/\ln L\to\infty$. To see the lower bound on the limiting ratio, fix $0<\alpha<\min(1,\gamma/A)$ and take $r=\lfloor\alpha n\rfloor$, $P=\lfloor r\min(\mu,r)\rfloor$ and $\rho=P/r$. Then $\ln\rho=\ell+O(1)$. For $A\alpha<c'<\gamma$, thin the observations independently to zero and one probabilities $c'/\ln\rho$ and $\min\{P/(4n^2),L^{-2}\}$. Both probabilities are eventually available. The estimates there use $r\le\alpha n$ and preclude a cover of size $r$ in this thinned instance. Restoring observations cannot decrease $T$. The corresponding upper bound follows by adapting the colouring argument to avoid only prescribed zeros. We include a proof of the ratio for completeness.
 \item The \srcA{441-L474}{full-rank argument in file 02} and the \srcB{114-L145}{prime-certificate argument in file 07} of~\cite{V} give exact rank and rigidity for large constants. Their sample has $q=1024/(\theta L)$ and $\pi=n^{\theta-1}/4$ for $0<\theta<1$. The \srcB{150-L174}{resilience argument in file 07} permits $n^\xi$ erasures for any fixed $\xi<1$ by choosing the sampling parameters accordingly. Its dense result gives linear resilience at fair density. At that density our exponent alone is weaker. Our statements locate the sharp leading constant for rigidity and give matching exponents at the given sampling probabilities.
 \end{itemize}
 
-At $q=A/\ell$ the upper bound on the \emph{deficit} is a quantitative refinement of the obstruction in~\cite[Section~3]{Z} and \srcA{568-L576}{file 02} of~\cite{V}. The other direction requires a cover that saves rectangles. We adapt Zhang's colouring and use a matching to group the missed ones. The compatibility graph on a matching occurs in Pourmoradnasseri and Theis~\cite[Section~5.3]{PT}. They seek a cross-free submatching, whereas we seek entries that fit into one legal rectangle. We use the greedy argument of Alon, Krivelevich and Sudakov~\cite[proof of Corollary~2.2]{AKS} and its application to matchings by Alon et al.~\cite[proof of Lemma~4.12]{ACD}. Sarkar and Colbourn~\cite{SC} likewise colour conflicts among uncovered interactions in a covering array construction.
+Theorem~\ref{central} concerns a saving fraction tending to zero. Setting $q=A/L$ in Zhang's model with $\pi=L^{-2}$ gives $\ell=L-2\ln L$ and $F=L^{-2}$. Here $F=1$. The fixed-$\alpha$ obstruction in~\cite{Z} and the disjoint tests in \srcA{568-L576}{file 02} of~\cite{V} lose powers of $L$ that matter at this precision. In particular, counting all lists of $n$ sets of size $O(L^2)$ gives a logarithmic cost of order $nL^3$. The critical estimate below needs a cost of order $nL\ell$ for the most efficient lists. A separate \srcA{514-L537}{sparse argument in file 02} already truncates large rectangles and exposes zeros before ones. It takes $\rho=(\ln r)^{B+o(1)}$ for fixed $B>1$. With $r\asymp n$ and $\mu\asymp\rho$ this gives $\ell/\ln L\to B$, outside the range of Theorem~\ref{central}. We use both truncation and this order of exposure in the converse.
 
-The probability calculation is related to the event that an item is disguised in every pool containing it. See Agarwal, Jaggi and Mazumdar~\cite{AJM}, Aldridge~\cite[Lemma~4]{Ald}, Coja-Oghlan, Gebhard, Hahn-Klimroth and Loick~\cite[Section~3]{CO} and Bay, Scarlett and Price~\cite{BSP}. Here a cover can be chosen after seeing all entries. We therefore need a simultaneous assertion over possible families of pools on both axes.
+The blocking calculation also occurs in group testing, where one studies the event that an item is disguised in every pool containing it. See Agarwal, Jaggi and Mazumdar~\cite{AJM}, Aldridge~\cite[Lemma~4]{Ald}, Coja-Oghlan, Gebhard, Hahn-Klimroth and Loick~\cite[Section~3]{CO} and Bay, Scarlett and Price~\cite{BSP}. Pruning frequent indices, handling singletons and using positive association before selecting independent tests also appear in Alon, Bar-Noy, Linial and Peleg's work on radio networks~\cite[Appendix~A of the author version]{ABLP}. Here a cover can be chosen after seeing all entries. We therefore need a simultaneous assertion over possible families of pools on both axes.
 
 \subsection{Proof strategy}
 Suppose $n-1$ rectangles are specified by their row sets, leaving the column sets unrestricted. A single uncovered row may suffice to refute the proposed cover, but a union bound over all $n-1$ row sets spends far too much on this event. The earlier archive already counts lists local to a row. Our argument selects several disjoint local lists and records them together with the few sets on the other axis. Testing only columns untouched by the latter sets makes the cost of the record proportional, up to logarithmic factors, to the number of selected rows. The same tests survive adversarial erasures.
 
 For Theorem~\ref{window} we use affine lines on a small grid of rows. Lines through a point have disjoint sets of other points. Estimating correlations between overlapping grids lets us find many disjoint grids on which every required cell is covered.
 
-For Corollary~\ref{central} we colour all rows. Stopping early saves about $n\ln L/\ell$ rectangles but may leave as many as $2nL$ ones uncovered. A density bound that holds for every large square submatrix allows us to cover these ones with only $O(n/\ell)$ more rectangles, however the colouring was chosen.
+To see the scale in Theorem~\ref{central}, suppose we aim to save a fraction $d$ of the rectangles. Take groups of size about $\ell/\lambda$ and give each row about $(1-d)\ell/\lambda$ groups with disjoint partners. Each group is blocked by a zero in a given column with probability about $1/2$. The expected number of missed ones per row is about $\mu\,2^{-(1-d)\ell/\lambda}=e^{d\ell}$. The logarithm of the number of ways to record the memberships is of order $n\ell L$. Balancing $ne^{d\ell}$ against $n\ell L$ suggests $d\ell=\ln(L\ell)$.
+
+Section~\ref{construct} realises this saving by searching over partitions in blocks of rows. A weighted second moment controls the cost of large overlaps between two designs. Sections~\ref{reduction}--\ref{finish} give the converse. We show that repeated neighbours increase the probability of a miss. This lets us control simultaneous misses for efficient families, and count the remaining families according to the loss in their blocking exponent.
 
 \section{Lower bounds from local tests}\label{lower}
 In this section fix $\kappa>0$ and suppose $\kappa/L\le q<1$. Define
@@ -345,13 +361,12 @@ after increasing $B$. It follows that $\Pr(Y>0)\ge(\E Y)^2/\E Y^2\ge1/2$.
 Now choose $c_2\le1/(2B)$. Then $m=O(L^2\sqrt n)=o(n)$. The events of finding a good subset in disjoint groups are independent, since each uses only its own rows. With high probability at least a third of the $\lfloor n/m\rfloor$ groups contain a good grid. Use one such grid per successful group and row stars on all remaining rows. Each grid saves $P$ rectangles, so the total saving is $\Omega(nP/m)=\Omega(n e^{-BF}/w)$. Finally $w\le\lambda/q+2$.
 \end{proof}
 
-\section{Consequences}\label{concl}
-\subsection{The transition and the limiting rank}
+\section{The transition and the limiting rank}\label{concl}
 \begin{proof}[Proof of Theorem~\ref{window}]
 For $q=1$ we have $\pi=0$ and the assertions are immediate. Part (i) follows from Propositions~\ref{up} and~\ref{saving}. If $F\ge L^{16}$, then $q>A/L$ for large $n$, since $\mu\le n$. Apply Proposition~\ref{lowerprop} with $\kappa=A/2$ and Proposition~\ref{up} to get (ii). In this range (iii) follows by taking logarithms. For $F<L^{16}$, both $\ln(1+F)$ and $\ln(1+\Dr)$ are $O(\ln L)$ by Proposition~\ref{up}, and $0\le\Ds\le\Dr$.
 \end{proof}
 
-The following Boolean version of Zhang's colouring argument~\cite[Lemma~3]{Z} will be used twice. Only prescribed zeros can prevent a colour class from covering a given one.
+For the upper bound in Theorem~\ref{main} we use a Boolean version of Zhang's colouring argument~\cite[Lemma~3]{Z}. Only prescribed zeros can prevent a colour class from covering a given one.
 
 \begin{lem}[Row colouring]\label{colour}
 Let a partial matrix have $N$ prescribed ones and at most $z$ prescribed zeros in any column. For $b=\lceil z/\lambda\rceil+1$ and each positive integer $m$, some family of at most $bm$ legal rectangles misses at most $N2^{-m}$ prescribed ones.
@@ -376,68 +391,382 @@ since $\ell\le L$ and $q\ell\to\gamma$. This also handles $\gamma=0$.
 For $\gamma>A$, we have $\ln F/\ell\to1-A/\gamma>0$. In particular $F\ge L^{16}$ eventually, so $\Ds>0$ with high probability. Divide Theorem~\ref{window}(iii) by $\ell$.
 \end{proof}
 
-\subsection{The rank deficit at the critical choice}\label{critproof}
-Call two prescribed ones \emph{compatible} if neither of their two cross entries is a prescribed zero. Every nonempty pairwise compatible family lies in a legal rectangle. Indeed, every entry in the product of its row and column sets is either a member of the family or a cross entry. A \emph{matching} is a set of entries with distinct rows and distinct columns.
+\section{Finding an economical family of partitions}\label{construct}
+Throughout Sections~\ref{construct}--\ref{finish} we assume the hypotheses of Theorem~\ref{central} and put $z=\ln L$. In this section we prove that for an absolute constant $C_1$, with high probability
+\begin{equation}\label{savings}
+           n-T\ge (n/\ell)\big(\ln(L\ell)-C_1\big).
+\end{equation}
+We use small blocks so that two different prescribed entries in a single column seldom cause simultaneous failures in two candidate designs. At low observation probabilities the same entry can still cause appreciable dependence. A concentration argument at the end lets us tolerate this loss.
 
-\begin{lem}[Covering the missed entries]\label{repair}
-Suppose $A/L\le q\le 1/10$ and put $k=\lfloor L/(80q)\rfloor$. With high probability, every subset $U$ of the prescribed ones can be covered by at most
+\subsection{Random partitions of one block}
+Fix a sufficiently small absolute $\eta>0$, put $u=-\ln(1-q)$ and set
 \[
-                         |U|/k+2\sqrt n
+ w=1+\lceil\lambda/u\rceil,\quad G=\eta L\ell,\quad
+ t=\lceil(\ell-\ln G)/\lambda\rceil,\quad m=w\lfloor n^{1/100}/w\rfloor .
 \]
-legal rectangles, even if $U$ is chosen after seeing the matrix.
+Use $m$ rows and all $n$ columns. A design consists of $t$ independent uniform partitions of these rows into groups of size $w$. Each group is paired with all columns where it contains no zero. This costs at most $mt/w$ rectangles. Multiple rounds of pooling appear in Broder and Kumar~\cite[p.~5]{BK}. The random partitions here are sampled exactly as in the doubly regular design of Tan, Tan and Scarlett~\cite[Section~II]{TTS}. Their blocking calculation appears in Appendix~C, Theorem~5, equation~(133) of the preprint. Here we search for a single design that works for all columns of the realised matrix.
+
+The neighbours of row $i$ are its partners in these groups, excluding $i$ itself. Discard $i$ as a target if any partner occurs twice, leaving every group intact. A discarded row can be covered by one extra star. Every retained row has a neighbourhood $N_i$ of size $D=t(w-1)$, split into $t$ disjoint parts. Put $f=1-(1-q)^{w-1}$. Since $u(w-1)\in[\lambda,\lambda+u)$,
+\begin{equation}\label{pars}
+ w=\ell/\lambda+O(1),\quad t\sim\ell/\lambda,\quad
+ \tfrac12\le f\le(1+q)/2,\quad f^t\le C G/\mu,\quad uD\le\ell+O(1).
+\end{equation}
+Here and below $C$ can change from line to line. The constants in the estimates involving $G$ can be chosen independently of the fixed $\eta$ for all sufficiently large $n$.
+
+Call a design admissible if at most $L^6$ targets are discarded and distinct retained rows have $|N_i\cap N_j|\le D/10$. This holds with probability $1-o(1)$. Indeed the expected number discarded is at most
+$m\binom t2(w-1)^2/(m-1)=O(L^4)$. To check intersections, expose the $t$ groups through $i$. A retained $j$ shares at most one such group. In the other rounds the partners of $j$ are uniform samples without replacement from the available rows, independently across rounds. The probability that $j$ is retained and the intersection exceeds $D/10$ is bounded by
+\[
+                     2^D(2D/m)^{D/10-w}.
+\]
+This follows by specifying the positions of partners in $N_i$ outside the shared round. The bound is $o(m^{-2})$. In what follows sample designs conditional on admissibility.
+
+\subsection{Overlaps between designs}
+For two designs write $B$ for the number of ordered pairs of retained targets $i,j$ with $|N_i\cap N'_j|>3D/5$. For each $j$ at most one $i$ qualifies, since two would have more than $D/5$ neighbours in common.
+
+\begin{lem}\label{over}
+Fix an admissible first design and sample an independent admissible second design. Then
+\[
+               \pr(B\ge b)\le \exp(-c b t\ln m)\qquad(1\le b\le m)
+\]
+for some absolute $c>0$.
 \end{lem}
 \begin{proof}
-With high probability, every square submatrix of order $s\ge n^{1/4}$ contains at most $2qs^2$ prescribed zeros. Indeed, a binomial upper-tail bound and a union bound give failure probability at most
+First sample the second design without conditioning, using labelled groups. A qualifying $j$ has at least $t/3$ rounds in which its group contains at least $(w-1)/3$ members of a single first neighbourhood. Otherwise the fraction of partners in that neighbourhood is at most $1/3+(2/3)(1/3)=5/9<3/5$. Call such a group exceptional, allowing any first neighbourhood. Each group accounts for at most $w$ targets, so $b$ qualifying targets require at least $bt/(3w)$ exceptional groups, counting the rounds separately.
+
+Retain at most $\lfloor m/(2w)\rfloor$ exceptional groups per round. This keeps at least a third of them. Thus some $k=\lceil bt/(9w)\rceil$ group positions qualify, with at most half of any round selected. For fixed positions expose those groups successively. The conditional probability per group is at most
 \[
- \sum_{s=\lceil n^{1/4}\rceil}^{n} n^{2s}\exp(-qs^2/3)=o(1),
+                m\,2^w(2D/m)^{(w-1)/3}\le \exp(-c_0 w\ln m).
 \]
-since $qn^{1/4}/L\to\infty$. Fix any matrix satisfying this condition.
-
-Take a matching of at least $\sqrt n$ entries of $U$, if one exists. Form a graph on the matched entries by joining incompatible pairs. Any $s\ge n^{1/4}$ vertices induce at most $2qs^2$ edges. In fact, every edge has a zero witness in the corresponding $s\times s$ submatrix, and each zero witnesses at most one pair because the entries form a matching.
-
-Select a vertex of minimum degree, remove it and its neighbours, and repeat on the remaining graph. As long as $s\ge n^{1/4}$, the minimum degree is at most $4qs$, so at least $(1-5q)s$ vertices remain, using $qs\ge1$ for large $n$. After any $j\le k$ steps the inductive lower bound on the number remaining is
-\[
- \sqrt n(1-5q)^j\ge\sqrt n\,e^{-10qk}\ge n^{3/8},
-\]
-using $5q\le1/2$. Thus all $k$ steps are possible and the selected entries are pairwise compatible.
-
-Cover these $k$ entries by one rectangle and remove them from $U$. Repeat while a matching of size at least $\sqrt n$ exists. This uses at most $|U|/k$ rectangles, with $|U|$ measured initially. Finally, the endpoints of a maximal matching in the remaining set meet every remaining entry. Fewer than $2\sqrt n$ row and column stars therefore suffice.
+Indeed at least half the rows are available and any specified subset of places must hit one of at most $m$ fixed neighbourhoods. The factor $(tm)^k$ for choosing the positions is absorbed by the exponential bound since $w\to\infty$. Conditioning on admissibility costs at most a factor two. Decreasing $c$ proves the claim.
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{central}]
-For the upper bound on the deficit take $\alpha=1-16\ln L/\ell$. Eventually $0<\alpha\le 1-1/L$ since $\ell/\ln L\to\infty$ and $\ell\le L$. We have $q=A/\ell\ge A/L$ and
+\subsection{A weighted second moment}
+For a fixed admissible design $P$ let $E_P$ mean that its retained targets have no missed prescribed one anywhere in the block. Let $a_P$ be the probability of at least one such miss in one column. Each individual miss has probability $\pi f^t$, so $a_P\le C mG/n=o(1)$ and $\pr(E_P)=(1-a_P)^n>0$. For the random matrix consider
 \[
-             F_\alpha=\mu e^{-\alpha A/q}=e^{(1-\alpha)\ell}=L^{16}.
+               Y=\E_P\frac{\ind_{E_P}}{\pr(E_P)},\qquad \E Y=1 .
 \]
-Proposition~\ref{lowerprop}(i) with $\kappa=A$ gives $T>\alpha n$ with high probability.
+The denominator refers to probability over the matrix for that particular design. This weighting avoids any estimate of correlations inside a single design. For two fixed designs $P,P'$ let $b_{PP'}$ be the probability both have a miss somewhere in the same specified column. Independence across columns gives
+\[
+ \frac{\pr(E_P\cap E_{P'})}{\pr(E_P)\pr(E_{P'})}
+ =\left(\frac{1-a_P-a_{P'}+b_{PP'}}{(1-a_P)(1-a_{P'})}\right)^n
+ \le \exp(2n b_{PP'}).
+\]
 
-For the saving, work on the intersection of the event in Lemma~\ref{repair} and the two binomial bounds used in the proof of Theorem~\ref{main}. This event has probability tending to one since $q\to0$. Apply Lemma~\ref{colour} with
+Consider a target pair $i,j$ and write $d=|N_i\cap N'_j|$. The probability of two misses at those targets in the column is at most
+\begin{equation}\label{pair-construction}
+         \pi^{1+\ind_{\{i\ne j\}}} f^{2t}e^{ud}.
+\end{equation}
+Condition on the centres being prescribed ones. Restoring independent zero indicators at those centres in the neighbour tests can only increase the probability of blocking. Now condition on the shared neighbour variables and use Cauchy--Schwarz on the two conditional blocking probabilities. To estimate each second moment take two copies agreeing just on these variables. For one group sharing $s$ partners, the chance of a zero in both copies is
 \[
-           b=\lceil z/\lambda\rceil+1,\qquad
-           m=\lceil(\ell-\ln L)/\lambda\rceil .
+  1-2p+p^2e^{us}= f^2+p^2(e^{us}-1)\le f^2e^{us},
+  \qquad p=(1-q)^{w-1}\le f .
 \]
-The number of missed ones is at most $2n\mu\,2^{-m}\le 2nL$. The initial rectangles cost at most
+Multiply over disjoint groups, using $\sum s=d$. This proves \eqref{pair-construction}.
+
+For $d>3D/5$ use the single miss bound $\pi f^t$ instead. For smaller $d$ sum \eqref{pair-construction} separately on and off the diagonal. By \eqref{pars},
+\begin{equation}\label{second}
+ n b_{PP'}\le C\left(mG^2\mu^{-2/5}+
+               m^2G^2\mu^{3/5}/n+GB\right).
+\end{equation}
+The first two terms are $o(m/L^a)$ for every fixed $a>0$, since $\ell/\ln L\to\infty$, $\mu\le n$ and $m\sim n^{1/100}$. Choose $\eta$ so small that $2CG\le (c/2)t\ln m$ with $c$ from Lemma~\ref{over}. The lemma gives $\E_{P,P'}\exp(2CGB)=1+o(1)$ by summation. Averaging the probability ratio, we obtain
 \[
- \begin{aligned}
- bm &\le \frac{nq}{A}(\ell-\ln L)+O(nq+\ell\sqrt{nL}+\ell)\\
-    &= n-\frac{n\ln L}{\ell}+O(n/\ell),
- \end{aligned}
+                    \E Y^2\le \exp\big(o(m/L^6)\big).
 \]
-where $\ell\le L$ implies $\ell\sqrt{nL}=o(n/\ell)$. Lemma~\ref{repair} covers all misses with at most $2nL/k+2\sqrt n=O(nq)=O(n/\ell)$ further rectangles. Thus $n-T\ge(n/\ell)(\ln L-O(1))$, as required.
+The second moment inequality therefore gives
+\[
+ \pr\{T_{\rm block}\le mt/w+L^6\}
+       \ge\pr(Y>0)\ge \exp\big(-o(m/L^6)\big).
+\]
+Here $T_{\rm block}$ is the optimum for all the rows of the block, including discarded rows.
+
+\subsection{From a rare success to a typical saving}
+The passage from a small success probability to a typical bound by concentration has a precedent in Frieze~\cite{F} and is used explicitly by Heckel~\cite[after (7) in the preprint]{He}. Replacing a row changes the optimum by at most one. Delete that row from every rectangle and use a new star, then interchange the two matrices. Bounded differences on the $m$ independent rows gives a lower-tail bound $\exp(-2s^2/m)$ at distance $s$ below the mean. Comparison with the preceding display gives
+\[
+                 \E T_{\rm block}\le mt/w+L^6+o(m/L^3).
+\]
+Concatenate covers of disjoint blocks and use stars on fewer than $m$ leftover rows. Since $m\sim n^{1/100}$, this gives
+\[
+          \E T\le (n/m)\E T_{\rm block}+m\le nt/w+o(n/L^3).
+\]
+Apply bounded differences again, now on $n$ rows, to get with high probability
+\[
+              T\le nt/w+o(n/L^2).
+\]
+For instance an upward deviation of $n^{2/3}$ suffices. Since $t/w=1-(\ln G+O(1))/\ell$, this proves \eqref{savings}.
+
+
+\section{What a short cover must look like}\label{reduction}
+For the other direction fix a large absolute constant $C_2>0$ to be chosen last and set
+\[
+               d=(\ln(L\ell)+C_2)/\ell,\quad
+               K=\lceil32L/q\rceil,\qquad H_{\rm cut}=\lceil128\ell/q\rceil .
+\]
+We will rule out $T\le n(1-d)$. The cover may be chosen after the matrix is revealed. Every probability estimate used to exclude a list will be made for a fixed list under the original product law.
+
+\subsection{Truncation and removal of stars}
+We adapt the \srcA{514-L537}{sparse truncation} and \srcA{441-L474}{removal of stars} in~\cite{V}. With high probability no legal $K\times K$ rectangle exists, by the bound $n^{2K}e^{-qK^2}$. We also claim that every legal rectangle with shorter side at least $H_{\rm cut}$ contains at most $4K$ prescribed ones, with high probability. We need only consider $H_{\rm cut}<K$, which implies $\ell<L/4$ and $\pi<n^{-3/4}$. Fix $s$ rows with $H_{\rm cut}\le s<K$. The number of columns containing no zero and at least one prescribed one on those rows is binomial with mean at most
+\[
+             s\mu e^{-q(s-1)}\le e^{-qs/2},
+\]
+since $\ln s=O(z)=o(\ell)$. Its probability of reaching $K$ is at most $e^{-qsK/2}\le n^{-16s}$, by counting $K$-subsets. Sum over row choices and transpose. All prescribed ones of any such rectangle then fit in some $K\times K$ square. The probability that some square contains at least $4K$ ones is bounded by
+\[
+                n^{2K}\binom{K^2}{4K}\pi^{4K}=o(1).
+\]
+This proves the claim.
+
+Discard rectangles with shorter side at least $H_{\rm cut}$, allowing
+\[
+                              M_{\rm miss}=4nK
+\]
+missed ones. For each remaining rectangle record only a shorter side, a row or column set of size at most $\min(H_{\rm cut},K)$. Delete from the corresponding axis every index appearing in more than $L^6$ such sets. The total number deleted on both axes is $O(n/L^4)$ since $K=O(L^2)$. Restrict all recorded sets to surviving indices and drop empty sets. Whenever a recorded set becomes a singleton delete its index, restricting again and dropping empty sets. Each such deletion removes at least one set. At the end there are $r$ rows, $s$ columns, $h$ row sets and $k$ column sets. For some absolute $C_3$ and $d_0=d-C_3/L^4$ we have
+\begin{equation}\label{short-budget}
+ h+k\le r+s-n-nd_0,\qquad r,s\ge nd_0\ge n/L.
+\end{equation}
+All sets have size between $2$ and $\min(H_{\rm cut},K)$ and each index is in at most $L^6$ sets. Any prescribed one of the remaining submatrix covered by an undiscarded rectangle is still covered using its restricted short side and all legal extensions of the opposite side. Thus the list leaves at most $M_{\rm miss}$ misses.
+
+\subsection{The cost of a set}
+For $m\ge2$ write
+\[
+        \varphi_m=-\ln(1-(1-q)^{m-1}),\qquad E=\ell+C_4 .
+\]
+For an absolute $C_4$ and fixed constants $0<a_0<b_0$ we have
+\begin{equation}\label{price}
+ m\varphi_m\le E,\qquad
+ m\varphi_m\le E/2\quad\text{if }m\notin[a_0\ell,b_0\ell].
+\end{equation}
+The first inequality follows from Lemma~\ref{cost} since $A/q=\ell$. For the second, put $x=q(m-1)$. In the notation of that proof, $qm\varphi_m\le (x+q)f(x)\le 2xf(x)$. This last expression tends to zero at both ends of $(0,\infty)$. Choosing $a_0$ sufficiently small and $b_0$ sufficiently large makes it at most $A/2$ outside the stated size range. Call sets in the stated size interval regular.
+
+For a fixed row $i$ put independent Bernoulli$(q)$ marks on the other rows. A mark represents a prescribed zero in a given column. Let $A_i$ be the event that every row set $S$ through $i$ has a mark in $S\setminus\{i\}$. Put
+\begin{equation}\label{costs}
+ g_i=-\ln\pr(A_i),\qquad v_i=\sum_{S\ni i}\varphi_{|S|},\qquad
+ w_i=\sum_{S\ni i}E/|S|,\qquad a=Eh/r.
+\end{equation}
+Use primes on the other axis, and $b=Ek/s$. Empty lists have cost zero. Harris's inequality~\cite{Harris} for increasing events in independent bits and \eqref{price} give
+\[
+           0\le g_i\le v_i\le w_i,\qquad \sum_i w_i=ra.
+\]
+For a target $(i,j)$ the two blocking tests are on disjoint inputs, both disjoint from the centre. A miss means that the centre is a prescribed one and both tests hold. Its probability is exactly $\pi e^{-g_i-g'_j}$. Write $x=\min(r,s)/n$. By \eqref{short-budget},
+\begin{equation}\label{ab}
+             a+b\le E(h+k)/(nx)\le E(1-d_0/x)\le E .
+\end{equation}
+
+\subsection{A preliminary simultaneous test}\label{coarse}
+Join tests whose sets of input cells intersect, including the centre. This is a dependency graph, meaning families with no edges between them are independent. Each test uses at most $1+2L^6K$ inputs, and each input occurs in at most this many tests. The degree is at most $L^{18}$ for large $n$. With high probability every list satisfying the preceding size and degree conditions and \eqref{short-budget} that leaves at most $M_{\rm miss}$ misses satisfies
+\begin{align}
+ &a+b\ge\ell-100z, \label{near}\\
+ &\#\{i:g_i<a-200z\}\le n/L^{100},\qquad
+   \#\{j:g'_j<b-200z\}\le n/L^{100}. \label{cheap}
+\end{align}
+
+To prove this, at least $r/(a+1)$ rows have $g_i\le a+1$ by averaging, and at least $s/(b+1)$ columns satisfy the analogous bound. Each count is at least $c n/L^2$. If \eqref{near} fails, their pairs have success probabilities at least $e^{-2}L^{100}/n$. If the first bound in \eqref{cheap} fails, pair those cheap rows with the columns just found. By \eqref{ab} each pair has probability at least $e^{-1-C_4}L^{200}/n$. The other axis is identical. In either case a greedy independent subset of size at least the number of pairs divided by $1+L^{18}$ has expected count at least $nL^{60}$ for large $n$. The probability of at most $M_{\rm miss}=O(nL^2)$ successes is at most $\exp(-c nL^{60})$ by a Chernoff bound for independent indicators. There are at most $\exp(O(nKL))$ lists, including the choice of surviving indices, by recording every set in full. This proves the simultaneous assertion.
+
+We henceforth consider only the deterministic lists satisfying \eqref{near} and \eqref{cheap}. In particular
+\begin{equation}\label{slack}
+             \sum_i(w_i-g_i)=O(rz),\qquad
+             \sum_j(w'_j-g'_j)=O(sz),
+\end{equation}
+by \eqref{costs}, \eqref{cheap} and $r,s\ge n/L$. For the final count define the total loss
+\[
+          \gap=\sum_i(w_i-v_i)+\sum_j(w'_j-v'_j)
+               =\sum_{S}(E-|S|\varphi_{|S|}).
+\]
+The last sum runs over recorded sets on both axes, with multiplicity.
+
+
+\section{Controlling simultaneous misses}\label{dense}
+For $\ell<L/4$ two distinct targets both have to be prescribed ones, and this alone gives sufficient decay. This section treats $\ell\ge L/4$. We work on the row axis. Everything in this section also applies to the column axis with the corresponding notation.
+
+\subsection{What repetitions cost}
+For a row $i$ and another row $y$ let $d_i(y)$ count regular sets containing both, and put
+\[
+                    R_i=\sum_{y\ne i}(d_i(y)-1)_+ .
+\]
+
+\begin{lem}\label{repeat}
+There is an absolute $c>0$ such that $v_i-g_i\ge c q R_i$ for every $i$.
+\end{lem}
+\begin{proof}
+Call each $S\setminus\{i\}$ through $i$ a group. Initially use a different independent mark for every occurrence of every row in the groups. The probability that every group is hit is then $e^{-v_i}$. Identifying copies of a mark can only increase this probability. Indeed, conditional on all other variables the constraints involving these copies are increasing functions on separate bits, and replacing two bits by one increases the expected product. We quantify a subset of these identifications.
+
+At each $y$ pair its occurrences in regular groups arbitrarily, leaving at most one unpaired. This gives at least $R_i/2$ pairs over all $y$. As a multigraph on regular groups these pairs have maximum degree at most $b_0\ell$. Retain a fixed positive fraction of the edges with degree at most $\lfloor a_0\ell/4\rfloor$ at every group. For instance a greedy edge colouring uses at most $2\lceil b_0\ell\rceil$ colours, and we take the largest $\lfloor a_0\ell/4\rfloor$ colour classes, or all if fewer. Each regular group keeps at least $a_0\ell/2$ private bits.
+
+Identify the retained pairs one at a time. At one step let $U,V$ be the two incident groups and let $J$ be the event that all other groups are hit. Conditional on $J$, the chance that both $U,V$ are empty apart from the two pending bits is bounded below by a positive constant. To verify this, expose their other bits successively along the all-unmarked outcome. A bit occurs in at most one group of $J$. If there is such a group, its private reserve remains untouched. Conditional on the preceding exposures and on all constraints of $J$ except that group, the bit is still Bernoulli$(q)$, and the omitted group has probability at least $1-(1-q)^{a_0\ell/2}$ of being hit by its private bits alone. Thus the conditional mark probability after imposing $J$ is at most $Cq$. There are at most $2b_0\ell$ exposures, giving the asserted constant.
+
+On this outcome the conditional probability of satisfying $U,V$ rises from $q^2$ to $q$, and elsewhere it does not decrease. The total probability therefore gains at least $c_1 q\pr(J)$, at least $c_1 q$ times its old value. The remaining identifications are monotone. Taking logarithms proves the lemma.
 \end{proof}
 
-\subsection*{Further questions}
-For $q=A/\ell$, does $(n-T)\ell/(n\ln L)$ converge in probability to a universal constant? Corollary~\ref{central} places any such constant in $[1,16]$. A separate question is where exact rank first becomes typical between $F=cL$ and $F=L^{16}$. Is there a constant $c_*$ giving a transition at $F\sim c_*\ln n$, even for complete matrices?
+Call a regular set crowded if another regular set on the same axis, at a distinct list position, intersects it in at least $a_0\ell/8$ rows. Even identical sets at different positions are counted. Each such set contains $\Omega(\ell^2)$ ordered pairs with multiplicity at least two. Counting these occurrences with multiplicity gives
+\[
+  \sum_i\sum_{y\ne i} d_i(y)\ind_{\{d_i(y)\ge2\}}
+        \le 2\sum_iR_i=O(r\ell z)
+\]
+by Lemma~\ref{repeat} and \eqref{slack}. There are $O(rz/\ell)$ crowded sets, hence $O(rz)$ incidences with them.
+
+Retain as test centres just the rows $i$ with
+\begin{equation}\label{retain}
+      g_i\ge a-200z,\qquad w_i\le a+z^3,\qquad
+      \#\{\text{crowded sets through }i\}\le z^3 .
+\end{equation}
+The fraction excluded is $O(z^{-2})$ by \eqref{cheap}, \eqref{slack} and the incidence bound. For the upper cutoff on $w_i$, use
+$\sum_i(w_i-a)_+=\sum_i(a-w_i)_+=O(rz)$, by \eqref{cheap}. Let $I$ be the retained rows. Since every excluded row except at most $n/L^{100}$ has $v_i\ge a-200z$, we have
+\begin{equation}\label{mean-v}
+ \frac{1}{|I|}\sum_{i\in I} v_i
+        \le a-\frac{1}{r}\sum_i(w_i-v_i)+o(1).
+\end{equation}
+In fact the loss from deletion is at most $O(z^{-1})+O(Ln/(rL^{100}))$ after allowing for the deleted fraction. We keep all rows as possible witnesses.
+
+For $i\in I$, $w_i-g_i=O(z^3)$ and $R_i=O(\ell z^3)$. There is also a uniform bound
+\begin{equation}\label{mult}
+                          \max_{y\ne i}d_i(y)=O(z^3).
+\end{equation}
+To see it, require $y$ to be marked and all groups not containing $y$ to be hit. Harris's inequality gives $\pr(A_i)\ge q\exp(-v_i+c d_i(y))$, since each regular group costs at least a positive constant. Now $\ln(1/q)=O(z)$.
+
+\subsection{A restriction that preserves the marginal probability}
+Put $U_i=\{y\ne i:d_i(y)\ge2\}$. The total occurrences of $U_i$ in regular groups are at most $2R_i$. Write $A_i^*$ for $A_i$ with the extra requirement that at most $z^6$ variables in $U_i$ be marked. This requirement controls how many groups can be hit by repeated neighbours in a joint test.
+
+\begin{lem}\label{trunc}
+For every $i\in I$ and all sufficiently large $n$,
+\[
+                         \pr(A_i^*)\ge \tfrac14 e^{-v_i}.
+\]
+\end{lem}
+\begin{proof}
+There are $O(\ell)$ regular groups by the bound on $w_i$. Keep a regular group $S\setminus\{i\}$ in a collection $\mathcal P$ if it has at least $a_0\ell/2$ members outside $U_i$. Only $O(z^3)$ regular groups are left out by the occurrence bound. Each has bounded cost. The nonregular groups also have total cost $O(z^3)$ by \eqref{price} and $w_i-v_i=O(z^3)$. Write $\mathcal Q$ for all groups outside $\mathcal P$.
+
+Expose the marks on $U_i$. For any group $P$ let $a_P$ be the probability of a hit outside $U_i$, let $J_P$ indicate a hit inside, and put $p_P=\E J_P$. Conditional on the exposed marks, Harris's inequality on the remaining variables bounds the probability of $A_i$ below by
+\[
+       Z\prod_{P\in\mathcal P}\big(a_P+(1-a_P)J_P\big),\qquad
+       Z=\prod_{Q\in\mathcal Q}\big(a_Q+(1-a_Q)J_Q\big).
+\]
+Expand the product over $\mathcal P$. For any chosen subset $D_0\subseteq\mathcal P$, Harris's inequality on the exposed variables yields
+\[
+ \E\Big[ Z\prod_{P\in D_0}J_P\Big]\ \ge\
+ \prod_{Q\in\mathcal Q}\big(a_Q+(1-a_Q)p_Q\big)\prod_{P\in D_0}p_P .
+\]
+With these product bounds the full expansion sums to $e^{-v_i}$. After normalisation, the weights are those of an independent random subset with inclusion probabilities
+$(1-a_P)p_P/(a_P+(1-a_P)p_P)$. Their sum is $O(z^3)$ since $a_P$ is bounded below on $\mathcal P$ and
+$\sum_{P\in\mathcal P}p_P\le 2q R_i=O(z^3)$.
+Consequently terms of degree at most $Cz^3$ carry at least half the product bound for a sufficiently large fixed $C$.
+
+For every such nonzero term the right side of the last display is at least $\exp(-O(z^4))$, since the cost of $\mathcal Q$ is $O(z^3)$ and positive $p_P$ are at least $q$. Imposing the extra restriction reduces each displayed expectation by at most $\pr\{\mathrm{Bin}(|U_i|,q)>z^6\}\le\exp(-\Omega(z^6\ln z))$, since $q|U_i|=O(z^3)$. This comparison is made before multiplying by the nonnegative expansion coefficient. Thus we keep at least half the weight of those terms, proving the assertion.
+\end{proof}
+
+
+\subsection{Two targets on the same axis}
+\begin{lem}\label{joint}
+Suppose $a\ge\ell/4$ and $i,i'\in I$ are distinct. On a common vector of independent marks, each test ignoring its own centre, one has
+\[
+                    \pr(A_i^*\cap A_{i'}^*)\le e^{-v_i-c\ell}
+\]
+for an absolute $c>0$ and all sufficiently large $n$.
+\end{lem}
+\begin{proof}
+For either centre use the regular groups from $\mathcal P$ in Lemma~\ref{trunc}, dropping crowded sets and sets containing both centres. Call the two resulting collections $\mathcal H,\mathcal G$, respectively. Each has $\Theta(\ell)$ groups. Indeed $v_i\ge g_i\ge\ell/4-200z$, nonregular cost is $O(z^3)$, and only $O(z^3)$ regular groups were removed by \eqref{retain}, \eqref{mult} and the occurrence estimate. The same holds for $i'$. The cost dropped at either centre is $O(z^3)$.
+
+Expose $U_i$ with at most $z^6$ marks. Require all groups of $\mathcal H$ to be hit. For those already hit in $U_i$ there is no further condition. The remaining groups require a hit in disjoint private parts $P=H_0\setminus U_i$ of size at least $a_0\ell/2$, for $H_0\in\mathcal H$. These parts have independent product distributions conditioned separately on a hit. All other unexposed bits remain independent and unconditioned. The unconditional probability of the event that $\mathcal H$ is hit is at most
+\[
+      \exp(-g_i+O(z^3))=\exp(-v_i+O(z^3)),
+\]
+since Harris's inequality gives a factor at least $\exp(-O(z^3))$ for adding back the dropped constraints.
+
+On $A_{i'}^*$, at most $O(z^9)$ groups of $\mathcal G$ can be hit by marks in $U_i\cup U_{i'}$, by \eqref{mult} for $i'$ and the two caps. For all other groups $G_0$ we need a hit in
+$V=G_0\setminus(U_i\cup U_{i'})$. These sets $V$ are disjoint. We have not conditioned on the marks of $U_{i^\prime}\setminus U_i$. We will sum over all possible choices of omitted groups. For any conditioned part $P$ above, $|V\cap P|\le a_0\ell/8$, because the supports are distinct and uncrowded. The conditional probability that $V$ is empty of marks is
+\begin{equation}\label{empty}
+        (1-q)^{|V|}
+        \prod_{P}\frac{1-(1-q)^{|P\setminus V|}}{1-(1-q)^{|P|}}
+        \ \ge\ c_5>0.
+\end{equation}
+Indeed $|P\setminus V|\ge 3a_0\ell/8$, and the derivative of $\ln(1-(1-q)^y)$ on this range is $O(q)$. The logarithmic loss in the product is $O(q\sum_P|P\cap V|)=O(1)$.
+
+For completeness, under the above conditional law increasing events on disjoint coordinates are negatively associated. For one independent block conditioned to contain a mark, take increasing functions $F_1,F_2$ of disjoint subsets. With $p_0$ the unconditioned empty probability, their conditional covariance is
+\[
+      -\frac{p_0}{(1-p_0)^2}
+       \big(\E F_1-F_1(0)\big)\big(\E F_2-F_2(0)\big)\le0 .
+\]
+Independent products preserve the inequality by conditioning on one block at a time, since partial expectations remain increasing on disjoint coordinates. Iterating for indicators bounds the probability that all required $V$ are hit by the product of their probabilities.
+
+There are at most $\exp(O(z^9\ln\ell))=\exp(o(\ell))$ choices of groups to omit since $\ell\ge L/4$. By \eqref{empty}, the conditional probability of hitting the rest is at most $\exp(-\Omega(\ell))$ even after this union bound. This estimate is uniform in the exposed pattern. Multiply by the bound for $\mathcal H$ and absorb $O(z^3)$ in the exponent.
+\end{proof}
+
+\section{Counting all candidate covers}\label{finish}
+\subsection{A probability bound for dependent tests}
+We use a form of the Suen--Janson inequality for dependency graphs~\cite{J}. We include the argument to specify the lower-tail estimate needed here.
+
+\begin{lem}\label{tail}
+Let a finite family of events $B_v$ have a dependency graph. Put $p_v=\pr(B_v)$, $N_v$ for the open neighbourhood, $X=\sum_v\ind_{B_v}$ and $m_0=\sum_v p_v$. If
+\[
+    \max_v\Big(p_v+\sum_{u\in N_v}p_u\Big)=o(1),\qquad
+    \sum_{\{v,u\}\text{ edge}}\pr(B_v\cap B_u)=o(m_0),
+\]
+then for every $u\ge0$ we have $\pr(X\le u)\le \exp(u\ln 2-m_0/2+o(m_0))$.
+\end{lem}
+\begin{proof}
+Write $D(S)$ for avoidance of all events in $S$. First,
+$\pr(B_v\mid D(S))\le 2p_v$ for $v\notin S$. Induct on $|S|$, putting $S_0=S\setminus N_v$. If $S_0=S$ use independence. Otherwise the numerator after conditioning on $D(S_0)$ is at most $p_v$, and the conditional probability of avoiding $S\setminus S_0$ is at least $1-2\sum_{u\in N_v}p_u$ by induction. The induction is simultaneous with positivity of the avoidance probabilities, obtained by adjoining one event at a time.
+
+In the other direction
+\[
+ \pr(B_v\mid D(S))
+ \ge p_v-\sum_{u\in S\cap N_v}\pr(B_v\cap B_u\mid D(S_0))
+ \ge p_v-2\sum_{u\in S\cap N_v}\pr(B_v\cap B_u).
+\]
+For the second inequality, discard the neighbours of $u$ from $S_0$, use independence of the pair from the remaining events, and bound the denominator as before. Multiplying conditional avoidance probabilities in any order gives at most
+$\exp(-m_0+2\sum_{\{v,u\}\text{ edge}}\pr(B_v\cap B_u))$.
+Independently keep each event with probability $1/2$ by adjoining its own coin. Avoidance now has probability $\E 2^{-X}$, with all marginals halved and joint probabilities quartered. Markov's inequality gives the result.
+\end{proof}
+
+
+\subsection{Choosing the tests}
+In the dense range $\ell\ge L/4$ retain the rows $I$ and the corresponding columns $J$ from \eqref{retain}. Test the prescribed centre and the two restricted events $A_i^*$ and $(A'_j)^*$. In the sparse range $\ell<L/4$ retain all rows except those with $g_i<a-200z$, and likewise for columns. Use the original events $A_i,A'_j$ there. In both ranges the retained fractions tend to one and \eqref{mean-v} holds on both axes. In the sparse case \eqref{cheap} removes a fraction $O(L^{-99})$ at each axis, and $a,b=O(L)$, so the possible increase in either mean is $o(1)$. The number of successful tests is a lower bound for the number of misses. Denote the individual probabilities by $p_{ij}$. By Lemma~\ref{trunc}, independence of the two axes, \eqref{near} and the retained lower bounds on $g_i,g'_j$,
+\begin{equation}\label{marg}
+           \tfrac1{16}\pi e^{-v_i-v'_j}\le p_{ij}
+                \le \pi e^{-g_i-g'_j}\le L^{500}/n .
+\end{equation}
+The dependency graph from Section~\ref{coarse} still works. Its degree is at most $L^{18}$, proving the first hypothesis of Lemma~\ref{tail}.
+
+We check the second hypothesis by comparing the joint probability of any distinct pair to that of the first target.
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item If $\ell<L/4$, expose the zero indicators first as in \srcA{514-L537}{file 02} of~\cite{V}. At nonzeros prescribe ones independently with probability $\pi/(1-q)$. The second centre must be a one, so the ratio is at most $\pi/(1-q)\le 2n^{-3/4}$.
+\item In the dense range, if the rows and columns are both different the two tests share at most two cross cells, used only as zero indicators. Every pattern there has probability at least $q^2$ for large $n$. Conditional independence gives a ratio at most $q^{-2}$ times the second marginal, hence at most $O(L^{502}/n)$.
+\item Suppose two distinct rows use the same column $j$ in the dense range. If $b\ge\ell/4$, the second test needs a column-list blocking event on its own row, excluding column $j$. This is independent of the first test and has probability at most $\exp(-b+200z)$. Otherwise $a\ge\ell/4$ by \eqref{near}. Apply Lemma~\ref{joint} in column $j$. Requiring both centres to be ones forces their marks to be absent. Even though the restricted tests need not be monotone, this conditioning raises the bound by at most $(1-q)^{-2}$. The first column-list event is independent of that column and cancels in the ratio. Dropping the second column-list event and using Lemma~\ref{trunc} for the first row gives a ratio at most $4\pi(1-q)^{-2}e^{-c\ell}$. The common-row case follows by transposition.
+\end{itemize}
+Every ratio is $o(L^{-18})$, uniformly. Summing first over neighbours of one test therefore gives $o(1)$ times its marginal. This gives the second hypothesis.
+
+\subsection{The final union bound}
+For a fixed list let $m_0$ denote the expected number of successful retained tests. By \eqref{marg}, Jensen's inequality on each axis, and \eqref{mean-v},
+\[
+  m_0\ge c\,rs\pi\exp(-a-b+\gap/n).
+\]
+Here the two nonnegative cost losses divided by $r,s$ sum to at least $\gap/n$. Use $\pi=e^\ell/n$, $rs\ge n^2x^2$ and \eqref{ab} to get
+\[
+   m_0\ge c' n x^2 \exp(\ell d_0/x+\gap/n)
+       \ge c'' n L\ell \exp(C_2+\gap/n).
+\]
+Indeed $x^2 e^{y/x}$ decreases on $(0,1]$ when $y>2$, and $\ell d_0=\ln(L\ell)+C_2-o(1)$. The constants here are independent of $C_2$.
+
+Group lists by the integer $j_0=\lfloor\gap/n\rfloor$. Every set of size greater than $b_0\ell$ contributes at least $E/2$ to $\gap$, by \eqref{price}. There are at most $2n(j_0+1)/E$ such sets, each of size at most $H_{\rm cut}=O(\ell^2)$. All smaller sets together use at most $nb_0\ell$ incidences. Thus the total number of lists in this class is at most
+\[
+                         \exp\big(C_6 n L\ell(1+j_0)\big).
+\]
+This counts the surviving indices, the orientations, the lengths and every entry in every set. The choice of retained test centres is deterministic. No encoding of the discarded rectangles is necessary.
+
+Since $M_{\rm miss}=4nK=O(n L\ell)$, Lemma~\ref{tail} bounds the probability of at most $M_{\rm miss}$ misses for each such list by
+\[
+    \exp\big(C_7 n L\ell-c_8 n L\ell\, e^{C_2+j_0}\big).
+\]
+Choose $C_2$ so large that $c_8e^{C_2+j_0}\ge C_7+(C_6+1)(1+j_0)$ for every $j_0\ge0$. The union bound, summed over these integers, is $o(1)$. The preliminary exclusions also hold with probability $1-o(1)$. This rules out $T\le n(1-d)$, and together with \eqref{savings} proves Theorem~\ref{central}.\qed
+
+\section*{Further questions}
+For fixed $\pi\in(0,1)$ and $q=A/\ell$, does $\ell(n-T)/n-\ln(L\ell)$ converge in probability to a constant? Theorem~\ref{central} bounds this difference with high probability. A separate question is where exact rank first becomes typical between $F=cL$ and $F=L^{16}$. Is there a constant $c_*$ giving a transition at $F\sim c_*\ln n$, even for complete matrices?
 
 \section*{Acknowledgements and disclosures}
-OpenAI's ChatGPT (Codex) was used extensively to develop the proofs, search the literature, check calculations and draft the manuscript. Its contributions include the disjoint tests, erasure estimates, affine-grid second moment and matching argument.
+OpenAI's ChatGPT (Codex) was used extensively to develop the proofs, search the literature, check calculations and draft the manuscript. Its contributions include the disjoint tests, erasure estimates, the second moments for grids and partitions, and the analysis of repeated neighbours and simultaneous misses in the critical case.
 \ifpublicdraft
 This draft has not been peer reviewed.
 \fi
 
 \smallskip\noindent\textbf{Data availability.} This theoretical work uses no empirical data.
 
-\clearpage
 \begin{thebibliography}{99}
 \small
 \bibitem{AJM}
@@ -452,23 +781,22 @@ M. Aldridge,
 IEEE Trans. Inform. Theory \textbf{65} (2019), no.~4, 2058--2061.
 \doi{10.1109/TIT.2018.2873136}.
 
-\bibitem{ACD}
-N. Alon, J. D. Cohen, B. Dey, T. Griffiths, S. Musslick, K. \"Ozcimder,
-D. Reichman, I. Shinkar and T. Wagner,
-\emph{A graph-theoretic approach to multitasking},
-\arxiv{1611.02400v2} (2017), pp.~17--18.
-
-\bibitem{AKS}
-N. Alon, M. Krivelevich and B. Sudakov,
-\emph{List coloring of random and pseudo-random graphs},
-Combinatorica \textbf{19} (1999), no.~4, 453--472.
-\doi{10.1007/s004939970001}.
+\bibitem{ABLP}
+N. Alon, A. Bar-Noy, N. Linial and D. Peleg,
+\emph{Single round simulation on radio networks},
+J. Algorithms \textbf{13} (1992), no.~2, 188--210.
+\doi{10.1016/0196-6774(92)90015-5}.
+See \href{https://web.math.princeton.edu/~nalon/PDFS/radio3.pdf\#page=22}{Appendix~A of the author version}, Proposition~A.1 and Lemmas~A.3--A.7.
 
 \bibitem{BSP}
 W. H. Bay, J. Scarlett and E. Price,
 \emph{Optimal non-adaptive probabilistic group testing in general sparsity regimes},
 Inf. Inference \textbf{11} (2022), no.~3, 1037--1053.
 \doi{10.1093/imaiai/iaab020}. See also \arxiv{2006.01325v6}, Lemmas 3.5--3.7.
+
+\bibitem{BK}
+A. Z. Broder and R. Kumar, \emph{A note on double pooling tests},
+\arxiv{2004.01684} (2020).
 
 \bibitem{CO}
 A. Coja-Oghlan, O. Gebhard, M. Hahn-Klimroth and P. Loick,
@@ -488,11 +816,31 @@ F. V. Fomin, P. A. Golovach and F. Panolan,
 Data Min. Knowl. Discov. \textbf{34} (2020), no.~2, 478--532.
 \doi{10.1007/s10618-019-00669-5}.
 
+\bibitem{F}
+A. M. Frieze, \emph{On the independence number of random graphs},
+Discrete Math. \textbf{81} (1990), no.~2, 171--175.
+\doi{10.1016/0012-365X(90)90149-C}.
+
 \bibitem{Harris}
 T. E. Harris,
 \emph{A lower bound for the critical probability in a certain percolation process},
 Proc. Cambridge Philos. Soc. \textbf{56} (1960), 13--20.
 \doi{10.1017/S0305004100034241}.
+
+\bibitem{He}
+A. Heckel, \emph{The chromatic number of dense random graphs},
+Random Structures Algorithms \textbf{53} (2018), no.~1, 140--182.
+\doi{10.1002/rsa.20757}. See also \arxiv{1603.04836}.
+
+\bibitem{IM}
+T. B. Idalino and L. Moura,
+\emph{Cover-free families on hypergraphs and combinatorial group testing},
+J. Comb. Optim. \textbf{51} (2026), no.~5, article 55.
+\doi{10.1007/s10878-026-01429-0}.
+
+\bibitem{J}
+S. Janson, \emph{New versions of Suen's correlation inequality},
+Random Structures Algorithms \textbf{13} (1998), nos.~3--4, 467--483.
 
 \bibitem{KM}
 K. Kubjas and L. Mets\"alampi,
@@ -500,21 +848,26 @@ K. Kubjas and L. Mets\"alampi,
 Linear Algebra Appl. \textbf{744} (2026), 82--116.
 \doi{10.1016/j.laa.2026.04.032}.
 
+\bibitem{Par}
+P. Parida, \emph{Cover-free families on graphs and hypergraphs},
+PhD thesis, University of Ottawa, 2026.
+\href{https://hdl.handle.net/10393/52009}{Chapter~5, Definitions 5.1.1--5.1.2}.
+
 \bibitem{PT}
 M. Pourmoradnasseri and D. O. Theis,
 \emph{The rectangle covering number of random Boolean matrices},
 Electron. J. Combin. \textbf{24} (2017), no.~2, Paper P2.37.
 \doi{10.37236/5576}.
 
-\bibitem{SC}
-K. Sarkar and C. J. Colbourn,
-\emph{Two-stage algorithms for covering array construction},
-J. Combin. Des. \textbf{27} (2019), no.~8, 475--505.
-\doi{10.1002/jcd.21657}. See also \arxiv{1606.06730}, Section~3.3.
-
 \bibitem{Sh}
 Y. Shitov, \emph{Almost all Boolean matrices are prime},
 preprint, 19 December 2024. \doi{10.13140/RG.2.2.28902.33603}.
+
+\bibitem{TTS}
+N. Tan, W. Tan and J. Scarlett,
+\emph{Performance bounds for group testing with doubly-regular designs},
+IEEE Trans. Inform. Theory \textbf{69} (2023), no.~2, 1224--1243.
+\doi{10.1109/TIT.2022.3210593}. See also \arxiv{2201.03745v2}.
 
 \bibitem{Tau}
 M. T\"aufer,
@@ -532,8 +885,8 @@ BMC Bioinformatics \textbf{7} (2006), 28.
 VonEquinox/Math, \emph{Research archive on nonnegative matrix completion, Question 4}
 (descriptive title, in Chinese), GitHub, 29 November 2026,
 \href{https://github.com/VonEquinox/Math/commit/75d8b5687eed44c1148b98677de04fe5ddc1c539}{commit 75d8b5687eed}.
-See \srcA{441-L474}{02-q4-asymptotic.md, lines 441--474} and
-\srcA{543-L578}{543--578}, and \srcB{114-L174}{07-treewidth.md, lines 114--174}.
+See \srcA{441-L474}{02-q4-asymptotic.md, lines 441--474},
+\srcA{514-L537}{514--537}, \srcA{543-L578}{543--578}, and \srcB{114-L174}{07-treewidth.md, lines 114--174}.
 The links identify the archived revision.
 
 \bibitem{Z}

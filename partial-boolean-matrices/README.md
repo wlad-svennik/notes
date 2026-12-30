@@ -1,30 +1,43 @@
 # Sharp thresholds and resilience for random partial Boolean matrices
 
-**R. Gutin · Research draft 2 for comment · 30 December 2026 · Not peer reviewed**
+**R. Gutin · Research draft 3 for comment · 30 December 2026 · Not peer reviewed**
 
 [Read the paper (PDF)](PartialBooleanMatrices.pdf) · [LaTeX source](PartialBooleanMatrices.tex)
 
-Suppose some entries of a square Boolean matrix are fixed, and the rest can be chosen freely. One rectangle per row always suffices to cover the required ones while avoiding all fixed zeros. When must *every* optimal cover use this construction, up to swapping rows and columns? How many fixed entries must be erased before another cover becomes possible?
+One rectangle per row always suffices to cover the prescribed ones of a partial Boolean matrix while avoiding its zeros. When does every minimum cover have to use one star per row or one star per column? At the critical probability, how many rectangles can we save?
 
-## Results
+Independently prescribe each entry of an $n\times n$ matrix to be zero with probability $q$, one with probability $\pi$, and otherwise leave it free. Let $T$ be the minimum Boolean rank of a completion. Write $L=\ln n$, $\ell=\ln(n\pi)$ and $A=(\ln 2)^2$.
 
-Independently prescribe each entry to be zero with probability $q$, one with probability $\pi$, and otherwise leave it free. Let $T$ be the least Boolean rank of a completion. Write $\ell=\ln(n\pi)$ and $A=(\ln 2)^2$. Assume $\ell/\ln\ln n\to\infty$.
+## The sharp critical deficit
 
-- **Above the threshold** ($q\ell\to\gamma>A$), with high probability $T=n$ and every minimum cover uses either one star per row or one star per column. There can be many choices for the free entries. The erasure costs of breaking this rigidity and reducing the rank both have exponent $1-A/\gamma$ in $n\pi$.
-- **At the critical choice** $q=A/\ell$, Corollary 1.3 gives $n-T=\Theta(n\ln\ln n/\ell)$ with high probability. The ratio $T/n$ still tends to one. The exact choice matters because $q\ell\to A$ alone permits both $T<n$ and $T=n$ with high probability along different sequences.
-- **The finer transition is open.** Theorem 1.2 puts it between $F=c\ln n$ and $F=(\ln n)^{16}$, where $F=n\pi\exp(-A/q)$ and $c$ is a small positive absolute constant.
+**Theorem 1.3** replaces the order bounds in [draft 2](https://github.com/wlad-svennik/notes/tree/62c36e37b85d8b490cc27a94c9ace0c7c6278f85/partial-boolean-matrices). If $\ell/\ln L\to\infty$ and $q=A/\ell$, then for an absolute constant $C$, with high probability
 
-Section 1.1 compares the conclusions with [Zhang's preprint](https://doi.org/10.5281/zenodo.24781504) and the [earlier research archive](https://github.com/VonEquinox/Math/tree/75d8b5687eed44c1148b98677de04fe5ddc1c539/research/open-problems-2026-11/nmf_completion/proofs). Proposition 2.4 bounds the rank using disjoint local obstructions. Lemma 3.2 and Proposition 3.3 handle the wider transition range using overlapping affine grids.
+$$
+\left|\frac{\ell(n-T)}{n}-\ln(L\ell)\right|\le C.
+$$
 
-## What changed in draft 2
+For fixed $\pi\in(0,1)$ this gives $n-T\sim 2n\ln\ln n/\ln n$ in probability. In general the leading coefficient on the scale $n\ln L/\ell$ depends on the number of prescribed ones.
 
-Corollary 1.3 now determines the order of the rank deficit at $q=A/\ell$. The lower bound on the saving has increased by a factor of order $\ln\ln n$ over the [first draft](https://github.com/wlad-svennik/notes/tree/d37653656c07a1a7bff1db41493834ffd475959d/partial-boolean-matrices).
+| Expected ones per row $n\pi$ | Limit in probability of $\ell(n-T)/(n\ln L)$ |
+| --- | --- |
+| $n^\theta$ for fixed $0<\theta<1$ | $2$ |
+| $\exp(L^\theta)$ for fixed $0<\theta<1$ | $1+\theta$ |
+| $\exp((\ln L)^2)$ | $1$ |
 
-The proof in Section 4.2 stops the row colouring early. It then groups uncovered ones in distinct rows and columns so that each group fits into one legal rectangle. Lemma 4.2 allows these groups to be chosen after seeing the matrix. The leading constant in the deficit remains open.
+Section 5 searches over partitions of blocks of rows. A weighted second moment bounds the effect of overlap between two candidate designs. Sections 6–8 prove the converse by estimating the cost of repeated neighbours and controlling the probability that many prescribed ones are missed together. The limiting behaviour of the bounded additive correction remains open.
+
+## Exact rank and resilience
+
+- **Theorem 1.1.** Assume $\ell/\ln L\to\infty$. If $q\ell\to\gamma>A$, then with high probability $T=n$ and every minimum cover consists of row stars or of column stars. The erasure costs of breaking this rigidity and reducing the rank both have exponent $1-A/\gamma$ in $n\pi$.
+- **Theorem 1.2.** Write $F=n\pi\exp(-A/q)$, taking $F=0$ at $q=0$. For a small absolute $c>0$, $F\le cL$ gives $T<n$ with high probability. For $F\ge L^{16}$, exact rank and rigidity hold with high probability. Locating the transition more precisely remains open.
+
+## Earlier work
+
+Section 1.1 credits [Yuao Zhang](https://doi.org/10.5281/zenodo.24781504) for the colouring and blocking arguments and the [VonEquinox/Math archive](https://github.com/VonEquinox/Math/tree/75d8b5687eed44c1148b98677de04fe5ddc1c539/research/open-problems-2026-11/nmf_completion/proofs) for the earlier rank, rigidity and resilience bounds, removal of stars and sparse truncation. It also explains the connection with edge-identifying cover-free families. The paper cites the earlier radio-network, group-testing and probabilistic arguments where they enter the proof.
 
 ## Build
 
-Run the following commands with a standard TeX Live installation. The bibliography is in the source.
+Run both commands with a standard TeX Live installation. The bibliography is in the source.
 
     pdflatex -interaction=nonstopmode -halt-on-error PartialBooleanMatrices.tex
     pdflatex -interaction=nonstopmode -halt-on-error PartialBooleanMatrices.tex
