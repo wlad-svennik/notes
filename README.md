@@ -21,6 +21,8 @@ listed theory proves a contradiction. All counts exclude the halt state.
 | [NF + full Rosser Axiom of Counting (AxCount)](nf-axcount-bb136/) | [136](nf-axcount-bb136/machine.tm) | [Lean 4.35.0 and leanchecker](nf-axcount-bb136/replay.log) verified the blank-tape equivalence. |
 | [NF + full Cantorian Sets (CS)](nf-fiber-bb143/) | [143](nf-fiber-bb143/machine.tm) | Lean verified the [blank-tape equivalence](nf-fiber-bb143/proof/Verified143.lean) and the [finite Mahlo transfer](nf-fiber-bb143/proof/FiniteMahlo143.lean). |
 
+The [OpenTuring proofs for ten machines](openturing-machines/) verify a one-row change that preserves blank-tape halting and the final tape. Each of the three NF machines reaches its startup checkpoint 44,298 steps earlier with the same number of working states.
+
 The [137-state Counting variant](nf-axcount-bb137/) uses a reversed test and a shorter program.
 The earlier [138-state Counting machine](nf-axcount-bb138/) includes a Lean and Nanoda certificate.
 

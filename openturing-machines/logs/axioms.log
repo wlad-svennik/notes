@@ -1,0 +1,192 @@
+'TenMachines.all_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.same_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Bridge.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Bridge.sameRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.NF130.source' does not depend on any axioms
+'TenMachines.NF130.output' does not depend on any axioms
+'TenMachines.NF130.conditions' does not depend on any axioms
+'TenMachines.NF130.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.NF130.originalAccessible' depends on axioms: [propext]
+'TenMachines.NF130.revisedAccessible' depends on axioms: [propext]
+'TenMachines.NF130.original_checkpoint' does not depend on any axioms
+'TenMachines.NF130.revised_checkpoint' does not depend on any axioms
+'TenMachines.NF130.live' does not depend on any axioms
+'TenMachines.AxCount136.source' does not depend on any axioms
+'TenMachines.AxCount136.output' does not depend on any axioms
+'TenMachines.AxCount136.conditions' does not depend on any axioms
+'TenMachines.AxCount136.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.AxCount136.originalAccessible' depends on axioms: [propext]
+'TenMachines.AxCount136.revisedAccessible' depends on axioms: [propext]
+'TenMachines.AxCount136.original_checkpoint' does not depend on any axioms
+'TenMachines.AxCount136.revised_checkpoint' does not depend on any axioms
+'TenMachines.AxCount136.live' does not depend on any axioms
+'TenMachines.CS143.source' does not depend on any axioms
+'TenMachines.CS143.output' does not depend on any axioms
+'TenMachines.CS143.conditions' does not depend on any axioms
+'TenMachines.CS143.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.CS143.originalAccessible' depends on axioms: [propext]
+'TenMachines.CS143.revisedAccessible' depends on axioms: [propext]
+'TenMachines.CS143.original_checkpoint' does not depend on any axioms
+'TenMachines.CS143.revised_checkpoint' does not depend on any axioms
+'TenMachines.CS143.live' does not depend on any axioms
+'TenMachines.PA140.source' does not depend on any axioms
+'TenMachines.PA140.output' does not depend on any axioms
+'TenMachines.PA140.conditions' does not depend on any axioms
+'TenMachines.PA140.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.PA140.originalAccessible' depends on axioms: [propext]
+'TenMachines.PA140.revisedAccessible' depends on axioms: [propext]
+'TenMachines.PA140.original_checkpoint' does not depend on any axioms
+'TenMachines.PA140.revised_checkpoint' does not depend on any axioms
+'TenMachines.PA140.live' does not depend on any axioms
+'TenMachines.Z2_139.source' does not depend on any axioms
+'TenMachines.Z2_139.output' does not depend on any axioms
+'TenMachines.Z2_139.conditions' does not depend on any axioms
+'TenMachines.Z2_139.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z2_139.originalAccessible' depends on axioms: [propext]
+'TenMachines.Z2_139.revisedAccessible' depends on axioms: [propext]
+'TenMachines.Z2_139.original_checkpoint' does not depend on any axioms
+'TenMachines.Z2_139.revised_checkpoint' does not depend on any axioms
+'TenMachines.Z2_139.live' does not depend on any axioms
+'TenMachines.Z2_141.source' does not depend on any axioms
+'TenMachines.Z2_141.output' does not depend on any axioms
+'TenMachines.Z2_141.conditions' does not depend on any axioms
+'TenMachines.Z2_141.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z2_141.originalAccessible' depends on axioms: [propext]
+'TenMachines.Z2_141.revisedAccessible' depends on axioms: [propext]
+'TenMachines.Z2_141.original_checkpoint' does not depend on any axioms
+'TenMachines.Z2_141.revised_checkpoint' does not depend on any axioms
+'TenMachines.Z2_141.live' does not depend on any axioms
+'TenMachines.ZF143.source' does not depend on any axioms
+'TenMachines.ZF143.output' does not depend on any axioms
+'TenMachines.ZF143.conditions' does not depend on any axioms
+'TenMachines.ZF143.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.ZF143.originalAccessible' depends on axioms: [propext]
+'TenMachines.ZF143.revisedAccessible' depends on axioms: [propext]
+'TenMachines.ZF143.original_checkpoint' does not depend on any axioms
+'TenMachines.ZF143.revised_checkpoint' does not depend on any axioms
+'TenMachines.ZF143.live' does not depend on any axioms
+'TenMachines.ZF145.source' does not depend on any axioms
+'TenMachines.ZF145.output' does not depend on any axioms
+'TenMachines.ZF145.conditions' does not depend on any axioms
+'TenMachines.ZF145.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.ZF145.originalAccessible' depends on axioms: [propext]
+'TenMachines.ZF145.revisedAccessible' depends on axioms: [propext]
+'TenMachines.ZF145.original_checkpoint' does not depend on any axioms
+'TenMachines.ZF145.revised_checkpoint' does not depend on any axioms
+'TenMachines.ZF145.live' does not depend on any axioms
+'TenMachines.Z147.source' does not depend on any axioms
+'TenMachines.Z147.output' does not depend on any axioms
+'TenMachines.Z147.conditions' does not depend on any axioms
+'TenMachines.Z147.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z147.originalAccessible' depends on axioms: [propext]
+'TenMachines.Z147.revisedAccessible' depends on axioms: [propext]
+'TenMachines.Z147.original_checkpoint' does not depend on any axioms
+'TenMachines.Z147.revised_checkpoint' does not depend on any axioms
+'TenMachines.Z147.live' does not depend on any axioms
+'TenMachines.Z150.source' does not depend on any axioms
+'TenMachines.Z150.output' does not depend on any axioms
+'TenMachines.Z150.conditions' does not depend on any axioms
+'TenMachines.Z150.classic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z150.originalAccessible' depends on axioms: [propext]
+'TenMachines.Z150.revisedAccessible' depends on axioms: [propext]
+'TenMachines.Z150.original_checkpoint' does not depend on any axioms
+'TenMachines.Z150.revised_checkpoint' does not depend on any axioms
+'TenMachines.Z150.live' does not depend on any axioms
+'TenMachines.NF130.decoded' does not depend on any axioms
+'TenMachines.NF130.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.NF130.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.NF130.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.AxCount136.decoded' does not depend on any axioms
+'TenMachines.AxCount136.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.AxCount136.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.AxCount136.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.CS143.decoded' does not depend on any axioms
+'TenMachines.CS143.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.CS143.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.CS143.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.PA140.decoded' does not depend on any axioms
+'TenMachines.PA140.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.PA140.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.PA140.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z2_139.decoded' does not depend on any axioms
+'TenMachines.Z2_139.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z2_139.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z2_139.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z2_141.decoded' does not depend on any axioms
+'TenMachines.Z2_141.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z2_141.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z2_141.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.ZF143.decoded' does not depend on any axioms
+'TenMachines.ZF143.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.ZF143.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.ZF143.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.ZF145.decoded' does not depend on any axioms
+'TenMachines.ZF145.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.ZF145.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.ZF145.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z147.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z147.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z147.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z150.decoded' does not depend on any axioms
+'TenMachines.Z150.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z150.classic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Z150.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenMachines.Scanner.NF130_01' does not depend on any axioms
+'TenMachines.Scanner.NF130_02' does not depend on any axioms
+'TenMachines.Scanner.NF130_03' does not depend on any axioms
+'TenMachines.Scanner.NF130_04' does not depend on any axioms
+'TenMachines.Scanner.NF130_05' does not depend on any axioms
+'TenMachines.Scanner.NF130_06' does not depend on any axioms
+'TenMachines.Scanner.NF130_07' does not depend on any axioms
+'TenMachines.Scanner.NF130_08' does not depend on any axioms
+'TenMachines.Scanner.NF130_09' does not depend on any axioms
+'TenMachines.Scanner.NF130_10' does not depend on any axioms
+'TenMachines.Scanner.NF130_11' does not depend on any axioms
+'TenMachines.Scanner.NF130_12' does not depend on any axioms
+'TenMachines.Scanner.NF130_13' does not depend on any axioms
+'TenMachines.Scanner.NF130_14' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_01' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_02' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_03' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_04' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_05' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_06' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_07' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_08' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_09' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_10' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_11' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_12' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_13' does not depend on any axioms
+'TenMachines.Scanner.AxCount136_14' does not depend on any axioms
+'TenMachines.Scanner.CS143_01' does not depend on any axioms
+'TenMachines.Scanner.CS143_02' does not depend on any axioms
+'TenMachines.Scanner.CS143_03' does not depend on any axioms
+'TenMachines.Scanner.CS143_04' does not depend on any axioms
+'TenMachines.Scanner.CS143_05' does not depend on any axioms
+'TenMachines.Scanner.CS143_06' does not depend on any axioms
+'TenMachines.Scanner.CS143_07' does not depend on any axioms
+'TenMachines.Scanner.CS143_08' does not depend on any axioms
+'TenMachines.Scanner.CS143_09' does not depend on any axioms
+'TenMachines.Scanner.CS143_10' does not depend on any axioms
+'TenMachines.Scanner.CS143_11' does not depend on any axioms
+'TenMachines.Scanner.CS143_12' does not depend on any axioms
+'TenMachines.Scanner.CS143_13' does not depend on any axioms
+'TenMachines.Scanner.CS143_14' does not depend on any axioms
+'TenMachines.Scanner.six_01' does not depend on any axioms
+'TenMachines.Scanner.six_02' does not depend on any axioms
+'TenMachines.Scanner.six_03' does not depend on any axioms
+'TenMachines.Scanner.six_04' does not depend on any axioms
+'TenMachines.Scanner.six_05' does not depend on any axioms
+'TenMachines.Scanner.six_06' does not depend on any axioms
+'TenMachines.Scanner.six_07' does not depend on any axioms
+'TenMachines.Scanner.six_08' does not depend on any axioms
+'TenMachines.Scanner.six_09' does not depend on any axioms
+'TenMachines.Scanner.six_10' does not depend on any axioms
+'TenMachines.Scanner.six_11' does not depend on any axioms
+'TenMachines.Scanner.six_12' does not depend on any axioms
+'TenMachines.Scanner.six_13' does not depend on any axioms
+'TenMachines.Scanner.six_14' does not depend on any axioms
+'TenMachines.Scanner.six_misses' does not depend on any axioms
+'TenMachines.saves_after' depends on axioms: [propext, Classical.choice, Quot.sound]

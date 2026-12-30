@@ -1,0 +1,9 @@
+name = "TenMachines"
+version = "0.1.0"
+defaultTargets = ["TenMachines"]
+
+[[lean_lib]]
+name = "OpenTuring"
+
+[[lean_lib]]
+name = "TenMachines"
